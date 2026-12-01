@@ -1678,3 +1678,22 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   → aşıldı); Ü/İ kappa 0,61 (n=53, ham %81; eşik 0,6 → yeterli). 1 boş,
   5 B, 1 D. Kullanıcıya yalnızca toplu sonuç söylendi; kelime bazında
   bilgi verilmedi (hoca henüz işaretlemedi).
+
+## 2026-12-02
+- İngilizce sayım yeniden başlatıldı, sonra DURDURULDU: `siklik_en.tsv.gz`
+  26 Kasım'da zaten üretilmiş; İngilizce için onaylı birleşik liste yok,
+  `sozluk_en` sayımı etkilemiyor (Claude komutu kontrol etmeden vermişti).
+- `yillara_gore_asiri.py --dil en` ve `--dil tr` (KELİME düzeyi, tüm veri):
+  delta>0,01 — EN 2018–2025: 69, 70, 114, 110, 3, 44, 190, 266;
+               TR: 56, 43, 10, 25, 5, 7, 103, 215.
+  >=30 özet — EN: 577, 440, 730, 696, 283, 649, 1425, 2009;
+              TR: 866, 862, 744, 802, 487, 554, 1254, 2788.
+- ŞEFFAFLIK: dil içi okuma kuralı (2018–2022 ortalamasına/en büyüğüne oran)
+  Claude'un önerisiydi; kullanıcı onayından ÖNCE sonuçlar görüldü. Bu yüzden
+  "sonuç öncesi" sayılmaz; makalede böyle yazılacak.
+- İlk okuma (Claude): EN'de 2023 hafif kıpırdanma (delta>0,01: 3→44;
+  >=30: 283→649) ama LLM öncesi gürültünün (2020–21: 110+, büyük olasılıkla
+  COVID içerik kelimeleri) içinde. Göreli artış TR'de daha büyük (2025,
+  delta>0,01: TR ×7,7 ortalama, EN ×3,6). H-İng (1) "daha büyük" kısmı bu
+  ölçüyle desteklenmiyor; "daha erken" zayıf/belirsiz. Kelimeler henüz
+  üslup/içerik ayrılmadı.
