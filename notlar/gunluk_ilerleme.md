@@ -1670,3 +1670,11 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   kullanıcının İngilizcesi zayıf, hocanınki iyi → yontem.md §6.3 ek.
   Kullanıcı küçük harfli kısaltmaları (hcws, rdrp) hata sandı; Kobak
   listesinin küçük harfe çevrilmiş olduğu açıklandı (etiket bilgisi verilmedi).
+- Kullanıcı Kobak kontrol setini işaretledi (sözlükle); dosya sonuç
+  hesaplanmadan ÖNCE dondurulup kaydedildi:
+  `analiz/isaretleme_kayit/kobak_kontrol_kullanici_kor_2026-12-01.xlsx`.
+  Sonuç (Kobak etiketi CSV'den eşlendi; yerel anahtar dosyasıyla aynı):
+  style→Ü 28/30 (%93); content→YANLIŞ Ü 10/30 (%33, Wilson 19–51; eşik %30
+  → aşıldı); Ü/İ kappa 0,61 (n=53, ham %81; eşik 0,6 → yeterli). 1 boş,
+  5 B, 1 D. Kullanıcıya yalnızca toplu sonuç söylendi; kelime bazında
+  bilgi verilmedi (hoca henüz işaretlemedi).
