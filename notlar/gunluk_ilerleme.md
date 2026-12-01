@@ -1697,3 +1697,17 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   delta>0,01: TR ×7,7 ortalama, EN ×3,6). H-İng (1) "daha büyük" kısmı bu
   ölçüyle desteklenmiyor; "daha erken" zayıf/belirsiz. Kelimeler henüz
   üslup/içerik ayrılmadı.
+- Hocanın iki dosyası geldi; hesaplamadan ÖNCE donduruldu:
+  `isaretleme_kayit/isaretleme_tr_govde_hoca_kor_2026-12-02.xlsx`
+  (379 gövde: Ü 241, İ 133, B 4, D 1; 6 not) ve
+  `isaretleme_kayit/kobak_kontrol_hoca_kor_2026-12-02.xlsx` (60: Ü 33, İ 27).
+- Kobak kontrol seti (§6.3, ön kayıtlı hesap):
+  hoca — style→Ü 28/30 (%93); content→YANLIŞ Ü 5/30 (%17, Wilson 7–34;
+  eşik %30 → tamam); kappa 0,77 (n=60, ham %88).
+  kullanıcı — style→Ü %93; content→YANLIŞ Ü %33 (eşik aşıldı); kappa 0,61.
+  Kullanıcı–hoca bu sette (Ü/İ, n=53): ham %85, kappa 0,68.
+  Ön kayıtlı yorum kuralına göre iki işaretleyici bu sette AYRIŞIYOR
+  (içerik→Ü %17 vs %33) → fark kişi farkı (kullanıcıda dil düzeyi de
+  etken olabilir). "Hoca ana ölçü" önerisi sonuçlardan ÖNCE yazıldı
+  (2026-12-01) ama henüz onaylanmadı; onay sonuç görüldükten sonra
+  gelirse bu açıkça yazılacak.
