@@ -655,6 +655,14 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   kolay olabilir); 30 kelimede güven aralığı ~±15 puan. Bu test işaretleme
   ÖLÇÜTÜNÜ sınar; havuzun δ > 0,01 kuralıyla sık kelimelerden kurulması
   (doygunluk) ayrı bir sorundur ve bununla çözülmez.
+- **Ek (2026-12-01, işaretleme başlamadan önce; kullanıcı kararı):**
+  Kullanıcının İngilizcesi ileri düzeyde değil (kısaltmalar, terimler);
+  hocanınki iyi. İşaretlerken **sözlük / çeviri aracı serbest** (iki
+  işaretleyici için de); sözlükle bakılan kelimeye "not" sütununa "sözlük"
+  yazılır. Yorumda: kullanıcı ile hoca arasındaki fark kişi farkının yanında
+  dil düzeyinden de gelebilir; makalede sınırlılık olarak yazılacak.
+  Öneri (Claude; onay bekliyor): kılavuzun Kobak'a uyumu için hocanın sonucu
+  ana ölçü, kullanıcınınki ek ölçü olarak raporlansın.
 
 ## 7. Dergi paneli
 

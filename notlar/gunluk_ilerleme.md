@@ -1660,3 +1660,13 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
 - (devam) Karar (kullanıcı): deney ay başına ertelendi; üç model ücretli API
   ile, kullanıcı maliyet hesaplayıp bütçe ayıracak (tahmini ~30 $). Gemini
   düşerse en az iki model şartı (yontem.md §9).
+
+## 2026-12-01
+- Hoca Türkçe işaretlemeyi bitirdi; Kobak kontrol seti (İngilizce, 60 kelime)
+  kullanıcıda oluşturuldu, kopyalar: kobak_kontrol_kullanici.xlsx /
+  kobak_kontrol_hoca.xlsx. E-posta taslağı (Kobak adı ve style/content
+  ayrımı yazılmadan) verildi.
+- Karar (kullanıcı, işaretleme öncesi): sözlük/çeviri aracı serbest;
+  kullanıcının İngilizcesi zayıf, hocanınki iyi → yontem.md §6.3 ek.
+  Kullanıcı küçük harfli kısaltmaları (hcws, rdrp) hata sandı; Kobak
+  listesinin küçük harfe çevrilmiş olduğu açıklandı (etiket bilgisi verilmedi).
