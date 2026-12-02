@@ -664,7 +664,29 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   Öneri (Claude; onay bekliyor): kılavuzun Kobak'a uyumu için hocanın sonucu
   ana ölçü, kullanıcınınki ek ölçü olarak raporlansın.
 
-## 7. Dergi paneli
+## 6.4 İki işaretleyici uyumu ve ortak karar (2026-12-02)
+
+- **Koşul farkı (dürüstlük notu):** kullanıcının ilk turu 6 satırlık kısa
+  açıklamayla (`aciklama` sayfası), hocanınki 47 satırlık kılavuzla
+  (`1_kilavuz`) yapıldı. Kılavuz kullanıcının ilk turundan sonra yazıldı.
+- **Karar (kullanıcı):** kullanıcı yeniden işaretlemez (hocanın genel
+  eğilimini ve Kobak seti yüzdelerini bildiği için bağımsız olmazdı);
+  anlaşılamayan gövdeler hocayla birlikte konuşulup **ortak karar** verilir.
+  Alt sınır ortak listeyle yeniden hesaplanır.
+- **Varsayılanlar (Claude önerisi; kullanıcı "liste yap" dedi):** bağımsız
+  uyum ölçüsü kullanıcının İLK KÖR dosyası ↔ hocanın kör dosyası; ana kappa
+  yalnızca Ü/İ (Kobak setiyle aynı), ek kappa Ü/İ/B/D (boşlar hariç).
+  Anlaşmazlık listesi kullanıcının GÜNCEL (gözden geçirilmiş) etiketiyle;
+  sıra: önce 2024/2025'te aşırı çıkan gövdeler, her grupta önce Ü↔İ.
+  Kod: `analiz/uyum_tr.py`.
+- **Sonuç (ilk kör ↔ hoca):** Ü/İ kappa **0,35** (n=304, ham %80); 4 etiket
+  kappa 0,30 (n=358, ham %68). Gözden geçirilmiş ↔ hoca: 0,38 / 0,32.
+  Anlaşmazlıkların yönü tek taraflı: kullanıcı İ dediğinde hoca da İ
+  (23/23); kullanıcı Ü → hoca İ 61; kullanıcı B/boş → hoca çoğunlukla İ.
+  Kobak kontrol setiyle tutarlı: kullanıcı içerik kelimelerine daha çok Ü
+  diyor (%33 vs %17). Anlaşmazlık: 131 gövde (öncelik 1: 100).
+
+
 
 - Geç katılan dergiler (ör. `gazimmfd` 2023) tabanda yok, hedef yılda var →
   dergi karışımı değişimi sahte artış üretebilir. Panel: 2021–2025'in her

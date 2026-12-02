@@ -1711,3 +1711,8 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   etken olabilir). "Hoca ana ölçü" önerisi sonuçlardan ÖNCE yazıldı
   (2026-12-01) ama henüz onaylanmadı; onay sonuç görüldükten sonra
   gelirse bu açıkça yazılacak.
+- Türkçe uyum (`analiz/uyum_tr.py liste`): ilk kör ↔ hoca Ü/İ kappa 0,35
+  (ham %80, n=304); 4 etiket 0,30. Kullanıcı yeniden işaretlemek yerine
+  hocayla ortak karar vermeyi seçti. Anlaşmazlık listesi 131 gövde
+  (`analiz/anlasmazlik_tr_govde.xlsx`; öncelik 1 = 2024/2025 aşırı: 100).
+  Ayrıntı: yontem.md §6.4.
