@@ -1730,3 +1730,4 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   Tahmin: 200 örnek ~0,65 $; 3 koşul (600) ~2 $. Cevaplarda başlık/açıklama
   yok. Not: model düz olmayan kesme işaretini (’) düz (') yapmış — kelime
   bölmede etkisi analizde kontrol edilecek.
+  (Kontrol edildi: `KESME_EKI` iki kesme işaretini de tanıyor; etkisi yok.)
