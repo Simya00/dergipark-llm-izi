@@ -1723,3 +1723,10 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   sonra değerlendirilecek (henüz onaysız; gönderilmeyecek). Kimlik: API
   anahtarı (terminalde gizli girilir). Önce 3 örnekle deneme ve gerçek
   token sayılarından maliyet hesabı.
+- Claude K1 deneme batch'i (3 örnek, msgbatch_01EfdHPPZEP7VzjJA4CmAWbk):
+  3/3 `end_turn`, dönen model claude-sonnet-5-5, düşünme token'ı 0
+  (varsayılan ayarda model düşünmeyi kullanmadı). Ortalama girdi ~625,
+  çıktı ~522 token → istek başına ~0,0032 $ (Batch: 1 $/5 $ milyon).
+  Tahmin: 200 örnek ~0,65 $; 3 koşul (600) ~2 $. Cevaplarda başlık/açıklama
+  yok. Not: model düz olmayan kesme işaretini (’) düz (') yapmış — kelime
+  bölmede etkisi analizde kontrol edilecek.
