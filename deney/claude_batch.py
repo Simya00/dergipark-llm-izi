@@ -20,8 +20,8 @@ KALDIGI YERDEN DEVAM:
 Kararlar (onceki deney kararlariyla ayni): her istekte tek ozet; sicaklik vb. gonderilmez
 (servis varsayilani); model adi --model ile verilir ve her cevaba kaydedilir.
 
-API ANAHTARI: koda ya da dosyaya YAZILMAZ. ANTHROPIC_API_KEY ortam degiskeninde yoksa
-terminalde gorunmez olarak sorulur.
+KIMLIK: anahtar koda ya da dosyaya YAZILMAZ. Tercih: `ant auth login` (tarayicidan giris,
+anahtar yok). Ya da ANTHROPIC_API_KEY: ortam degiskeninde yoksa terminalde gorunmez sorulur.
 
 Gerekli paket: pip install anthropic
 
@@ -70,10 +70,10 @@ def yaz(dosya, veri):
 def istemci():
     import anthropic
     anahtar = os.environ.get("ANTHROPIC_API_KEY") or getpass.getpass(
-        "ANTHROPIC_API_KEY (yapistirin, ekranda GORUNMEZ; hicbir yere kaydedilmez): ").strip()
-    if not anahtar:
-        raise SystemExit("Anahtar girilmedi.")
-    return anthropic.Anthropic(api_key=anahtar)
+        "ANTHROPIC_API_KEY (yapistirin, ekranda GORUNMEZ; hicbir yere kaydedilmez;\n"
+        "  'ant auth login' ile giris yaptiysaniz bos Enter): ").strip()
+    # bos: SDK kimligi kendisi bulur (ant auth login profili); bulamazsa hata verir
+    return anthropic.Anthropic(api_key=anahtar) if anahtar else anthropic.Anthropic()
 
 
 def komut_bul(veri, kosul):
