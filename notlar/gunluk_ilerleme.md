@@ -1716,3 +1716,10 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   hocayla ortak karar vermeyi seçti. Anlaşmazlık listesi 131 gövde
   (`analiz/anlasmazlik_tr_govde.xlsx`; öncelik 1 = 2024/2025 aşırı: 100).
   Ayrıntı: yontem.md §6.4.
+
+## 2026-12-03
+- Deney kararı (kullanıcı): önce yalnızca K1 (düzenle) Claude ile;
+  model **claude-sonnet-5-5** (Message Batches). K2/K3 komut metinleri
+  sonra değerlendirilecek (henüz onaysız; gönderilmeyecek). Kimlik: API
+  anahtarı (terminalde gizli girilir). Önce 3 örnekle deneme ve gerçek
+  token sayılarından maliyet hesabı.

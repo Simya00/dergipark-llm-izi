@@ -745,6 +745,10 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   (%50 fiyat; `claude_batch.py`); Gemini: ücretsiz katman (`api_yeniden_yaz.py`).
   Sınırlılıklar: 2026 modelleri ≠ 2023–2024'te kullanılan modeller; API ≠ web
   arayüzü; örnekler Ekim 2026 ayrıştırmasından (dondurma öncesi) alındı.
+- **Claude modeli ve sıra (kullanıcı, 2026-12-03):** `claude-sonnet-5-5`
+  (Message Batches, %50 fiyat; ayar gönderilmez, servis varsayılanı).
+  Gerekçe (Claude önerisi, kullanıcı kabul): kullanıcıların en çok
+  kullandığı model sınıfı. Önce yalnızca K1; K2/K3 metinleri sonra.
 - **Zamanlama ve bütçe (kullanıcı, 2026-11-28):** Gemini ücretsiz katmanı
   (Flash: günde 20 istek) 600 istek için yetersiz (~30 gün). Karar: üç model
   de (ChatGPT, Claude, Gemini) ücretli API ile, ay başında bütçe ayrılınca
