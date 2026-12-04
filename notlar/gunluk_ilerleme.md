@@ -1743,3 +1743,16 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   için öneri yontem.md §9.1'e "onay bekliyor" olarak yazıldı (sayımdan
   önce). Şeffaflık: 3 deneme örneğinden iki kelime ("öne çıkmaktadır",
   "çerçevesinde") kullanıcıya gösterildi.
+- Ön-ölüm analizi (pre-mortem; başka bir Claude oturumunda yazıldı,
+  kullanıcı yapıştırdı): "Ocak 2027'de proje başarısız olduysa neden?"
+  Tahmini (ölçüm değil) nedenler: (1) kapsam büyüdü, makale yazılmadı %30;
+  (2) Türkçe etiketlerde uzlaşı sağlanamadı %25; (3) ön kayıt sonradan
+  kararlarla aşındı %20; (4) deney tek modelle kaldı %15; (5) dosya/iş kaybı
+  %10. Bu oturumun değerlendirmesi: büyük ölçüde katılındı; üç etiket
+  setiyle sağlamlık (kullanıcı/hoca/ortak) eklendi; ikinci model için
+  ChatGPT API kodu hazır.
+- Yanıt olarak taslaklar (kullanıcı onayı bekliyor): `notlar/karar_dokumu.md`
+  (21 karar, önce/sonra), `notlar/kapsam.md` (bu makale / sonraya),
+  `notlar/makale_iskelet.md` (bölümler, boş Tablo 2, kaynak durumu).
+  Literatür tartışması diğer oturumda (kullanıcı); `literatur.md`'ye bu
+  oturumda dokunulmadı. `main`'e birleştirmeyi kullanıcı sonra yapacak.
