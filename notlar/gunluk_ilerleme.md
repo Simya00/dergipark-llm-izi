@@ -1738,3 +1738,12 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   (`deney_ornekleri.json`, `api_ham_claude_batch.jsonl`,
   `claude_batch_kayit.json`) yalnızca kullanıcının bilgisayarında; depoya
   yedeklenmesi istendi.
+
+- Literatür okuma listesi başlatıldı: `notlar/literatur_listesi.md` (22 kaynak;
+  düzey A/B/C, konu a–e, künye durumu). Kullanıcının yapıştırdığı kaynaksız
+  metindeki (büyük olasılıkla başka bir yapay zekâ) kaynaklar eklendi;
+  "MHEL-LLaMo" ve "Matsui" Claude tarafından tanınmadı, Bergin (2026) de
+  tanınmadı → önce varlıkları kontrol edilecek. Okuma sırası (kullanıcı):
+  önce Lee (2026) ve Kobak vd. (2025), sonra ikisinin kaynakçasından işe
+  yarayanlar, sonra geri kalanlar; günde 1–2 kaynak. Bu oturumdan arXiv,
+  Crossref ve Semantic Scholar'a erişim yok (ağ engeli).
