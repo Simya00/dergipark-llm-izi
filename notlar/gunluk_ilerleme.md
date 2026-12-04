@@ -1756,3 +1756,20 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   `notlar/makale_iskelet.md` (bölümler, boş Tablo 2, kaynak durumu).
   Literatür tartışması diğer oturumda (kullanıcı); `literatur.md`'ye bu
   oturumda dokunulmadı. `main`'e birleştirmeyi kullanıcı sonra yapacak.
+- Deney yedeği: kullanıcının `deney_ornekleri.json`'ı (Claude K1 200/200)
+  `deney/kayit/deney_ornekleri_2026-12-04_claude_K1.json` olarak depoya
+  alındı (farklı adla: kullanıcının yerel dosyasıyla git çakışmasın).
+- `cikti_kontrol.py otomatik` (kullanıcı): 30 uyarı. Claude inceledi:
+  * **13 örneğin "Türkçe" özeti aslında İngilizce** (no 9, 49, 66, 71, 73,
+    75, 107, 110, 121, 130, 159, 169, 183) = %6,5. Örnekler Ekim
+    ayrıştırmasından, dil temizliğinden önce seçilmişti. Claude bunların
+    10'unu İngilizce düzenledi, 3'ünü (66, 75, 110) Türkçeye çevirdi.
+    → Bu örnekler geçersiz; değiştirilmeli (kullanıcı kararı bekliyor).
+  * Başlık uyarıları (60, 133, 193): orijinal zaten "Amaç: / Giriş:"
+    bölümlü; Claude yalnızca **kalın** (Markdown) yaptı ve satır ekledi →
+    talimat ihlali değil; sayımdan önce `**` temizlenmeli.
+  * Sayı uyarıları (15 Türkçe örnek): hepsi rakam → yazı ("8 haftalık" →
+    "Sekiz haftalık", "16. yüzyılda" → "On altıncı yüzyılda", "60 sene" →
+    "altmış yıl") ya da biçim (χ2 → χ², m-3 → m⁻³, boşluk). Otomatik
+    kontrolde bilgi kaybı bulunmadı. (Gözlem: rakamı yazıya çevirmek bir
+    üslup tercihi; sayımda kelime olarak görünecek.)
