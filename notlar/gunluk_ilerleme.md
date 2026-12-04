@@ -1731,3 +1731,10 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   yok. Not: model düz olmayan kesme işaretini (’) düz (') yapmış — kelime
   bölmede etkisi analizde kontrol edilecek.
   (Kontrol edildi: `KESME_EKI` iki kesme işaretini de tanıyor; etkisi yok.)
+
+## 2026-12-04
+- Claude K1 tamamlandı: kalan 197 örnek (msgbatch_011YMhrVJvXSfZaAhF24Txpf)
+  hepsi kaydedildi; `cevaplar['claude']` 200/200. Sonuç dosyaları
+  (`deney_ornekleri.json`, `api_ham_claude_batch.jsonl`,
+  `claude_batch_kayit.json`) yalnızca kullanıcının bilgisayarında; depoya
+  yedeklenmesi istendi.
