@@ -1738,3 +1738,8 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   (`deney_ornekleri.json`, `api_ham_claude_batch.jsonl`,
   `claude_batch_kayit.json`) yalnızca kullanıcının bilgisayarında; depoya
   yedeklenmesi istendi.
+- `deney/cikti_kontrol.py` (otomatik kontrol + 20 örneklik elle kontrol
+  Excel'i + hesap) yazıldı, sahte veriyle denendi. Eklenen kelime sayımı
+  için öneri yontem.md §9.1'e "onay bekliyor" olarak yazıldı (sayımdan
+  önce). Şeffaflık: 3 deneme örneğinden iki kelime ("öne çıkmaktadır",
+  "çerçevesinde") kullanıcıya gösterildi.

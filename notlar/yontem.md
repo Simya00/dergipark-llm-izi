@@ -756,7 +756,32 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   durumunda en az iki model (ChatGPT + Claude) şartı korunur (ortak
   işaretçi kuralı).
 
-## 10. Bilinen sınırlılıklar (kullanıcı onayı, 2026-11-05)
+### 9.1 Deney çıktılarının analizi — ÖNERİ (Claude, 2026-12-04; ONAY BEKLİYOR, sayımdan önce)
+
+**Kalite kontrolü (kelime saymadan önce; `deney/cikti_kontrol.py`):**
+- Otomatik: boş cevap; uzunluk oranı %70–140 dışı; orijinalde olup cevapta
+  olmayan ya da sonradan eklenen SAYILAR (bulgu değişmiş olabilir); başlık /
+  açıklama izi; İngilizceye kayma (sık İngilizce kelime oranı > %5). Eşikler
+  Claude'un seçimi; yalnızca "bakılacaklar" listesi üretir.
+- Elle: rastgele 20 örnek (tohum 20261204); S1 anlam ve bulgular korunmuş mu
+  (E/H/K), S2 bilgi eklenmiş/çıkarılmış mı (E/H). Oranlar Wilson %95 ile
+  makaleye girer.
+
+**Eklenen kelimelerin sayımı (öneri; eşikler Claude'un seçimi):**
+- Birim: gövde (DergiPark analiziyle aynı, Zemberek); ek olarak kelime düzeyi.
+- Her örnek bir çift (orijinal, model cevabı). Her gövde için:
+  EKLENEN = cevapta var, orijinalde yok olan çift sayısı;
+  ÇIKARILAN = orijinalde var, cevapta yok olan çift sayısı.
+- "Model işaretçisi": EKLENEN ≥ 10 (200 çiftin %5'i) ve EKLENEN ≥ 3 ×
+  ÇIKARILAN. (Kobak vd.'nin "frekans artışı" mantığının çiftli karşılığı.)
+- Karşılaştırma: model işaretçilerinin kaçı DergiPark'ta 2024/2025'te aşırı
+  çıkan ve ortak listede Ü olan gövdeler; aynı sıklıktaki rastgele gövdelerle
+  kıyas.
+- Ön bilgi notu: 3 deneme örneğinden "öne çıkmak" ve "çerçeve" Claude
+  tarafından kullanıcıya gösterildi (2026-12-03); bu gövdeler için ayrı bir
+  beklenti kurulmayacak.
+
+ (kullanıcı onayı, 2026-11-05)
 
 Veri temizliğinde bilerek düzeltilmeyen ya da düzeltilemeyen sorunlar.
 Ortak gerekçe: her biri verinin küçük bir kısmını etkiliyor; daha fazla
