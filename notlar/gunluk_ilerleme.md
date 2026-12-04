@@ -1783,3 +1783,10 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   ayarlanan "yaygın küme"si ve iki kümenin ortalaması yok; Kobak ≥ 4 harfli
   kelime alıyor (biz ≥ 2); kirletici dize / öz başlığı temizliği bizde yok;
   Covid karşılaştırma ölçeği (2021 Δ) bizde yapılmadı.
+- Kobak vd. kaynakçası (kullanıcı yapıştırdı, makine çevirisi): listedeki
+  Kobak kaynaklarının künyeleri tamamlandı; 9 satır eklendi (no 37–45);
+  ilgisi zayıf 25 kaynak gerekçesiyle "alınmayanlar" notunda. **Matsui
+  (2024)** Kobak'a göre PubMed (İngilizce) çalışması; kullanıcının
+  yapıştırdığı yapay zekâ metnindeki "Japonca akademik yazım" açıklaması
+  yanlıştı → o metindeki diğer açıklamalar da (MHEL-LLaMo, Bergin, Antoun
+  "çok dilli" iddiası) kaynaktan kontrol edilmeden kullanılmayacak.

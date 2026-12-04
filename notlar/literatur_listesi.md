@@ -39,19 +39,39 @@ buraya eklenir (hangi makalenin kaynakçasından geldiği "nereden" sütununa).
 | no | kaynak | konu | düzey | nereden | eklenme | künye | durum |
 |---|---|---|---|---|---|---|---|
 | 23 | Holzwarth vd., karışım modeli ile LLM yaygınlık tahmini (alt sınırın ötesinde) | a | A | Lee (2026) özeti | 2026-12-04 | bulunmalı (yıl, başlık) | okunacak |
-| 25 | Tang vd. (2024b) — insan/LLM metin veri setleriyle yapılan tespitin önyargıları | c | B | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | okunacak |
-| 26 | Yakura vd. (2024) — insanların LLM'in sevdiği kelimeleri kendi dillerine alması (konuşma dili) | a | B | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | okunacak |
-| 27 | Astarita vd. (2024) — karışım dağılımı ile LLM yaygınlığı | a | B | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | okunacak |
-| 28 | Liu & Bu (2024) — üslup kelimesi listeleri; ülkeler arası fark | a | B | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | okunacak |
-| 29 | Cheng vd. (2024) — İngilizce konuşan / konuşmayan ülkeler arasında LLM kullanımı | a | B | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | okunacak |
-| 30 | Picazo-Sanchez & Ortiz-Martin (2024) — ülkeler arası fark, dedektör | c | C | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | — |
-| 31 | Akram (2024) — alanlar arası fark, dedektör | c | C | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | — |
-| 32 | Lazebnik & Rosenfeld (2024); Desaire vd. (2023) — LLM metni insan metninden farklıdır | c | C | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | — |
-| 33 | Van Noorden & Perkel (2023), Nature anketi — araştırmacıların LLM kullanımı | e | C | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | — |
-| 34 | Karlinsky & Kobak (2021) — aşırı ölüm (yöntemin esin kaynağı) | a | C | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | — |
-| 35 | Bochkarev vd. (2014) — büyük olayların kelime sıklıklarına etkisi (giriş için) | a | C | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | — |
-| 36 | González-Márquez vd. (2024) — PubMed manzarası; Covid'in yayıncılığa etkisi | a | C | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | — |
+| 25 | Tang, Chuang, Hu (2024b), LLM tarafından üretilen metni tespit etme bilimi, *Communications of the ACM* 67(4):50–59 | c | B | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
+| 26 | Yakura vd. (2024), LLM'lerin insan sözlü iletişimine etkisi, arXiv:2409.01754 — insanlar LLM kelimelerini kendi diline alıyor mu (sınırlılık) | a | B | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
+| 27 | Astarita, Kruk, Reerink, Gómez (2024), astronomi yayınlarında ChatGPT kullanımı, arXiv:2406.17324 | a | B | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
+| 28 | Liu & Bu (2024), makale yazımında yapay zekâ ile yazar profilleri ilişkisi (ön baskılar), arXiv:2404.15799 | a | B | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
+| 29 | Cheng vd. (2024), yapay zekâ metni bilimsel yazıma sızdı mı? Ön baskı platformlarının geniş ölçekli analizi, bioRxiv 2024-03 | a | B | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
+| 30 | Picazo-Sanchez & Ortiz-Martin (2024), ChatGPT'nin araştırmalar üzerindeki etkisi, *Applied Intelligence* 1–17 | c | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
+| 31 | Akram (2024), arXiv gönderilerinde yapay zekâ metni (tespit aracıyla), arXiv:2403.13812 | c | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
+| 32 | Lazebnik & Rosenfeld (2024), arXiv:2401.16807; Desaire vd. (2023), *Cell Reports Physical Science* 4(6) — LLM metni insan metninden ayırt edilebilir | c | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
+| 33 | Van Noorden & Perkel (2023), Yapay zekâ ve bilim: 1.600 araştırmacının görüşleri, *Nature* 621(7980):672–675 | e | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
+| 34 | Karlinsky & Kobak (2021), Dünya Ölüm Veri Seti ile aşırı ölüm, *eLife* 10:e69336 — yöntemin esin kaynağı | a | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
+| 35 | Bochkarev, Solovyev, Wichmann (2014), sözcük evriminde evrenseller ve tarihsel rastlantılar, *J. R. Soc. Interface* 11(101):20140841 | a | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
+| 36 | González-Márquez, Schmidt, Schmidt, Berens, Kobak (2024), biyomedikal araştırmaların manzarası, *Patterns* | a | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
+| 37 | Kendall & Teixeira da Silva (2024), LLM'lerin bilimsel yayıncılıkta kötüye kullanımı: yazarlık, yağmacı yayıncılık, makale fabrikaları, *Learned Publishing* 37(1):55–62 — Türkiye bağlamı (YÖK yağmacı dergi kararı) ile ilişkili | e | B | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
+| 38 | Padmakumar & He (2023), dil modelleriyle yazmak içerik çeşitliliğini azaltır mı?, arXiv:2309.05196 — "LLM mevcut kalıpları abartıyor" hipotezimizle ilişkili | a | B | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
+| 39 | Berdejo-Espinola & Amano (2023), yapay zekâ araçları bilimde eşitliği artırabilir, *Science* 379(6636):991 — anadili İngilizce olmayan araştırmacılar | e | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
+| 40 | Choudhury (2023), üretken yapay zekânın bir dil problemi var, *Nature Human Behaviour* 7(11):1802–1803 — İngilizce dışı diller | b | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
+| 41 | Bizzoni vd. (2020), 250 yıllık İngiliz bilimsel yazımında dilsel çeşitlilik ve değişim, *Frontiers in AI* 3:73; Hall, Jurafsky, Manning (2008), konu modelleriyle fikirler tarihi, EMNLP — giriş: bilimsel yazım zamanla değişir | a | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
+| 42 | Walters & Wilder (2023), ChatGPT'nin ürettiği kaynakçalarda uydurma ve hatalar, *Scientific Reports* 13:14045 | e | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
+| 43 | Politika: Brainard (2023), *Science* 379(6634):740–741; Kaiser (2023), *Science* 381(6655):261; Thorp (2023), *Science*; Stokel-Walker (2023), *Nature* 613:620–621 | e | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
+| 44 | Riskler (tartışma bölümü yazılırsa): Mittelstadt, Wachter, Russell (2023); Lindsay (2023); Nakadai, Nakawake, Shibasaki (2023) — üçü de *Nature Human Behaviour* 7(11) | e | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
+| 45 | Brinkmann vd. (2023), Makine kültürü, *Nature Human Behaviour* 7(11):1855–1868 — Yakura (no 26) ile birlikte, insanların LLM dilini benimsemesi | e | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
 | 24 | Kiwi (Korece biçimbilim çözümleyicisi) — yalnızca Türkçe karşılığı (Zemberek) yanında anmak için | e | C | Lee (2026) özeti | 2026-12-04 | bulunmalı | — |
+
+Kobak'ın kaynakçasında olup listeye **alınmayanlar** (konumuzla ilgisi
+zayıf; gerekirse geri alınır): Ahmed vd. 2023; Alvero vd. 2024; Bai vd. 2024;
+Bender vd. 2021; Bird vd. 2009 (NLTK; biz kullanmıyoruz); Blevins & Mullen
+2015 (cinsiyet tahmini); Borgeaud vd. 2022 ve Lewis vd. 2020 (RAG); Dworkin
+vd. 2020; Gu vd. 2021; Heersmink 2024; İslam vd. 2021 ve Msemburi vd. 2023
+(aşırı ölüm; benzetme anlatılırsa no 34 yeter); Ji vd. 2023, Zhang vd. 2023,
+Tang vd. 2024a, Kim vd. 2024, Zheng & Zhan 2023 (halüsinasyon/özetleme);
+McCoy vd. 2023; Navigli vd. 2023; Pedregosa vd. 2011 (scikit-learn; biz
+kullanmıyoruz); Retraction Watch 2023; Van der Maaten & Hinton 2008 (t-SNE);
+Van Veen vd. 2024; Zhang vd. 2024.
 
 ## Öncelik 3 — sonra bunlar
 
@@ -70,10 +90,10 @@ buraya eklenir (hangi makalenin kaynakçasından geldiği "nereden" sütununa).
 
 | no | kaynak | konu | düzey | nereden | eklenme | künye | durum |
 |---|---|---|---|---|---|---|---|
-| 9 | Liang vd. (2024a), hakem raporlarında LLM kullanımı (*Monitoring AI-Modified Content at Scale*, ICML 2024) | a | A | kullanıcı | 2026-12-04 | bilinen | okunacak |
-| 10 | Liang vd. (2024b), bilimsel makalelerde LLM kullanımı (*Mapping the Increasing Use of LLMs in Scientific Papers*) | a | A | kullanıcı | 2026-12-04 | bilinen | okunacak |
-| 11 | Gray (2024), "ChatGPT contamination": bilimsel literatürde LLM yaygınlığı tahmini | a | B | kullanıcı | 2026-12-04 | bilinen | okunacak |
-| 12 | Geng & Trotta (2024), *Is ChatGPT Transforming Academics' Writing Style?* (arXiv özetleri) | a | B | kullanıcı | 2026-12-04 | bilinen | okunacak |
+| 9 | Liang vd. (2024a), *Monitoring AI-Modified Content at Scale: A Case Study on the Impact of ChatGPT on AI Conference Peer Reviews*, ICML 2024 | a | A | kullanıcı + Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
+| 10 | Liang vd. (2024b), *Mapping the Increasing Use of LLMs in Scientific Papers*, arXiv:2404.01268 | a | A | kullanıcı + Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
+| 11 | Gray (2024), ChatGPT "contamination": bilimsel literatürde LLM yaygınlığı tahmini, arXiv:2403.16887 | a | B | kullanıcı + Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
+| 12 | Geng & Trotta (2024), *Is ChatGPT Transforming Academics' Writing Style?*, ICML 2024 Next Generation of AI Safety çalıştayı | a | B | kullanıcı + Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
 | 13 | Sadasivan vd. (2023), *Can AI-Generated Text be Reliably Detected?* | c | B | kullanıcı | 2026-12-04 | bilinen | okunacak |
 | 14 | Weber-Wulff vd. (2023), *Testing of detection tools for AI-generated text*, Int. J. for Educational Integrity | c | B | kullanıcı | 2026-12-04 | bilinen | okunacak |
 | 15 | Liang vd. (2023), *GPT detectors are biased against non-native English writers*, Patterns | c | B | kullanıcı | 2026-12-04 | bilinen | okunacak |
@@ -83,7 +103,7 @@ buraya eklenir (hangi makalenin kaynakçasından geldiği "nereden" sütununa).
 | 19 | Akademik yazımda yapay zekâ / bilimsel yayınların yapay zekâ ile analizi (DergiPark incelemeleri) — **tek bir eser değil, konu**; somut 1–2 çalışma seçilmeli | e | C | kullanıcı | 2026-12-04 | bulunmalı | seçilecek |
 | 20 | Antoun vd. (2023/2024), Fransızcada ChatGPT metni tespiti (*Towards a Robust Detection of Language Model Generated Text: Is ChatGPT that Easy to Detect?*); yıl kontrol edilecek | b/c | B | kullanıcı | 2026-12-04 | bilinen | okunacak |
 | 21 | "MHEL-LLaMo" çok dilli değerlendirme (Fransızca, Almanca, İtalyanca, Fince, İsveççe) | b | B | kullanıcı | 2026-12-04 | **tanınmadı** | önce varlığı kontrol |
-| 22 | Matsui (2024 / 2026), Japonca akademik yazımda LLM tercihleri ve kalıp ifadeler | b | B | kullanıcı | 2026-12-04 | Matsui (2024) Kobak'ın kaynakçasında var ("LLM üslup kelimesi listeleri" grubunda); Japonca olup olmadığı ve 2026 sürümü doğrulanmadı | okunacak |
+| 22 | Matsui (2024), PubMed kayıtlarında ChatGPT sonrası tıbbi yazımda bazı terimlerin değişimi, medRxiv 2024-05 | a | B | kullanıcı + Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak). **DİKKAT:** kullanıcının yapıştırdığı yapay zekâ metni bunu "Japonca akademik yazım" diye anlatıyordu; Kobak'ın kaynakçasına göre konu PubMed (İngilizce). O açıklama yanlıştı; "2026" sürümü bulunmadı | okunacak |
 
 **Doğrulanmamış iddia (2. gruptaki metinden):** "Tokenizasyonun İngilizceye
 göre ayarlanması diğer dillerde daha dar, tekrarlayıcı bir kelime havuzu
