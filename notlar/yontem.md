@@ -709,6 +709,35 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
 - TR Dizin'de dizinli dergilerden panel (ULAKBİM resmi listesi) fikri
   ertelendi (kullanıcı).
 
+### 6.5 En kısa kelime/gövde uzunluğu — DUYARLILIK (2026-12-04, SONUÇLAR GÖRÜLDÜKTEN SONRA)
+
+- **Soru:** Kobak vd. yalnızca ≥4 harfli kelimeleri sayar; bizde sınır
+  ≥2 (`kelime_siklik.kelime_listesi`). Kullanıcı 3'ü önerdi.
+- **Bulgu (işaretleme dosyası):** Ü etiketli 283 gövdenin 9'u 3 harften
+  kısa: aç, bu, el, en, et, i, iç, iş, ön. "bu" 2024 ve 2025'te, "el" 2024
+  ve 2025'te, "aç/iç/ön" 2025'te, "iş" 2024'te aşırı; yani A ve C'ye
+  giriyorlar. de, da, al zaten D etiketli.
+- **Karar (kullanıcı, Claude önerisi):**
+  1. **Ana sonuç değişmez** (ön kayıttaki hal, uzunluk sınırı yok).
+     Gerekçe: Türkçede iki harfli kökler (al, et, ol, aç, el, iş) tam
+     anlamlıdır ve fiillerin çoğu zaten üç harflidir (yap, gör, ver, gel);
+     İngilizce için konmuş ≥4 kuralı Türkçeye aktarılamaz. Kısa işlev
+     kelimelerini ayıklama işini elle etiketleme (D) zaten yaptı. Ayrıca
+     sonuç görüldükten sonra ana kuralı değiştirmek çatallanan yollar
+     sorunudur.
+  2. **Duyarlılık analizi:** `alt_sinir_govde.py --en-kisa-govde 3`,
+     3 harften kısa gövdeleri Ü kümesinden çıkarır, A, C ve plaseboyu aynı
+     adımlarla yeniden hesaplar. Zemberek yeniden çalışmaz. Makalede ana
+     sonuçla yan yana, "sonradan eklendi" notuyla raporlanır.
+  3. **Kelime (yüzey) düzeyinde** sınır gövdeye UYGULANMAZ: "bu"yu atıp
+     "bunu"yu tutmak aynı gövdeyi özetin yazılışına göre bazen sayar bazen
+     saymaz (ölçüm tutarsızlığı).
+  4. **Yüzey kelime sayımı** (`kelime_siklik.py --en-kisa 3`, yalnızca
+     n=1): temizlik amaçlı ayrı çıktı (`siklik_tr_min3.tsv.gz`); ön kayıtlı
+     `siklik_tr.tsv.gz` korunur. Kelime grupları (n>1) için kapalı: arada
+     kelime silmek yan yana olmayan kelimeleri bitiştirir.
+- **Eşik:** 3 (kullanıcının seçimi).
+
 ## 8. İşaretçi listeleri
 
 - `analiz/aday_liste_tr.txt`: veriye bakmadan önce yazıldı (2026-10-24, git

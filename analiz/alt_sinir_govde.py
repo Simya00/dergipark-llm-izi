@@ -29,6 +29,12 @@ plasebo degerlerinin en buyugunu gecmeli.
 Kullanim (analiz/ klasorunde; Zemberek gerekmez):
   python3 alt_sinir_govde.py
   python3 alt_sinir_govde.py --dergiler dergi_paneli_tr_kisa.txt
+  python3 alt_sinir_govde.py --en-kisa-govde 3   # duyarlilik: 3 harften kisa govdeler disarida
+
+DUYARLILIK (2026-12-04, kullanici karari, SONUCLAR GORULDUKTEN SONRA eklendi):
+--en-kisa-govde N, N harften kisa govdeleri Ü kumesinden cikarir (orn. bu, el, aç).
+Ana sonuc ON KAYITTAKI haldir (sinir yok, varsayilan 1); bu yalniz sonucun birkac
+kisa govdeye dayanip dayanmadigini gosterir. Zemberek'in yeniden calismasi gerekmez.
 """
 
 import argparse
@@ -76,10 +82,14 @@ def main():
     a.add_argument("--isaretleme", default=str(VARSAYILAN_EXCEL))
     a.add_argument("--siklik", default="siklik_tr_govde.tsv.gz", help="taban ve hedef yil sikliklari (tum veri)")
     a.add_argument("--dergiler", help="olcum yalnizca bu dergilerde (orn. dergi_paneli_tr_kisa.txt)")
+    a.add_argument("--en-kisa-govde", type=int, default=1,
+                   help="duyarlilik: bundan kisa govdeler Ü kumesinden cikar (varsayilan 1 = on kayit, sinir yok)")
     arg = a.parse_args()
 
     etiket, asiri_yil = etiketleri_oku(arg.isaretleme)
     uslup = {g for g, e in etiket.items() if e == "Ü"}
+    cikarilan = sorted(g for g in uslup if len(g) < arg.en_kisa_govde)
+    uslup -= set(cikarilan)
     belge, sayi = oku(KLASOR / arg.siklik)
     siklik = lambda g, y: sayi.get(g, {}).get(y, 0) / belge[y]  # ham oran (secim kurallari icin)
 
@@ -116,6 +126,9 @@ def main():
 
     print(f"Etiketler: {arg.isaretleme}\nOlcum: {'tum veri' if dergiler is None else arg.dergiler} "
           f"| ozet: " + ", ".join(f"{y}:{ozet[y]}" for y in sorted(ozet) if 2018 <= y <= 2025))
+    if arg.en_kisa_govde > 1:
+        print(f"DUYARLILIK ANALIZI (ana sonuc DEGIL): {arg.en_kisa_govde} harften kisa "
+              f"{len(cikarilan)} govde cikarildi: {', '.join(cikarilan)}")
     print(f"Ü govde: {len(uslup)} | formul: Delta = p_T - q_T (Kobak vd.), q: taban T-2, egilim T-3 -> T-2\n")
 
     print("A) ANA SONUC — capraz secim (secim yili != olcum yili), tabanda (2022) < %10:")

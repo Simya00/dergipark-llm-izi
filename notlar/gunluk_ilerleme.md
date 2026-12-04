@@ -1790,3 +1790,17 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   yapıştırdığı yapay zekâ metnindeki "Japonca akademik yazım" açıklaması
   yanlıştı → o metindeki diğer açıklamalar da (MHEL-LLaMo, Bergin, Antoun
   "çok dilli" iddiası) kaynaktan kontrol edilmeden kullanılmayacak.
+
+### En kısa kelime uzunluğu (2026-12-04, devam)
+- Kullanıcı ≥3 harf sınırı istedi. Claude işaretleme dosyasına baktı: Ü
+  gövdelerinden 9'u (aç, bu, el, en, et, i, iç, iş, ön) 3 harften kısa ve
+  "bu", "el" 2024–2025'te aşırı → sınır ana sonucu değiştirebilir.
+- Claude önceki önerisini (yüzey kelimede filtre + Zemberek'i yeniden
+  çalıştırma) geri aldı: aynı gövdeyi yazılışa göre bazen sayar.
+- Karar: ana sonuç ön kayıttaki gibi; ≥3 gövde düzeyinde duyarlılık analizi
+  (`alt_sinir_govde.py --en-kisa-govde 3`), yüzey kelime sayımında ayrı
+  çıktı (`kelime_siklik.py --en-kisa 3`). Kullanıcı notu: Türkçede iki
+  harfli kök çok, fiillerin çoğu üç harfli; Kobak'ın ≥4'ü bize uymaz.
+- Sahte veriyle test edildi (sınır yokken 283, 3 ile 274 Ü gövdesi; n>1'de
+  seçenek reddediliyor). Gerçek hesabı kullanıcı kendi bilgisayarında
+  çalıştıracak.
