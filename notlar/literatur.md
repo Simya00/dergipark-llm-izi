@@ -33,6 +33,79 @@ dağılım düzeyinde.
   **geçersiz** (Lee 2026, Koo vd. 2026). Bunların üstüne katkı gerekiyor
   (bkz. `gunluk_ilerleme.md`, 2026-10-24).
 
+## Okuma kartı: Kobak, González-Márquez, Horvát, Lause (2025) — TAM METİN (2026-12-04)
+
+**Kaynak durumu:** arXiv:2406.07016v5 (03.07.2025, CC BY-SA 4.0), kullanıcının
+yapıştırdığı makine çevirisi; kaynakça listesi yoktu. Çeviride hatalar var
+("Hukuk Yüksek Lisansları (LLM)", "yüksek lisans tezleri (LLM)"); alıntı
+yapılacak cümleler İngilizce özgün metinden alınmalı.
+
+- **Soru:** LLM kullanımı bilimsel yazımda ne kadar yaygın, ve bu değişim
+  önceki değişimlerle (ör. Covid) karşılaştırıldığında ne büyüklükte?
+- **Veri:** PubMed 2025 başı anlık görüntüsü; 250–4.000 karakterlik
+  eksiksiz İngilizce özetler; 2010–2024, 15,1 milyon öz.
+- **Ön işleme:** 100'den fazla regex ile "kirletici" dizeler (telif,
+  "how to cite", yazışma adresi…) silindi, 286.744 öz etkilendi; 3.514
+  düzeltme/geri çekme bildirimi atıldı. Neden: bu dizeler belirli bir
+  dergide belirli bir yıldan itibaren başlıyor ve aşırı kelime gibi görünüyor.
+- **Kelime:** ikili (özette geçiyor mu); **en az 4 harfli**, yalnızca 26
+  İngiliz harfi; çekimler ayrı kelime (delve / delves ayrı). Kök düzeyi
+  yalnızca ek şekilde (WordNet lemmatizer).
+- **Karşı-olgusal:** q = p(Y−2) + 2·max(p(Y−2) − p(Y−3), 0); 2023 bilerek
+  kullanılmadı (LLM'den etkilenmiş olabilir). δ = p − q, r = p / q.
+  Yalnızca hem Y hem Y−1'de p > 10⁻⁴ olan kelimeler. Yumuşatma (a+1)/(b+1).
+- **Aşırı kelime kuralı:** δ > 0,01 veya sıklığa bağlı oran eşiği; eşikler
+  "Covid öncesi yıllardaki kelimelerin çoğu altında kalacak şekilde"
+  seçilmiş. 2013–2023 her yıl aynı analiz: 2013–2019'da δ > 0,01 olan hiç
+  kelime yok; Covid yıllarında 2021'de 190 aşırı kelime; 2024'te 454.
+- **Etiketleme:** 900 aşırı kelime alfabetik sırada, hangi yılda aşırı
+  olduğu BİLİNMEDEN içerik/üslup ve sözcük türü olarak elle etiketlendi;
+  şüphede yazarlar tartıştı; belirsiz olanlar etiketlenmedi. İçerik %51,3,
+  üslup %45,2. 2024'teki 379 üslup kelimesinin %66'sı fiil, %14'ü sıfat;
+  içerik kelimelerinin %79'u isim.
+- **Alt sınır:** Δ_G = P_G − Q_G (en az bir işaretçi içeren öz oranı;
+  bağımsızlık varsayımı yok). İKİ ayrı küme:
+  - *Nadir küme:* 2024'ün üslup kelimeleri, 2024 sıklığı p < T olanlar;
+    T taranıyor, en büyük Δ T = 0,02'de: 291 kelime, Δ_nadir = 0,136.
+  - *Yaygın küme:* yüksek δ'lı üslup kelimelerinden Δ'yı en büyütecek
+    şekilde ELLE ayarlanmış 10 kelime (across, additionally,
+    comprehensive, crucial, enhancing, exhibited, insights, notably,
+    particularly, within): Δ_yaygın = 0,134.
+  - Nihai: iki kümenin ortalaması, Δ = 0,135 → "en az %13,5".
+  - Karşılaştırma ölçeği: 2021'de covid, pandemic, coronavirus, sars
+    kümesi Δ = 0,069 → LLM etkisi Covid'in en az iki katı.
+- **Alt gruplar:** aynı iki küme bütün alt gruplarda (adil karşılaştırma
+  için); alt grup yalnızca 2018–2023'ün her yılında ≥ 300 makalesi varsa.
+  Hesaplamalı alanlar ≈ 0,20; İngiltere, Avustralya ≈ 0,05; Çin, Güney
+  Kore, Tayvan ≈ 0,20; Sensors 0,25, Cureus 0,20, MDPI 0,21, Frontiers
+  0,20; Nature/Science/Cell 0,07; Güney Kore + Sensors 0,34; Çin +
+  hesaplamalı 0,41.
+- **Sınırlılıklar (yazarların):** tek tek özeti belirleyemez; anadili
+  İngilizce olanlar işaretçi kelimeleri silebilir (tespit edilemez kullanım);
+  yayın süresi farkı alanlar arası farkı etkileyebilir; insanların LLM
+  kelimelerini kendi yazılarına alması (Yakura vd. 2024) ile doğrudan LLM
+  kullanımı ayrılamaz; modeller ayrılamaz.
+- **Bizim uygulamamızla farkları (Claude değerlendirmesi, karar değil):**
+  1. Bizim "C (Kobak ile birebir)" hesabımız yalnızca **nadir kümeyi**
+     (eşik taraması, en büyük Δ) uyguluyor; Kobak'ın elle ayarlanan yaygın
+     kümesi ve iki kümenin ortalaması yok. C şu haliyle "birebir" değil.
+  2. Kobak en az **4 harfli** kelimeleri alıyor; biz en az 2 harf. Bu kural
+     Türkçede "de, da, en, ve, bir" gibi kelimeleri dışarıda bırakırdı
+     (bizdeki de/da/en tartışmasıyla ilgili).
+  3. Kobak'ın kirletici dize temizliği ve Lee'nin yapılandırılmış öz başlığı
+     temizliği bizde yok; 2018 aşırı kelimelerindeki "yöntem, amaç, bulgu"
+     bununla ilgili olabilir.
+  4. Kobak'ın etiketlemesi yıl bilgisi olmadan, alfabetik sırada; bizim
+     ilk işaretleme de yıl bilgisi olmadan yapıldı mı, kontrol edilmeli.
+     Şüphede yazarların tartışması, bizim hocayla ortak karar yolumuza
+     dayanak olabilir.
+  5. Kobak'ta plasebo olarak Δ hesabı yok; yerine bütün yıllarda aşırı
+     kelime sayısı karşılaştırması var. Bizim plasebomuz bunun ötesinde.
+  6. Covid karşılaştırması bizde de kolayca yapılabilir: 2021'de "covid,
+     pandemi, koronavirüs" kümesinin Δ'sı; 2023 için "deprem".
+- **Kaynakçasından alınanlar:** `literatur_listesi.md` no 25–36 (Matsui
+  2024 de kaynakçada geçiyor → no 22).
+
 ## Okuma kartı: Lee (2026) — İKİNCİL ÖZETTEN (2026-12-04)
 
 **Kaynak durumu:** Bu kart tam metinden DEĞİL, kullanıcının yapıştırdığı

@@ -1775,3 +1775,11 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   karşılaştırması); dergileri ikiye bölen split-half seçim/ölçüm; deneyde
   eski nesil bir model; "yalnızca cila" koşulunun ayrı raporlanması;
   belge düzeyinde yerine geçme testi.
+- Kobak vd. (2025) tam metni (arXiv v5, kullanıcının yapıştırdığı makine
+  çevirisi, kaynakça listesi yok) okundu; okuma kartı `literatur.md`'de.
+  Kaynakçasından 12 kaynak listeye eklendi (no 25–36); Matsui (2024)
+  Kobak'ın kaynakçasında geçiyor (no 22 güncellendi). Claude'un bulduğu,
+  bizim uygulamamızla farklar (KARAR DEĞİL): C hesabında Kobak'ın elle
+  ayarlanan "yaygın küme"si ve iki kümenin ortalaması yok; Kobak ≥ 4 harfli
+  kelime alıyor (biz ≥ 2); kirletici dize / öz başlığı temizliği bizde yok;
+  Covid karşılaştırma ölçeği (2021 Δ) bizde yapılmadı.

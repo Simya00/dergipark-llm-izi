@@ -29,7 +29,7 @@ sayılır; özellikle "tanınmadı" olanlar uydurma olabilir.
 | no | kaynak | konu | düzey | nereden | eklenme | künye | durum |
 |---|---|---|---|---|---|---|---|
 | 1 | Lee (2026), *An LLM-Associated Register Shift in Korean Journal Abstracts: A Morphology-Aware Excess-Vocabulary Study, 2018–2026*, arXiv:2609.07447 | b | A | web araması (2026-10-24) | 2026-10-24 | bilinen | ikincil özet okundu (2026-12-04, kart `literatur.md`); tam metin bekleniyor |
-| 2 | Kobak, González-Márquez, Horvát, Lause (2025), *Delving into LLM-assisted writing in biomedical publications through excess vocabulary*, Science Advances 11(27); arXiv:2406.07016 | a | A | kaynak çalışma | 2026-10-24 | bilinen (kodu okundu 2026-11-11; makale metni okunmadı) | okunacak |
+| 2 | Kobak, González-Márquez, Horvát, Lause (2025), *Delving into LLM-assisted writing in biomedical publications through excess vocabulary*, Science Advances 11(27); arXiv:2406.07016 | a | A | kaynak çalışma | 2026-10-24 | doğrulandı (arXiv v5, 03.07.2025; kodu 2026-11-11) | okundu 2026-12-04 (makine çevirisi, kaynakça listesi hariç; kart `literatur.md`) |
 
 ## Öncelik 2 — Lee ve Kobak'ın kaynakçasından seçilecekler
 
@@ -39,6 +39,18 @@ buraya eklenir (hangi makalenin kaynakçasından geldiği "nereden" sütununa).
 | no | kaynak | konu | düzey | nereden | eklenme | künye | durum |
 |---|---|---|---|---|---|---|---|
 | 23 | Holzwarth vd., karışım modeli ile LLM yaygınlık tahmini (alt sınırın ötesinde) | a | A | Lee (2026) özeti | 2026-12-04 | bulunmalı (yıl, başlık) | okunacak |
+| 25 | Tang vd. (2024b) — insan/LLM metin veri setleriyle yapılan tespitin önyargıları | c | B | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | okunacak |
+| 26 | Yakura vd. (2024) — insanların LLM'in sevdiği kelimeleri kendi dillerine alması (konuşma dili) | a | B | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | okunacak |
+| 27 | Astarita vd. (2024) — karışım dağılımı ile LLM yaygınlığı | a | B | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | okunacak |
+| 28 | Liu & Bu (2024) — üslup kelimesi listeleri; ülkeler arası fark | a | B | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | okunacak |
+| 29 | Cheng vd. (2024) — İngilizce konuşan / konuşmayan ülkeler arasında LLM kullanımı | a | B | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | okunacak |
+| 30 | Picazo-Sanchez & Ortiz-Martin (2024) — ülkeler arası fark, dedektör | c | C | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | — |
+| 31 | Akram (2024) — alanlar arası fark, dedektör | c | C | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | — |
+| 32 | Lazebnik & Rosenfeld (2024); Desaire vd. (2023) — LLM metni insan metninden farklıdır | c | C | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | — |
+| 33 | Van Noorden & Perkel (2023), Nature anketi — araştırmacıların LLM kullanımı | e | C | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | — |
+| 34 | Karlinsky & Kobak (2021) — aşırı ölüm (yöntemin esin kaynağı) | a | C | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | — |
+| 35 | Bochkarev vd. (2014) — büyük olayların kelime sıklıklarına etkisi (giriş için) | a | C | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | — |
+| 36 | González-Márquez vd. (2024) — PubMed manzarası; Covid'in yayıncılığa etkisi | a | C | Kobak kaynakçası | 2026-12-04 | Kobak kaynakçasında (başlık alınacak) | — |
 | 24 | Kiwi (Korece biçimbilim çözümleyicisi) — yalnızca Türkçe karşılığı (Zemberek) yanında anmak için | e | C | Lee (2026) özeti | 2026-12-04 | bulunmalı | — |
 
 ## Öncelik 3 — sonra bunlar
@@ -71,7 +83,7 @@ buraya eklenir (hangi makalenin kaynakçasından geldiği "nereden" sütununa).
 | 19 | Akademik yazımda yapay zekâ / bilimsel yayınların yapay zekâ ile analizi (DergiPark incelemeleri) — **tek bir eser değil, konu**; somut 1–2 çalışma seçilmeli | e | C | kullanıcı | 2026-12-04 | bulunmalı | seçilecek |
 | 20 | Antoun vd. (2023/2024), Fransızcada ChatGPT metni tespiti (*Towards a Robust Detection of Language Model Generated Text: Is ChatGPT that Easy to Detect?*); yıl kontrol edilecek | b/c | B | kullanıcı | 2026-12-04 | bilinen | okunacak |
 | 21 | "MHEL-LLaMo" çok dilli değerlendirme (Fransızca, Almanca, İtalyanca, Fince, İsveççe) | b | B | kullanıcı | 2026-12-04 | **tanınmadı** | önce varlığı kontrol |
-| 22 | Matsui (2024 / 2026), Japonca akademik yazımda LLM tercihleri ve kalıp ifadeler | b | B | kullanıcı | 2026-12-04 | **tanınmadı** | önce varlığı kontrol |
+| 22 | Matsui (2024 / 2026), Japonca akademik yazımda LLM tercihleri ve kalıp ifadeler | b | B | kullanıcı | 2026-12-04 | Matsui (2024) Kobak'ın kaynakçasında var ("LLM üslup kelimesi listeleri" grubunda); Japonca olup olmadığı ve 2026 sürümü doğrulanmadı | okunacak |
 
 **Doğrulanmamış iddia (2. gruptaki metinden):** "Tokenizasyonun İngilizceye
 göre ayarlanması diğer dillerde daha dar, tekrarlayıcı bir kelime havuzu
