@@ -33,6 +33,62 @@ dağılım düzeyinde.
   **geçersiz** (Lee 2026, Koo vd. 2026). Bunların üstüne katkı gerekiyor
   (bkz. `gunluk_ilerleme.md`, 2026-10-24).
 
+## Okuma kartı: Lee (2026) — İKİNCİL ÖZETTEN (2026-12-04)
+
+**Kaynak durumu:** Bu kart tam metinden DEĞİL, kullanıcının yapıştırdığı
+birinci ağızdan yazılmış bir özetten ("bu tezde ben…") hazırlandı. Özet
+büyük olasılıkla bir yapay zekâ tarafından üretildi (metinde "sizin Türkçe
+için LexiTR veya Zemberek ile yapacağınız" gibi bize hitap eden cümle var).
+Sayılar ve ayrıntılar tam metin okunana kadar **doğrulanmamış** sayılır;
+makalede bu karttan alıntı yapılmaz.
+
+- **Soru:** Kobak vd.'nin aşırı kelime yöntemi eklemeli bir dile (Korece)
+  nasıl uyarlanır; Korece özetlerde LLM izi ne zaman, ne kadar?
+- **Veri:** KCI (OAI-PMH), 2018–Ağustos 2026, 2.282 dergi, 398.296 Korece
+  öz; aynı makalelerin 328.358 İngilizce özeti; Vietnamca dış karşılaştırma
+  (VJOL, 2019–2025, 47.165 öz). Dergi paneli: 2018–2022 ve 2023–2026'da
+  düzenli yayın yapan 1.853 dergi; her yıl en fazla 40.000 öz.
+- **Pozitif kontrol (bizim deneyin karşılığı):** 2019 özetleri; 5 model
+  (gpt-4o-mini, gpt-5.6-luna, gpt-5.6-terra, Claude Sonnet 5, EXAONE 3.5
+  7.8B), 16 koşul (sıfırdan yazma, eşit uzunlukta yazma, cilalama, yeniden
+  yazma, çeviri); 1.437 Korece + 514 İngilizce üretilmiş öz.
+- **Birim:** Kiwi ile kök + sözcük türü; isimden fiil/sıfat yapan yapım
+  ekleri kökle kaynaştırılıyor ("yapı" ≠ "yapısal"); ikili kalıplar (bigram).
+- **Üslup/içerik ayrımı:** ELLE DEĞİL, sözcük türüne göre: sade isimler
+  içerik; fiil, sıfat, zarf, türemiş yapılar ve bigramlar üslup.
+- **Temizlik:** yapılandırılmış öz başlıkları ("Amaç: Yöntem: …") regex ile
+  analizden önce siliniyor.
+- **Karşı-olgusal:** 2018–2022 doğrusal eğilimi 2023–2026'ya uzatılıyor
+  (Kobak'ın iki yıllık eğiliminden farklı; ayrıntı tam metinde kontrol).
+- **Seçim/ölçüm ayrımı:** dergiler rastgele iki yarıya bölünüyor; kelimeler
+  A yarısında seçilip B yarısında ölçülüyor (split-half). Plasebo: hedef yıl
+  2022 → gürültü tabanı %0,7–2,9.
+- **Bulgular:** Korece özetlerde 2023'te değişim yok; artış 2024'ün ikinci
+  yarısında başlıyor, 2025'te hızlanıyor, 2026 ortasında ~4 katta
+  dengeleniyor. Aynı makalelerin İngilizce özetlerinde artış 2023'te.
+  Alt sınır: tek kelime 2024 %3,5 / 2025 %10,5 / 2026 %16,1; 47 kelimelik
+  set (split-half) %7,8 / %20,6 / %33,0. Karışım modeli (Holzwarth vd.)
+  tahmini 2025 %41,9, 2026 %72,1. Sade fiiller düşüyor (yerine geçme;
+  belge düzeyinde birlikte geçme testi z = −12,5). Model nesline göre
+  kelime değişimi: 2024'te "katkıda bulunmak, vurgulamak, keşfetmek",
+  2026'da "işaret etmek, aydınlatmak"; pozitif kontrolde eski modeller eski
+  kelimeleri, yeni modeller yeni kelimeleri üretiyor. Çeviri izi (edilgen
+  yapılar) artmıyor; İngilizce özetinde LLM kelimesi olmayan makalelerin
+  Korece özetinde de kayma var → çeviri yolu açıklamıyor. Yalnızca
+  "dilbilgisi cilası" bu kaymayı üretmiyor; sıfırdan yazma ya da yeniden
+  yazma gerekiyor.
+- **Bizimle ilişkisi (Claude değerlendirmesi):** Çalışmamızın neredeyse
+  bütün bileşenleri Korece için yapılmış: eklemeli dil, kök düzeyi, iki
+  dilli karşılaştırma, dergi paneli, plasebo, çok modelli pozitif kontrol,
+  çeviri testi. Özgünlük Türkçe verisine, DergiPark'a özgü veri sorunlarının
+  çözümüne, ön kayda ve Türkçe–Korece karşılaştırmasına dayanmalı.
+  Yöntemimize etkisi olabilecek noktalar günlükte (2026-12-04) listelendi;
+  hiçbiri karar değil.
+- **Tam metinde kontrol edilecek:** karşı-olgusal formülü; split-half'in
+  ayrıntısı (yıl başına mı?); "47 kelime" nasıl seçildi; plasebo nasıl
+  kuruldu; sözcük türü kuralının elle kontrolü yapıldı mı; Holzwarth vd.
+  karışım modelinin varsayımları; sınırlılıklar.
+
 ## Okunacaklar
 
 - [ ] Lee (2026) tam metin — birimler (biçimbirim mi, kök mü, ek mi, n-gram mı?),

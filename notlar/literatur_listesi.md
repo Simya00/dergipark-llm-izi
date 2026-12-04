@@ -28,7 +28,7 @@ sayılır; özellikle "tanınmadı" olanlar uydurma olabilir.
 
 | no | kaynak | konu | düzey | nereden | eklenme | künye | durum |
 |---|---|---|---|---|---|---|---|
-| 1 | Lee (2026), *An LLM-Associated Register Shift in Korean Journal Abstracts: A Morphology-Aware Excess-Vocabulary Study, 2018–2026*, arXiv:2609.07447 | b | A | web araması (2026-10-24) | 2026-10-24 | bilinen | okunacak |
+| 1 | Lee (2026), *An LLM-Associated Register Shift in Korean Journal Abstracts: A Morphology-Aware Excess-Vocabulary Study, 2018–2026*, arXiv:2609.07447 | b | A | web araması (2026-10-24) | 2026-10-24 | bilinen | ikincil özet okundu (2026-12-04, kart `literatur.md`); tam metin bekleniyor |
 | 2 | Kobak, González-Márquez, Horvát, Lause (2025), *Delving into LLM-assisted writing in biomedical publications through excess vocabulary*, Science Advances 11(27); arXiv:2406.07016 | a | A | kaynak çalışma | 2026-10-24 | bilinen (kodu okundu 2026-11-11; makale metni okunmadı) | okunacak |
 
 ## Öncelik 2 — Lee ve Kobak'ın kaynakçasından seçilecekler
@@ -38,7 +38,8 @@ buraya eklenir (hangi makalenin kaynakçasından geldiği "nereden" sütununa).
 
 | no | kaynak | konu | düzey | nereden | eklenme | künye | durum |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| 23 | Holzwarth vd., karışım modeli ile LLM yaygınlık tahmini (alt sınırın ötesinde) | a | A | Lee (2026) özeti | 2026-12-04 | bulunmalı (yıl, başlık) | okunacak |
+| 24 | Kiwi (Korece biçimbilim çözümleyicisi) — yalnızca Türkçe karşılığı (Zemberek) yanında anmak için | e | C | Lee (2026) özeti | 2026-12-04 | bulunmalı | — |
 
 ## Öncelik 3 — sonra bunlar
 

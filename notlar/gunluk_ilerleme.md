@@ -1765,3 +1765,13 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   önce Lee (2026) ve Kobak vd. (2025), sonra ikisinin kaynakçasından işe
   yarayanlar, sonra geri kalanlar; günde 1–2 kaynak. Bu oturumdan arXiv,
   Crossref ve Semantic Scholar'a erişim yok (ağ engeli).
+- Lee (2026) için kullanıcının yapıştırdığı ikincil özet (birinci ağızdan,
+  büyük olasılıkla yapay zekâ üretimi) `literatur.md`'ye okuma kartı olarak
+  yazıldı; "tam metinden doğrulanmadı" işaretli. Listeye Holzwarth vd.
+  (karışım modeli) ve Kiwi eklendi. Claude'un çıkardığı, yöntemimize
+  etkisi olabilecek noktalar (KARAR DEĞİL, kullanıcıya sunuldu):
+  yapılandırılmış öz başlıklarının analizden önce silinmesi; üslup/içerik
+  ayrımında sözcük türüne dayalı otomatik kural (elle işaretlemeye sağlamlık
+  karşılaştırması); dergileri ikiye bölen split-half seçim/ölçüm; deneyde
+  eski nesil bir model; "yalnızca cila" koşulunun ayrı raporlanması;
+  belge düzeyinde yerine geçme testi.
