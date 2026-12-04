@@ -110,7 +110,8 @@ yapılacak cümleler İngilizce özgün metinden alınmalı.
 
 **Kaynak durumu:** Bu kart tam metinden DEĞİL, kullanıcının yapıştırdığı
 birinci ağızdan yazılmış bir özetten ("bu tezde ben…") hazırlandı. Özet
-büyük olasılıkla bir yapay zekâ tarafından üretildi (metinde "sizin Türkçe
+(kullanıcının açıklaması, 2026-12-04: PDF bir yapay zekâya çevirtilip "tez
+sunuyormuş gibi özetle" komutuyla özetletildi) bir yapay zekâ tarafından üretildi (metinde "sizin Türkçe
 için LexiTR veya Zemberek ile yapacağınız" gibi bize hitap eden cümle var).
 Sayılar ve ayrıntılar tam metin okunana kadar **doğrulanmamış** sayılır;
 makalede bu karttan alıntı yapılmaz.
