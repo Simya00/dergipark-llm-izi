@@ -163,6 +163,14 @@ def durum_yaz(veri):
         uygun = [o for o in veri["ornekler"] if (o.get(kaynak_alan(k)) or "").strip()]
         dolu = sum(1 for o in uygun if o["cevaplar"].get(alan_adi(k), "").strip())
         print(f"  claude {k:<8} cevaplar['{alan_adi(k)}']: {dolu}/{len(uygun)} dolu")
+        # donen model surumu: farkli gunlerde alinan cevaplar ayni surumden mi? (tek satir olmali)
+        surum = {}
+        for o in uygun:
+            m = o.get("api", {}).get(alan_adi(k), {}).get("donen_model")
+            if m and o["cevaplar"].get(alan_adi(k), "").strip():
+                surum[m] = surum.get(m, 0) + 1
+        if surum:
+            print("           donen model: " + ", ".join(f"{m} ({c})" for m, c in surum.items()))
 
 
 def durum(arg):

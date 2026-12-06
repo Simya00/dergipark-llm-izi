@@ -1789,3 +1789,12 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   sorun yok.
 - Bekleyen kullanıcı onayları: A (13 örneği değiştir), K2/K3 komut metinleri,
   ChatGPT model adı.
+- Kullanıcı: Claude K1 Excel'i istedi → `deney/claude_K1_ornekler_ve_cevaplar.xlsx`
+  (200 gönderilen özet + cevap; 13 İngilizce orijinal kırmızı).
+- **Karar (kullanıcı): 13 örnek değiştirilecek (A); 200 örnek baştan
+  gönderilmeyecek**, yalnızca yeni 13 örnek Claude K1'e; K2/K3 ve ChatGPT
+  temiz 200 örnekle. Göndermeden önce yeni örnekler kullanıcıya gösterilecek
+  (Türkçe olduğundan emin olmak için). yontem §9'a yazıldı.
+- `claude_batch.py durum`: her koşulda dönen model sürümü ve kaç cevapta
+  olduğu da yazılıyor (iki farklı günde alınan cevaplar aynı sürümden mi).
+- Hâlâ bekleyen: K2/K3 komut metinlerinin açık onayı, ChatGPT model adı.

@@ -755,6 +755,19 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   çalıştırılacak; kullanıcı tahmini toplam ~30 $. Gemini'nin düşmesi
   durumunda en az iki model (ChatGPT + Claude) şartı korunur (ortak
   işaretçi kuralı).
+- **İngilizce orijinalli 13 örnek (kullanıcı, 2026-12-06):** Otomatik
+  kontrol 200 örneğin 13'ünde (%6,5; no 9, 49, 66, 71, 73, 75, 107, 110,
+  121, 130, 159, 169, 183) "Türkçe özet" alanında İngilizce metin buldu
+  (dergi yanlış alana girmiş; örnekler Ekim'de, dil temizliğinden önce
+  seçilmişti). Karar: bu 13 örnek `deney_hazirla.py --degistir` ile aynı
+  seçim kuralına göre kullanılmamış dergilerden yenileriyle değiştirilir.
+  200 örnek baştan GÖNDERİLMEZ: Claude K1'e yalnızca yeni 13 örnek sorulur
+  (187 cevap 2026-12-04 tarihli kalır). Aynı model adı ve komut; her cevabın
+  dönen model sürümü kayıtlıdır ve iki günün sürümü aynı mı diye kontrol
+  edilir (`claude_batch.py durum`). Göndermeden önce yeni örnekler
+  `ornek_kontrol.py` ile ve kullanıcının gözüyle kontrol edilir (Türkçe mi,
+  İngilizce özeti var mı). K2, K3 ve ikinci model yalnızca değiştirilmiş
+  200 örnekle çalıştırılır; İngilizce orijinaller hiçbir yere gönderilmez.
 
 ### 9.1 Deney çıktılarının analizi — ÖNERİ (Claude, 2026-12-04; ONAY BEKLİYOR, sayımdan önce)
 
