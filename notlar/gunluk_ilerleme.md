@@ -1773,3 +1773,19 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
     "altmış yıl") ya da biçim (χ2 → χ², m-3 → m⁻³, boşluk). Otomatik
     kontrolde bilgi kaybı bulunmadı. (Gözlem: rakamı yazıya çevirmek bir
     üslup tercihi; sayımda kelime olarak görünecek.)
+
+## 2026-12-06
+
+- Kullanıcı birkaç gün hastaydı; plan yeniden sıralandı (öncelik: hocayla
+  ortak karar ve yazım).
+- Kullanıcı: Claude'a K2/K3, ayrıca ChatGPT'ye gönderilsin; ama önce
+  değiştirilecek (yeni gelen) örneklere bakılsın, sorunluysa para boşa gitmesin.
+- `deney/ornek_kontrol.py` (yeni; hiçbir istek göndermez): orijinal metinlerde
+  TR özet Türkçe mi ve 400–1500 karakter mi (seçimle AYNI kural, yeni eşik
+  yok), EN özet (K3 girdisi) boş / İngilizce değil / TR ile aynı mı, aynı
+  dergiden iki örnek var mı; `--yedek` ile yeni gelen örnekleri
+  `yeni_ornekler.xlsx`'e yazar (kullanıcı okur, "sorun var mı? E/H").
+  Mevcut dosyada denendi: bilinen 13 İngilizce örneği aynen buldu, başka
+  sorun yok.
+- Bekleyen kullanıcı onayları: A (13 örneği değiştir), K2/K3 komut metinleri,
+  ChatGPT model adı.
