@@ -1804,3 +1804,18 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
 - Sahte veriyle test edildi (sınır yokken 283, 3 ile 274 Ü gövdesi; n>1'de
   seçenek reddediliyor). Gerçek hesabı kullanıcı kendi bilgisayarında
   çalıştıracak.
+
+## 2026-12-07
+- Kullanıcı K2/K3 komutlarını Lee (2026) ile karşılaştırmak istedi. Lee'nin
+  komut metinleri elimizde YOK (yalnızca yapay zekâ özetinde koşul adları:
+  sıfırdan yazma, eşit uzunlukta yazma, cilalama, yeniden yazma, çeviri);
+  tam metnin eki istendi.
+- Claude eleştirisi (karar değil): K2 ("yalnızca yazım/noktalama/dil
+  bilgisi, başka değişiklik yok") kendi amacını (kelimeler komuttaki
+  "akademik" sözünden mi, modelden mi?) sınayamaz: değişiklik yasaklandığı
+  için kelime eklenmemesi beklenir. Asıl kontrol: K1 ile aynı serbestlikte
+  ama "akademik" sözü olmayan komut. K3: yön (İng→Tr) Türk yazarlar için
+  gerçekçi değil; yazarın Türkçe özeti K3'ün tam karşılığı değil (taban
+  sorunu); İngilizce özetler dil/uzunluk süzgecinden geçmemiş. Sıfırdan
+  yazma koşulu yok (Lee'ye göre etkiyi asıl o üretiyor). Öneriler sohbette;
+  kullanıcı kararı bekleniyor. K2/K3 henüz gönderilmedi.
