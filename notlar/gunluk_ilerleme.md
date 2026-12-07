@@ -1834,3 +1834,7 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   denendi). claude_batch / api_yeniden_yaz / README güncellendi.
 - K3'ün üç sorunu (kullanıcı) yontem §9'a yazıldı; karar bekliyor
   (Claude önerisi: çıkarılsın).
+- K3 tutuldu; metin kullanıcıdan ("akademik"siz). `--kosullar-ekle` eski K3
+  metnini, hiç çeviri cevabı yoksa, yenisiyle günceller. K3 analiz kuralı
+  önerisi (Ü gövde sıklığı; K3↔yazar, K3↔K1) yontem §9'a — onay bekliyor.
+  `ornek_kontrol.py`'ye EN kısa (<300) / kesik (noktalama yok) uyarısı.

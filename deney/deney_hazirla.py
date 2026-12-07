@@ -60,7 +60,8 @@ KOMUT = ("Aşağıdaki akademik özeti, anlamını ve bulgularını değiştirme
 # -yalnizca yazim/noktalama- hic gonderilmeden bununla degistirildi)
 KOMUT_NOTR = ("Aşağıdaki özeti, anlamını ve bulgularını değiştirmeden yeniden düzenle. Sadece "
               "düzenlenmiş özeti yaz; başlık, açıklama veya not ekleme.\n\n")
-KOMUT_CEVIRI = ("Aşağıdaki İngilizce akademik özeti Türkçeye çevir. Sadece çeviriyi yaz; başlık, "
+# K3 (2026-12-07, kullanici metni): "akademik" sozu cikarildi (K2 ile ayni mantik)
+KOMUT_CEVIRI = ("Aşağıdaki İngilizce özeti Türkçeye çevir. Sadece çeviriyi yaz; başlık, "
                 "açıklama veya not ekleme.\n\n")
 
 
@@ -77,6 +78,12 @@ def kosullar_ekle(arg):
         del veri["komutlar"]["duzelt"]
         veri["komutlar"]["notr"] = KOMUT_NOTR
         print("Eski K2 (duzelt, hic gonderilmemisti) -> yeni K2 (notr) ile degistirildi.")
+    if veri["komutlar"].get("ceviri") != KOMUT_CEVIRI:
+        # K3 metni degistiyse: yalnizca HIC ceviri cevabi yoksa guncellenir
+        if any(k.endswith("_ceviri") and c.strip() for o in veri["ornekler"] for k, c in o["cevaplar"].items()):
+            raise SystemExit("K3 (ceviri) cevaplari var; komut degistirilmedi.")
+        veri["komutlar"]["ceviri"] = KOMUT_CEVIRI
+        print("K3 (ceviri) komutu yeni metinle guncellendi (hic gonderilmemisti).")
     istenen = {o["oai_id"] for o in veri["ornekler"]}
     en = {}
     with open(arg.girdi, encoding="utf-8") as g:

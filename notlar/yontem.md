@@ -795,6 +795,18 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   (ortak etiket listesi) karşılaştırılır, ayrıca K3 ↔ K1; analizden önce
   yazılmalı; (3) İngilizce özetlere uzunluk/kesiklik kontrolü eklenmeli.
   Claude önerisi: K3 bu makaleden çıkarılsın (ikinci çalışmaya).
+- **K3 tutuldu, metin değişti (kullanıcı, 2026-12-07; hiç gönderilmeden):**
+  "Aşağıdaki İngilizce özeti Türkçeye çevir. Sadece çeviriyi yaz; başlık,
+  açıklama veya not ekleme." ("akademik" sözü çıkarıldı.) Makalede
+  "gerçek dünyadaki en olası yol" olarak DEĞİL, yan deney olarak sunulur.
+  **K3 analiz kuralı (ÖNERİ, sayımdan önce onaylanmalı):** eklenen kelime
+  sayılmaz; yalnızca ortak etiket listesindeki Ü gövdelerinin 1000 kelimede
+  sıklığı karşılaştırılır: (a) K3 çıktısı ↔ yazarın kendi Türkçe özeti
+  (kullanıcı önerisi), (b) K3 ↔ K1 aynı örneklerde (Claude ekledi; ikisi de
+  LLM çıktısı, "çeviri olmak" etkisini kısmen ayırır). İngilizce özet
+  kontrolü genişletildi (`ornek_kontrol.py`): 300 karakterden kısa ve
+  noktalama ile bitmeyen (kesik olabilir) özetler işaretlenir; eşikler
+  Claude'un seçimi, otomatik çıkarma yok, gözle bakılır.
 
 ### 9.1 Deney çıktılarının analizi — ÖNERİ (Claude, 2026-12-04; ONAY BEKLİYOR, sayımdan önce)
 
