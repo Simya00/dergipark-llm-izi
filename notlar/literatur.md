@@ -163,6 +163,75 @@ makalede bu karttan alıntı yapılmaz.
   kuruldu; sözcük türü kuralının elle kontrolü yapıldı mı; Holzwarth vd.
   karışım modelinin varsayımları; sınırlılıklar.
 
+## Okuma kartı: Lee (2026) — TAM METİN §3–5.2 (2026-12-07)
+
+Kaynak: kullanıcının yapıştırdığı İngilizce özgün metin (§3.1–§5.2 başı).
+Bu bölümler için önceki "ikincil özet" kartının yerine geçer.
+
+- **Veri (§3.1):** KCI OAI-PMH, Hangul içeren ≥80 karakter öz; 398.296
+  kayıt, 2.282 dergi, 2018–Ağustos 2026; yıl başına üst sınır (40.000),
+  ham sayılar yıllar arasında karşılaştırılmıyor. Aynı metne sahip 102 kayıt
+  bırakılmış. Yanlılıklar açıkça yazılmış: akredite dergiler; öz, makalenin
+  en cilalı kısmı → özdeki yaygınlık tam metindeki yaygınlık değil.
+- **İngilizce:** küçük harfli kelime biçimleri, **≥3 harf**, kök bulma yok
+  (bizim 2026-12-04 ≥3 tartışmasına dayanak: Kobak ≥4, Lee İngilizcede ≥3).
+- **Pozitif kontrol (§3.3), 16 koşul, hep 2019 malzemesi:**
+  - Taslak: 3 OpenAI modeli, 100 başlıktan, 300–400 karakter.
+  - Eşit uzunluk: başlıktan 600–700 karakter (başka başlık örneği → uzunluk
+    etkisi örnek farkından tam ayrılmıyor; yazarlar kendisi söylüyor).
+  - Düzenleme (editing): gerçek 2019 özetini "içeriği değiştirmeden cilala"
+    (polish without changing the content); çiftli.
+  - Yeniden yazma: özgün öz "kaba taslak (초고)" diye verilip "gönderim
+    standardına göre yeniden yaz; içerik ve bulgular kalsın, cümle yapısı
+    ve ifadeler serbest". Yazarlara göre gerçek kullanıma en yakın koşul.
+  - Çeviri: makalenin İngilizce özeti → "gönderim standardında Korece öz"
+    (yalın çeviri DEĞİL; çeviri + cilalama).
+  - Claude Sonnet 5: Claude Code CLI, araçsız, tek satırlık nötr sistem
+    komutu, varsayılan örnekleme, düşünme kapalı; cilalanmış öz uzunluğu
+    643 / özgün 630 karakter.
+  - Yalnızca yazım/dil bilgisi düzeltme koşulu YOK.
+  - Komut metinlerinin kendisi bu bölümde yok (ekte olabilir).
+- **Birim (§4.1):** Kiwi; kök+etiket; Çince kökenli isim + yapma eki
+  (하다) ve 적/화/성 ekleri kökle birleşik (Ek E'de kapalı hali); cümlecik
+  içi bitişik ikililer. Üslup = sade cins isim dışındaki her şey; kaba
+  olduğunu kendileri söylüyor.
+- **Öz başlıkları (§4.2):** "목적: 방법: …" düzenli ifadeyle siliniyor;
+  iki nokta olmadan yazılanlar kaçıyor ("목적 본 연구는") → elle hariç.
+- **Panel (§4.3):** taban ve hedef döneminde ≥5 öz (gevşek); katı panel
+  aynı sıralamayı vermiş.
+- **Karşı-olgusal (§4.4):** 2018–2022 en küçük kareler doğrusu, sıfırda
+  kesiliyor; oran paydasında taban (½ ortalama, 1/N). Kobak kuralı ve
+  eğilimsiz model §5.8'de.
+- **Belirsizlik (§4.5):** dergi kümeli bootstrap (dergiler yeniden
+  örnekleniyor). İşaretçiler "aynı derlemin önceki bir geçişinde
+  sabitlendi; bu ön kayıttan zayıftır" (yazarların kendi ifadesi → bizim
+  ön kaydımız gerçek bir üstünlük).
+- **Alt sınır (§4.7):** tek kelime en büyük δ (yıllar arası
+  karşılaştırmada yalnızca r ≥ 1,5; sınırsız hali de veriliyor) ve
+  split-half küme sınırı. "En büyük değer sıfır hipotezinde yukarı
+  yanlıdır" → plasebo düzeyinin üstü anlamlı sayılıyor.
+  **Tanımlama varsayımları:** A1 karşı-olgusal eğilim; A2 atfetme (fazlalık
+  modelin dokunmadığı yazımdan gelmiyor; model üslubunu okuyup taklit
+  eden insanı ayıramayız); A3 bir öz en fazla bir kez (tanım gereği). Bu
+  yüzden "koşullu alt sınır" diyorlar.
+  **Senaryo:** P = πs + (1−π)q → π = (P−Q)/(s−Q); s pozitif kontrolden
+  koşul koşul ölçülüyor; yaygınlık TAHMİNİ olarak değil, komut ve modele
+  bağlı senaryolar olarak sunuluyor.
+- **Negatif kontrol (§5.1):** hedef 2022, taban 2018–2021: en büyük üslup
+  fazlalığı 0,7 puan (oran 1,01); üç plasebo yılında en çok 1,4 puan.
+- **Zaman seyri (§5.2):** 2023'te hareket yok (en büyük 1,0 puan, plasebo
+  aralığında); 2024 ılımlı; 2025'te genlik ikiye katlanıyor; 2026'da ikinci
+  grup zirvede, ilk grup (기여하다, 강조하다, 탐구하다) geri çekiliyor.
+- **İkincil özetle karşılaştırma (yapay zekâ özetinin hataları):**
+  - Özet "Holzwarth vd. karışım modeli tahmini %41,9 / %72,1" diyordu;
+    metin bunu açıkça tahmin değil "senaryo" diye sunuyor ve bu bölümde
+    Holzwarth'ı anmıyor (§5.10 okununca kesinleşecek).
+  - Özet "yalnızca dil bilgisi cilası kaymayı üretmiyor" diyordu; Lee'de
+    yalın dil bilgisi düzeltme koşulu yok, "editing" = içeriği değiştirmeden
+    cilalama. Sonuç §5.6/§5.10'da kontrol edilecek.
+  - Plasebo "%0,7–2,9": 0,7 ve ≤1,4 (1,5) doğrulandı; 2,9 §5.8'de
+    (uzun ufuk) kontrol edilecek.
+
 ## Okunacaklar
 
 - [ ] Lee (2026) tam metin — birimler (biçimbirim mi, kök mü, ek mi, n-gram mı?),

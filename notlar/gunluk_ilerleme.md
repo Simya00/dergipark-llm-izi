@@ -1819,3 +1819,8 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   sorunu); İngilizce özetler dil/uzunluk süzgecinden geçmemiş. Sıfırdan
   yazma koşulu yok (Lee'ye göre etkiyi asıl o üretiyor). Öneriler sohbette;
   kullanıcı kararı bekleniyor. K2/K3 henüz gönderilmedi.
+- Kullanıcı Lee (2026) özgün metninin §3–§5.2'sini yapıştırdı → literatur.md
+  yeni kart (tam metin). Yapay zekâ özetinin iki hatası/abartısı bulundu
+  (karışım "tahmini" aslında senaryo; "dil bilgisi cilası" koşulu yok,
+  koşul "içeriği değiştirmeden cilala"). Lee'nin koşulları K1/K2/K3 ile
+  eşlendi; öneriler sohbette, karar kullanıcıda.
