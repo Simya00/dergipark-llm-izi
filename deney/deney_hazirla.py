@@ -54,9 +54,12 @@ KOMUT = ("Aşağıdaki akademik özeti, anlamını ve bulgularını değiştirme
          "açıklama veya not ekleme.\n\n")
 
 
-# Ek kosullar (2026-11-28; dis degerlendirme onerisi, kullanici onayi): notr duzeltme ve ceviri.
-KOMUT_DUZELT = ("Aşağıdaki akademik özetteki yalnızca yazım, noktalama ve dil bilgisi hatalarını düzelt. "
-                "Başka hiçbir değişiklik yapma. Sadece düzeltilmiş özeti yaz; açıklama ekleme.\n\n")
+# Ek kosullar (2026-11-28; dis degerlendirme onerisi, kullanici onayi): K2 ve ceviri.
+# K2 (2026-12-07, kullanici metni): K1'in AYNISI, yalnizca "akademik" sozleri cikarildi ->
+# kelimeler "akademik yap" isteginden mi, modelin kendisinden mi geliyor? (eski K2 "duzelt"
+# -yalnizca yazim/noktalama- hic gonderilmeden bununla degistirildi)
+KOMUT_NOTR = ("Aşağıdaki özeti, anlamını ve bulgularını değiştirmeden yeniden düzenle. Sadece "
+              "düzenlenmiş özeti yaz; başlık, açıklama veya not ekleme.\n\n")
 KOMUT_CEVIRI = ("Aşağıdaki İngilizce akademik özeti Türkçeye çevir. Sadece çeviriyi yaz; başlık, "
                 "açıklama veya not ekleme.\n\n")
 
@@ -64,9 +67,16 @@ KOMUT_CEVIRI = ("Aşağıdaki İngilizce akademik özeti Türkçeye çevir. Sade
 def kosullar_ekle(arg):
     veri = json.loads(CIKTI.read_text(encoding="utf-8"))
     if "komutlar" not in veri:
-        veri["komutlar"] = {"duzenle": veri["komut"], "duzelt": KOMUT_DUZELT, "ceviri": KOMUT_CEVIRI}
+        veri["komutlar"] = {"duzenle": veri["komut"], "notr": KOMUT_NOTR, "ceviri": KOMUT_CEVIRI}
     else:
         print("komutlar zaten var; degistirilmedi.")
+    if "duzelt" in veri["komutlar"]:
+        # eski K2: yalnizca HIC cevap yoksa yenisiyle degistirilir (gonderilmis bir komut degistirilmez)
+        if any(k.endswith("_duzelt") and c.strip() for o in veri["ornekler"] for k, c in o["cevaplar"].items()):
+            raise SystemExit("Eski K2 (duzelt) cevaplari var; komut degistirilmedi.")
+        del veri["komutlar"]["duzelt"]
+        veri["komutlar"]["notr"] = KOMUT_NOTR
+        print("Eski K2 (duzelt, hic gonderilmemisti) -> yeni K2 (notr) ile degistirildi.")
     istenen = {o["oai_id"] for o in veri["ornekler"]}
     en = {}
     with open(arg.girdi, encoding="utf-8") as g:

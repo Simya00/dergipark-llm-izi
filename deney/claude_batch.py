@@ -29,7 +29,7 @@ Kullanim (deney/ klasorunde):
   python3 claude_batch.py gonder --model <model> --kosul duzenle --sinir 3   # once 3 ornekle deneme
   python3 claude_batch.py topla
   python3 claude_batch.py gonder --model <model> --kosul duzenle            # kalanlar
-  python3 claude_batch.py gonder --model <model> --kosul duzelt
+  python3 claude_batch.py gonder --model <model> --kosul notr
   python3 claude_batch.py gonder --model <model> --kosul ceviri
   python3 claude_batch.py durum
 """
@@ -159,7 +159,7 @@ def topla(arg):
 
 
 def durum_yaz(veri):
-    for k in ("duzenle", "duzelt", "ceviri"):
+    for k in ("duzenle", "notr", "ceviri"):
         uygun = [o for o in veri["ornekler"] if (o.get(kaynak_alan(k)) or "").strip()]
         dolu = sum(1 for o in uygun if o["cevaplar"].get(alan_adi(k), "").strip())
         print(f"  claude {k:<8} cevaplar['{alan_adi(k)}']: {dolu}/{len(uygun)} dolu")
@@ -185,7 +185,7 @@ def main():
     alt = p.add_subparsers(dest="komut", required=True)
     g = alt.add_parser("gonder")
     g.add_argument("--model", required=True, help="tam model adi (ornegin Anthropic model listesinden)")
-    g.add_argument("--kosul", choices=["duzenle", "duzelt", "ceviri"], default="duzenle")
+    g.add_argument("--kosul", choices=["duzenle", "notr", "ceviri"], default="duzenle")
     g.add_argument("--sinir", type=int, help="yalnizca bu kadar ornek (deneme icin)")
     g.add_argument("--kuru", action="store_true", help="gondermeden ilk istegi goster")
     alt.add_parser("topla")

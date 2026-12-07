@@ -155,7 +155,7 @@ def hesapla(arg, veri):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("komut", choices=["otomatik", "excel", "hesapla"])
-    p.add_argument("--alan", default="claude", help="cevap alani: claude, claude_duzelt, gemini ...")
+    p.add_argument("--alan", default="claude", help="cevap alani: claude, claude_notr, gemini ...")
     p.add_argument("--uzerine-yaz", action="store_true")
     arg = p.parse_args()
     veri = json.loads(DENEY.read_text(encoding="utf-8"))

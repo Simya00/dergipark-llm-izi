@@ -778,6 +778,23 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   örnekle 200'e TAMAMLANMAZ; İngilizce özeti olan ve gözle kontrolde gerçekten
   İngilizce çıkan örneklerle (~122–128) yapılır. Sınırlılık: K3 örneklemi
   K1/K2'den küçük ve İngilizce özet giren dergilerle sınırlı.
+- **K2 değişti (kullanıcı, 2026-12-07; hiç gönderilmeden):** Eski K2
+  ("yalnızca yazım, noktalama ve dil bilgisi hatalarını düzelt") yerine,
+  K1 komutunun "akademik" sözleri çıkarılmış hali (kullanıcının metni):
+  "Aşağıdaki özeti, anlamını ve bulgularını değiştirmeden yeniden düzenle.
+  Sadece düzenlenmiş özeti yaz; başlık, açıklama veya not ekleme."
+  Gerekçe: K1 ile K2 arasındaki TEK fark "akademik" isteği → eklenen
+  kelimeler bu istekten mi, modelin kendi yeniden yazma alışkanlığından mı
+  geliyor, ayrılabilir. Bedeli: "yalnızca düzelt" türü en hafif kullanım
+  ölçülmüyor. Kod adı `notr` (alan `cevaplar[<model>_notr]`).
+- **K3 hakkında açık sorunlar (kullanıcı, 2026-12-07; karar bekliyor):**
+  (1) yön gerçekçi değil (Türk yazarlar çoğunlukla TR→EN çevirtir; Lee 2026
+  çeviri yolunun kaymayı açıklamadığını bildiriyor — kaynak sayfası
+  kullanıcı tarafından kontrol edilecek); (2) karşılaştırma tabanı: yazarın
+  Türkçe özeti İngilizcenin çevirisi değil → yalnızca Ü gövdelerinin oranı
+  (ortak etiket listesi) karşılaştırılır, ayrıca K3 ↔ K1; analizden önce
+  yazılmalı; (3) İngilizce özetlere uzunluk/kesiklik kontrolü eklenmeli.
+  Claude önerisi: K3 bu makaleden çıkarılsın (ikinci çalışmaya).
 
 ### 9.1 Deney çıktılarının analizi — ÖNERİ (Claude, 2026-12-04; ONAY BEKLİYOR, sayımdan önce)
 

@@ -1828,3 +1828,9 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   Eskişehir, Günışığı, Rifâî gibi Türkçe adlar var). → K3 örneklemi **128**.
   Dil tahmininin bu zayıflığı (yer/özel adlar) sınırlılık değil, yalnızca
   kontrol aracının notu.
+- K2 değişti (kullanıcı metni, "akademik"siz K1); kod adı `notr`.
+  `deney_hazirla.py --kosullar-ekle` var olan dosyada eski `duzelt`
+  komutunu, YALNIZCA hiç cevap yoksa, yenisiyle değiştirir (kopya dosyada
+  denendi). claude_batch / api_yeniden_yaz / README güncellendi.
+- K3'ün üç sorunu (kullanıcı) yontem §9'a yazıldı; karar bekliyor
+  (Claude önerisi: çıkarılsın).

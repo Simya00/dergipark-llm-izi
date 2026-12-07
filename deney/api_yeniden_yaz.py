@@ -17,7 +17,7 @@ Kararlar (kullanici, 2026-11-07):
 
 KOSULLAR (2026-11-28; dis degerlendirme onerisi; komutlar deney_ornekleri.json "komutlar"):
   --kosul duzenle : (varsayilan) eski KOMUT ile Turkce ozet  -> cevaplar[<alan>]
-  --kosul duzelt  : notr komut (yalnizca yazim/dil bilgisi)   -> cevaplar[<alan>_duzelt]
+  --kosul notr    : K1 komutunun "akademik"siz hali (2026-12-07) -> cevaplar[<alan>_notr]
   --kosul ceviri  : ayni makalenin INGILIZCE ozeti -> Turkceye -> cevaplar[<alan>_ceviri]
   (once: python3 deney_hazirla.py --kosullar-ekle)
 
@@ -149,7 +149,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("saglayici", choices=sorted(SAGLAYICILAR))
     p.add_argument("--model", help="tam model surum adi (saglayicinin listesinden); --durum disinda zorunlu")
-    p.add_argument("--kosul", choices=["duzenle", "duzelt", "ceviri"], default="duzenle")
+    p.add_argument("--kosul", choices=["duzenle", "notr", "ceviri"], default="duzenle")
     p.add_argument("--durum", action="store_true", help="hicbir sey gonderme; her kosulda kac cevap dolu, yaz")
     p.add_argument("--sinir", type=int, help="yalnizca bu kadar bos ornegi doldur (deneme icin)")
     p.add_argument("--kuru", action="store_true", help="hicbir sey gonderme; ilk istegi ekrana bas")
@@ -172,7 +172,7 @@ def main():
         return "ozet_en" if kosul == "ceviri" else "ozet_tr"
 
     if arg.durum:
-        for k in ("duzenle", "duzelt", "ceviri"):
+        for k in ("duzenle", "notr", "ceviri"):
             uygun = [o for o in veri["ornekler"] if (o.get(kaynak_alan(k)) or "").strip()]
             dolu = sum(1 for o in uygun if o["cevaplar"].get(alan_adi(k), "").strip())
             print(f"  {arg.saglayici:<9} {k:<8} cevaplar['{alan_adi(k)}']: {dolu}/{len(uygun)} dolu")
