@@ -8,8 +8,8 @@ metinlere bakar (model cevaplarina bakmaz):
   1. ozet_tr (K1, K2'nin girdisi): Turkce mi, 400-1500 karakter mi
      (ornek seciminin AYNI kurallari; yeni esik yok)
   2. ozet_en (K3'un girdisi, --kosullar-ekle sonrasi): bos mu, Ingilizce mi,
-     ozet_tr ile ayni metin mi, 300 karakterden kisa mi, noktalama ile bitmiyor mu
-     (kesik olabilir). Esikler Claude'un secimi; hicbir ornek otomatik cikarilmaz.
+     ozet_tr ile ayni metin mi, 400 karakterden (TR alt siniri) kisa mi, noktalama ile bitmiyor mu
+     (kesik olabilir). Hicbir ornek otomatik cikarilmaz.
   3. ayni dergiden iki ornek var mi
   4. --yedek verilirse: yedekte olmayan (YENI gelen) ornekleri listeler ve
      okumaniz icin yeni_ornekler.xlsx yazar (solda TR, sagda EN ozet).
@@ -30,7 +30,7 @@ from oai_ayristir import dil_kesin, dil_tahmin  # noqa: E402
 
 DENEY = KLASOR / "deney_ornekleri.json"
 MIN, MAX = 400, 1500  # deney_hazirla.py varsayilanlari (secim kurali)
-EN_KISA = 300                           # Claude'un secimi (2026-12-07): yalnizca "bakilacak" listesi
+EN_KISA = MIN                           # kullanici (2026-12-07): Turkce ozetle AYNI alt sinir (400); yalnizca "bakilacak" listesi
 BITIS = (".", "!", "?", ")", "]", '"', "”", "’", "'")  # bunlarla bitmeyen EN ozet "kesik olabilir"
 
 

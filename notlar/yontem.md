@@ -804,7 +804,7 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   sıklığı karşılaştırılır: (a) K3 çıktısı ↔ yazarın kendi Türkçe özeti
   (kullanıcı önerisi), (b) K3 ↔ K1 aynı örneklerde (Claude ekledi; ikisi de
   LLM çıktısı, "çeviri olmak" etkisini kısmen ayırır). İngilizce özet
-  kontrolü genişletildi (`ornek_kontrol.py`): 300 karakterden kısa ve
+  kontrolü genişletildi (`ornek_kontrol.py`): 400 karakterden (kullanıcı: Türkçe özetle aynı alt sınır) kısa ve
   noktalama ile bitmeyen (kesik olabilir) özetler işaretlenir; eşikler
   Claude'un seçimi, otomatik çıkarma yok, gözle bakılır.
 

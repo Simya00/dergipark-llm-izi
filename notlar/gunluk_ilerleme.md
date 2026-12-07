@@ -1838,3 +1838,4 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   metnini, hiç çeviri cevabı yoksa, yenisiyle günceller. K3 analiz kuralı
   önerisi (Ü gövde sıklığı; K3↔yazar, K3↔K1) yontem §9'a — onay bekliyor.
   `ornek_kontrol.py`'ye EN kısa (<300) / kesik (noktalama yok) uyarısı.
+- EN kısa özet eşiği 300 → **400** (kullanıcı: Türkçe özetle aynı alt sınır).
