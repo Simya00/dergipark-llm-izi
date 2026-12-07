@@ -1798,3 +1798,23 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
 - `claude_batch.py durum`: her koşulda dönen model sürümü ve kaç cevapta
   olduğu da yazılıyor (iki farklı günde alınan cevaplar aynı sürümden mi).
 - Hâlâ bekleyen: K2/K3 komut metinlerinin açık onayı, ChatGPT model adı.
+
+## 2026-12-07
+
+- Kullanıcı `--degistir` + `--kosullar-ekle` + `ornek_kontrol.py` çalıştırdı,
+  `yeni_ornekler.xlsx`'i yükledi. **13 değil 19 örnek değişti**: bilinen 13
+  İngilizce + 6 Türkçe örnek (no 8, 61, 63, 70, 145, 197). Bu 6'sı Türkçe ve
+  400–1500 karakter (Claude yedek dosyada kontrol etti); büyük olasılıkla
+  seçim kuralının "boşluk kaybı ≥ 2" maddesine takıldılar (Ekim'de
+  `sozluk_tr` yoktu, kontrol yapılamamıştı; örn. #70 "ÖzetAmaç:", #145
+  "araştırmaktır.Yöntemler"). Bu 6 örneğin Claude K1 cevapları silindi
+  (yedekte duruyor: `deney/kayit/deney_ornekleri_2026-12-04_claude_K1.json`).
+- 19 yeni örneğin Türkçe özetleri Türkçe (Claude okudu: hepsi Türkçe metin).
+- İngilizce özeti BOŞ olan yeni örnek: 7 (49, 66, 70, 107, 130, 145, 159) →
+  bunlarda K3 gönderilemez. 200 içindeki toplam sayı kullanıcının ekran
+  çıktısından alınacak.
+- #75 "EN özet İngilizce değil" uyarısı YANLIŞ ALARM (metin İngilizce; içinde
+  Kırşehir, Bozçaldağ gibi Türkçe yer adları var). Otomatik dil tahmininin
+  zayıf noktası.
+- K2/K3 metinleri: kullanıcı "bence tamam" dedi; mesajın devamı (Lee 2026)
+  kesik geldi → kesinleşmedi.
