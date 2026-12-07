@@ -1818,3 +1818,8 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   zayıf noktası.
 - K2/K3 metinleri: kullanıcı "bence tamam" dedi; mesajın devamı (Lee 2026)
   kesik geldi → kesinleşmedi.
+- Kullanıcının ekran çıktısı: 19 örnek değişti; İngilizce özeti olan 128/200;
+  "EN özet Türkçe görünüyor" uyarısı 7 örnekte (13, 43, 75, 93, 126, 135,
+  186; #75 yanlış alarm). Seçenekler: (1) K3'ü ek örneklerle 200'e tamamla,
+  (2) 128 ile devam. **Kullanıcı: 2.** yontem §9'a yazıldı. 6 şüpheli örnek
+  gözle kontrol edilecek (gerçekten Türkçeyse K3'ten çıkarılır).

@@ -768,6 +768,16 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   `ornek_kontrol.py` ile ve kullanıcının gözüyle kontrol edilir (Türkçe mi,
   İngilizce özeti var mı). K2, K3 ve ikinci model yalnızca değiştirilmiş
   200 örnekle çalıştırılır; İngilizce orijinaller hiçbir yere gönderilmez.
+- **Değişiklik sonucu ve K3 örneklemi (kullanıcı, 2026-12-07):**
+  `--degistir` 13 değil **19** örnek değiştirdi: 13 İngilizce + 6 Türkçe
+  örnek (8, 61, 63, 70, 145, 197); bu 6'sı büyük olasılıkla "boşluk kaybı
+  ≥ 2" kuralına takıldı (Ekim'de sözlük yoktu, kontrol yapılamamıştı).
+  Değişiklik korundu (kural tutarlı uygulandı); Claude K1'e 19 örnek
+  yeniden sorulur. 200 örneğin yalnızca **128'inde İngilizce özet var**
+  (dergiler girmemiş; örnekler K3 koşulu yokken seçilmişti). Karar: K3 ek
+  örnekle 200'e TAMAMLANMAZ; İngilizce özeti olan ve gözle kontrolde gerçekten
+  İngilizce çıkan örneklerle (~122–128) yapılır. Sınırlılık: K3 örneklemi
+  K1/K2'den küçük ve İngilizce özet giren dergilerle sınırlı.
 
 ### 9.1 Deney çıktılarının analizi — ÖNERİ (Claude, 2026-12-04; ONAY BEKLİYOR, sayımdan önce)
 
