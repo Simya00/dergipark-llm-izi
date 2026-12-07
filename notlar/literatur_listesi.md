@@ -28,7 +28,7 @@ sayılır; özellikle "tanınmadı" olanlar uydurma olabilir.
 
 | no | kaynak | konu | düzey | nereden | eklenme | künye | durum |
 |---|---|---|---|---|---|---|---|
-| 1 | Lee (2026), *An LLM-Associated Register Shift in Korean Journal Abstracts: A Morphology-Aware Excess-Vocabulary Study, 2018–2026*, arXiv:2609.07447 | b | A | web araması (2026-10-24) | 2026-10-24 | bilinen | ikincil özet okundu (2026-12-04, kart `literatur.md`); tam metin bekleniyor |
+| 1 | Lee (2026), *An LLM-Associated Register Shift in Korean Journal Abstracts: A Morphology-Aware Excess-Vocabulary Study, 2018–2026*, arXiv:2609.07447 | b | A | web araması (2026-10-24) | 2026-10-24 | bilinen | ikincil özet okundu (2026-12-04); **tam metin §3–§5.2 okundu (2026-12-07**, kart `literatur.md`); §5.3–sonu, ekler (komut metinleri) ve kaynakça bekleniyor |
 | 2 | Kobak, González-Márquez, Horvát, Lause (2025), *Delving into LLM-assisted writing in biomedical publications through excess vocabulary*, Science Advances 11(27); arXiv:2406.07016 | a | A | kaynak çalışma | 2026-10-24 | doğrulandı (arXiv v5, 03.07.2025; kodu 2026-11-11) | okundu 2026-12-04 (makine çevirisi, kaynakça listesi hariç; kart `literatur.md`) |
 
 ## Öncelik 2 — Lee ve Kobak'ın kaynakçasından seçilecekler
@@ -38,7 +38,7 @@ buraya eklenir (hangi makalenin kaynakçasından geldiği "nereden" sütununa).
 
 | no | kaynak | konu | düzey | nereden | eklenme | künye | durum |
 |---|---|---|---|---|---|---|---|
-| 23 | Holzwarth vd., karışım modeli ile LLM yaygınlık tahmini (alt sınırın ötesinde) | a | A | Lee (2026) özeti | 2026-12-04 | bulunmalı (yıl, başlık) | okunacak |
+| 23 | Holzwarth vd., karışım modeli ile LLM yaygınlık tahmini (alt sınırın ötesinde) | a | A | Lee (2026) özeti | 2026-12-04 | bulunmalı (yıl, başlık) | okunacak — DİKKAT: Lee tam metni §3–5.2'de anılmıyor; Lee'nin senaryo hesabı kendi formülü (π = (P−Q)/(s−Q)); kaynakçada var mı kontrol edilecek |
 | 25 | Tang, Chuang, Hu (2024b), LLM tarafından üretilen metni tespit etme bilimi, *Communications of the ACM* 67(4):50–59 | c | B | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
 | 26 | Yakura vd. (2024), LLM'lerin insan sözlü iletişimine etkisi, arXiv:2409.01754 — insanlar LLM kelimelerini kendi diline alıyor mu (sınırlılık) | a | B | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
 | 27 | Astarita, Kruk, Reerink, Gómez (2024), astronomi yayınlarında ChatGPT kullanımı, arXiv:2406.17324 | a | B | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
@@ -60,7 +60,7 @@ buraya eklenir (hangi makalenin kaynakçasından geldiği "nereden" sütununa).
 | 43 | Politika: Brainard (2023), *Science* 379(6634):740–741; Kaiser (2023), *Science* 381(6655):261; Thorp (2023), *Science*; Stokel-Walker (2023), *Nature* 613:620–621 | e | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
 | 44 | Riskler (tartışma bölümü yazılırsa): Mittelstadt, Wachter, Russell (2023); Lindsay (2023); Nakadai, Nakawake, Shibasaki (2023) — üçü de *Nature Human Behaviour* 7(11) | e | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
 | 45 | Brinkmann vd. (2023), Makine kültürü, *Nature Human Behaviour* 7(11):1855–1868 — Yakura (no 26) ile birlikte, insanların LLM dilini benimsemesi | e | C | Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | — |
-| 24 | Kiwi (Korece biçimbilim çözümleyicisi) — yalnızca Türkçe karşılığı (Zemberek) yanında anmak için | e | C | Lee (2026) özeti | 2026-12-04 | bulunmalı | — |
+| 24 | Kiwi (Korece biçimbilim çözümleyicisi) — yalnızca Türkçe karşılığı (Zemberek) yanında anmak için | e | C | Lee (2026) özeti | 2026-12-04 | bulunmalı (Lee kaynakçası [13]) | — |
 
 Kobak'ın kaynakçasında olup listeye **alınmayanlar** (konumuzla ilgisi
 zayıf; gerekirse geri alınır): Ahmed vd. 2023; Alvero vd. 2024; Bai vd. 2024;

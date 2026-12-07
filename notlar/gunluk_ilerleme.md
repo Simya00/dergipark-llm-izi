@@ -1824,3 +1824,9 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   (karışım "tahmini" aslında senaryo; "dil bilgisi cilası" koşulu yok,
   koşul "içeriği değiştirmeden cilala"). Lee'nin koşulları K1/K2/K3 ile
   eşlendi; öneriler sohbette, karar kullanıcıda.
+- Lee (2026) ayrıntıları ilgili notlara işlendi: yontem.md §6.2.2 (yeni,
+  karşılaştırma notu; ön kayıt değişmedi), §6.5 (≥3 dayanağı), §9 (Lee
+  pozitif kontrolü; K2/K3 önerilen metinler: kullanıcı "cilala" doğal değil
+  dedi, K1'deki "akademik" Türkçede yaygın → K1 ana, K2 = K1 eksi
+  "akademik", K3 yalın çeviri); makale_iskelet.md (katkı, yöntem, tartışma,
+  sınırlılık, kaynak durumu); literatur_listesi.md (no 1, 23, 24).
