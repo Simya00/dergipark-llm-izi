@@ -57,6 +57,11 @@ def kaynak_alan(kosul):
     return "ozet_en" if kosul == "ceviri" else "ozet_tr"
 
 
+def girdi_var(o, kosul):
+    """Bu ornek bu kosulda gonderilebilir mi: kaynak metin dolu ve (K3 icin) 'k3_haric' notu yok."""
+    return bool((o.get(kaynak_alan(kosul)) or "").strip()) and not (kosul == "ceviri" and o.get("k3_haric"))
+
+
 def oku(dosya, varsayilan):
     return json.loads(dosya.read_text(encoding="utf-8")) if dosya.exists() else varsayilan
 
@@ -89,7 +94,7 @@ def gonder(arg):
     komut, alan, kaynak = komut_bul(veri, arg.kosul), alan_adi(arg.kosul), kaynak_alan(arg.kosul)
     yolda = {(b["kosul"], n) for b in kayit if not b.get("toplandi") for n in b["numaralar"]}
     bekleyen = [o for o in veri["ornekler"]
-                if (o.get(kaynak) or "").strip() and not o["cevaplar"].get(alan, "").strip()
+                if girdi_var(o, arg.kosul) and not o["cevaplar"].get(alan, "").strip()
                 and (arg.kosul, o["no"]) not in yolda]
     if arg.sinir:
         bekleyen = bekleyen[:arg.sinir]
@@ -160,7 +165,7 @@ def topla(arg):
 
 def durum_yaz(veri):
     for k in ("duzenle", "notr", "ceviri"):
-        uygun = [o for o in veri["ornekler"] if (o.get(kaynak_alan(k)) or "").strip()]
+        uygun = [o for o in veri["ornekler"] if girdi_var(o, k)]
         dolu = sum(1 for o in uygun if o["cevaplar"].get(alan_adi(k), "").strip())
         print(f"  claude {k:<8} cevaplar['{alan_adi(k)}']: {dolu}/{len(uygun)} dolu")
         # donen model surumu: farkli gunlerde alinan cevaplar ayni surumden mi? (tek satir olmali)

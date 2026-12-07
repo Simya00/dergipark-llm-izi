@@ -101,6 +101,33 @@ def kosullar_ekle(arg):
     print(f"komutlar: {', '.join(veri['komutlar'])}; Ingilizce ozeti olan ornek: {var}/{len(veri['ornekler'])} -> {CIKTI}")
 
 
+# K3'ten cikarilanlar (kullanici, 2026-12-07): Ingilizce ozet KESIK (ornek_kontrol.py uyarisi,
+# Claude ve kullanici gozle bakti). Ingilizce ozet SILINMEZ; yalnizca not dusulur, gonderme
+# programlari K3'te bu ornekleri atlar. (184, 196: yalnizca son nokta eksik -> kaldi.)
+K3_HARIC = {11: "kesik: cumle ortasinda bitiyor ('evaluated in terms')",
+            25: "kesik: '(p' ile bitiyor (p<... isaretinde kesilmis olmali)",
+            60: "kesik: '(p' ile bitiyor (p<... isaretinde kesilmis olmali)",
+            100: "kesik: '(p' ile bitiyor (p<... isaretinde kesilmis olmali)",
+            191: "kesik: '(p' ile bitiyor (p<... isaretinde kesilmis olmali)",
+            193: "kesik: '(p' ile bitiyor (p<... isaretinde kesilmis olmali)"}
+
+
+def k3_haric_isaretle(arg):
+    veri = json.loads(CIKTI.read_text(encoding="utf-8"))
+    for o in veri["ornekler"]:
+        if o["no"] not in K3_HARIC:
+            continue
+        if any(k.endswith("_ceviri") and c.strip() for k, c in o["cevaplar"].items()):
+            raise SystemExit(f"#{o['no']}: K3 cevabi zaten var; isaretlenmedi.")
+        o["k3_haric"] = K3_HARIC[o["no"]]
+        print(f"  #{o['no']} K3 disi | Ingilizce ozetin sonu: ...{(o.get('ozet_en') or '')[-40:]}")
+    gecici = CIKTI.with_suffix(".json.gecici")
+    gecici.write_text(json.dumps(veri, ensure_ascii=False, indent=1), encoding="utf-8")
+    gecici.replace(CIKTI)
+    k3 = sum(1 for o in veri["ornekler"] if (o.get("ozet_en") or "").strip() and not o.get("k3_haric"))
+    print(f"K3'e gidecek ornek: {k3} -> {CIKTI}")
+
+
 def turkce_mi(oz):
     return dil_tahmin(oz) == "tr" and dil_kesin(oz) != "en"
 
@@ -151,7 +178,11 @@ def main():
     p.add_argument("--uzerine-yaz", action="store_true", help="Var olan deney dosyasinin uzerine yaz")
     p.add_argument("--degistir", action="store_true", help="Var olan dosyadaki uygun olmayan ornekleri degistir")
     p.add_argument("--kosullar-ekle", action="store_true", help="yeni kosullarin komutlari ve Ingilizce ozetler")
+    p.add_argument("--k3-haric", action="store_true", help="Ingilizce ozeti kesik ornekleri K3 disi isaretle")
     arg = p.parse_args()
+    if arg.k3_haric:
+        k3_haric_isaretle(arg)
+        return
     if arg.kosullar_ekle:
         kosullar_ekle(arg)
         return

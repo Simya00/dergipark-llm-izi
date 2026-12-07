@@ -1839,3 +1839,8 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   önerisi (Ü gövde sıklığı; K3↔yazar, K3↔K1) yontem §9'a — onay bekliyor.
   `ornek_kontrol.py`'ye EN kısa (<300) / kesik (noktalama yok) uyarısı.
 - EN kısa özet eşiği 300 → **400** (kullanıcı: Türkçe özetle aynı alt sınır).
+- EN özet kontrolü (400 eşiği): kısa yok, 8 "kesik olabilir". Kullanıcı
+  onayıyla 6'sı K3 dışı (11, 25, 60, 100, 191, 193; beşi "(p" ile bitiyor →
+  "<" kesintisi). `deney_hazirla.py --k3-haric` not düşer; claude_batch ve
+  api_yeniden_yaz K3'te `k3_haric` olanları atlar (kopya dosyada denendi).
+  K3 = 122. Sınırlılık: "<" kesintisi Türkçe özetlerde de olabilir.

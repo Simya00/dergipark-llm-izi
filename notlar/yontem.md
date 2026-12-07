@@ -807,6 +807,17 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   kontrolü genişletildi (`ornek_kontrol.py`): 400 karakterden (kullanıcı: Türkçe özetle aynı alt sınır) kısa ve
   noktalama ile bitmeyen (kesik olabilir) özetler işaretlenir; eşikler
   Claude'un seçimi, otomatik çıkarma yok, gözle bakılır.
+- **Kesik İngilizce özetler K3'ten çıkarıldı (kullanıcı, 2026-12-07):**
+  Kontrol 128 özetin 8'ini "kesik olabilir" diye işaretledi (kısa yok).
+  6'sı net kesik → K3 dışı: #25, 60, 100, 191, 193 "(p" ile bitiyor
+  ("p<0,05" gibi ifadenin "<" işaretinde kesilmiş olmalı; bizim ayrıştırıcı
+  bu hatayı Kasım'da düzeltmişti → kesinti büyük olasılıkla DergiPark
+  kaydında), #11 cümle ortasında bitiyor. #184, 196 yalnızca son nokta
+  eksik → kaldı. İngilizce özet silinmez; örneğe `k3_haric` notu (gerekçeli)
+  düşülür, gönderme programları K3'te atlar. **K3 = 122 örnek.**
+  Sınırlılık notu: aynı "<" kesintisi DergiPark'taki bazı Türkçe özetlerde
+  de olabilir (ana analizde birkaç kelime kaybı; sonucu değiştirmesi
+  beklenmez, ölçülmedi).
 
 ### 9.1 Deney çıktılarının analizi — ÖNERİ (Claude, 2026-12-04; ONAY BEKLİYOR, sayımdan önce)
 

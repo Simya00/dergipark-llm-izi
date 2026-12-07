@@ -171,9 +171,12 @@ def main():
     def kaynak_alan(kosul):
         return "ozet_en" if kosul == "ceviri" else "ozet_tr"
 
+    def girdi_var(o, kosul):  # kaynak dolu ve (K3 icin) 'k3_haric' notu yok
+        return bool((o.get(kaynak_alan(kosul)) or "").strip()) and not (kosul == "ceviri" and o.get("k3_haric"))
+
     if arg.durum:
         for k in ("duzenle", "notr", "ceviri"):
-            uygun = [o for o in veri["ornekler"] if (o.get(kaynak_alan(k)) or "").strip()]
+            uygun = [o for o in veri["ornekler"] if girdi_var(o, k)]
             dolu = sum(1 for o in uygun if o["cevaplar"].get(alan_adi(k), "").strip())
             print(f"  {arg.saglayici:<9} {k:<8} cevaplar['{alan_adi(k)}']: {dolu}/{len(uygun)} dolu")
         return
@@ -184,7 +187,7 @@ def main():
     komut = veri.get("komutlar", {}).get(arg.kosul, veri["komut"])
     alan, kaynak = alan_adi(arg.kosul), kaynak_alan(arg.kosul)
     bekleyen = [o for o in veri["ornekler"]
-                if (o.get(kaynak) or "").strip() and not o["cevaplar"].get(alan, "").strip()]
+                if girdi_var(o, arg.kosul) and not o["cevaplar"].get(alan, "").strip()]
     if arg.sinir:
         bekleyen = bekleyen[:arg.sinir]
     print(f"{arg.saglayici} / {arg.model} / kosul {arg.kosul} -> cevaplar['{alan}']: "
