@@ -1854,3 +1854,4 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   ChatGPT (gpt-6.2-sol, tek tek): K1 200/200, K2 200/200, K3 122/122.
   Sırada: dosyanın yedeği (deney/kayit/), kalite kontrolü (20 örnek × model),
   sayım kurallarının (§9.1 ve K3 kuralı) onayı — sayımdan ÖNCE.
+- Kullanıcı isteğiyle dal `main`e birleştirildi (ileri sarma, çakışma yok; 156 commit).
