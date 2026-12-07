@@ -1823,3 +1823,8 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   186; #75 yanlış alarm). Seçenekler: (1) K3'ü ek örneklerle 200'e tamamla,
   (2) 128 ile devam. **Kullanıcı: 2.** yontem §9'a yazıldı. 6 şüpheli örnek
   gözle kontrol edilecek (gerçekten Türkçeyse K3'ten çıkarılır).
+- 6 şüpheli örneğin (13, 43, 93, 126, 135, 186) İngilizce özet başları
+  kullanıcı çıktısında görüldü: **hepsi İngilizce** (yanlış alarm; metinlerde
+  Eskişehir, Günışığı, Rifâî gibi Türkçe adlar var). → K3 örneklemi **128**.
+  Dil tahmininin bu zayıflığı (yer/özel adlar) sınırlılık değil, yalnızca
+  kontrol aracının notu.
