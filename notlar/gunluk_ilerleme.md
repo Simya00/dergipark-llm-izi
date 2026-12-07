@@ -1844,3 +1844,4 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   "<" kesintisi). `deney_hazirla.py --k3-haric` not düşer; claude_batch ve
   api_yeniden_yaz K3'te `k3_haric` olanları atlar (kopya dosyada denendi).
   K3 = 122. Sınırlılık: "<" kesintisi Türkçe özetlerde de olabilir.
+- Claude K1 tamam: 19 yeni örnek toplandı (msgbatch_01TLN2tqEySCJtS1nZHb5TyK) → **200/200**, dönen model tek sürüm (claude-sonnet-5-5, 200). Sırada K2 (notr, 200) ve K3 (ceviri, 122).
