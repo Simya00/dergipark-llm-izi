@@ -818,6 +818,15 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   Sınırlılık notu: aynı "<" kesintisi DergiPark'taki bazı Türkçe özetlerde
   de olabilir (ana analizde birkaç kelime kaybı; sonucu değiştirmesi
   beklenmez, ölçülmedi).
+- **İkinci model (2026-12-07):** OpenAI `gpt-6.2-sol` (Claude önerisi;
+  kullanıcı OpenAI model sayfasının ekran görüntüsüyle teyit etti: "go-to
+  model for everyday work", $2 / $10 milyon token giriş/çıkış = Sonnet 5.5
+  normal fiyatıyla aynı → aynı sınıf). Bu model her zaman "düşünür"
+  (reasoning: low…max; "none" yok); ayar gönderilmez, servis varsayılanı
+  (Claude ile aynı karar). Düşünme token'ları çıkış olarak faturalanır ve
+  kaydedilir. `api_yeniden_yaz.py` tek tek gönderir (Batch indirimi yok).
+  Dönen tam sürüm adı her cevapta kayıtlı (`api.chatgpt.donen_model`).
+  Önce 3 örnekle deneme ve maliyet hesabı.
 
 ### 9.1 Deney çıktılarının analizi — ÖNERİ (Claude, 2026-12-04; ONAY BEKLİYOR, sayımdan önce)
 
