@@ -1847,3 +1847,10 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
 - Claude K1 tamam: 19 yeni örnek toplandı (msgbatch_01TLN2tqEySCJtS1nZHb5TyK) → **200/200**, dönen model tek sürüm (claude-sonnet-5-5, 200). Sırada K2 (notr, 200) ve K3 (ceviri, 122).
 - İkinci model: gpt-6.2-sol (kullanıcı ekran görüntüsü: $2/$10, düşünme kapatılamıyor). yontem §9'a yazıldı. Sırada 3 örnek denemesi.
 - ChatGPT 3 örnek denemesi: hepsi 'stop', dönen model gpt-6.2-sol, ort. giriş 313 / çıkış 271 token, **düşünme token'ı 0** → istek başı ~0,0033 $; 522 istek ≈ 1,7 $ (tahmin).
+- **Deney cevapları tamam (2026-12-07):**
+  Claude (claude-sonnet-5-5, Batch): K1 200/200, K2 (notr) 200/200
+  (msgbatch_01TmJNLwvwyA6R9Bv1nZtbYL), K3 (ceviri) 122/122
+  (msgbatch_01WxyutcZ3uwq9cGhCaYQUzu); her koşulda tek dönen sürüm.
+  ChatGPT (gpt-6.2-sol, tek tek): K1 200/200, K2 200/200, K3 122/122.
+  Sırada: dosyanın yedeği (deney/kayit/), kalite kontrolü (20 örnek × model),
+  sayım kurallarının (§9.1 ve K3 kuralı) onayı — sayımdan ÖNCE.
