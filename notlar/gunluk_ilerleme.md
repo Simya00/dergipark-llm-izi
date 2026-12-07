@@ -1846,3 +1846,4 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   K3 = 122. Sınırlılık: "<" kesintisi Türkçe özetlerde de olabilir.
 - Claude K1 tamam: 19 yeni örnek toplandı (msgbatch_01TLN2tqEySCJtS1nZHb5TyK) → **200/200**, dönen model tek sürüm (claude-sonnet-5-5, 200). Sırada K2 (notr, 200) ve K3 (ceviri, 122).
 - İkinci model: gpt-6.2-sol (kullanıcı ekran görüntüsü: $2/$10, düşünme kapatılamıyor). yontem §9'a yazıldı. Sırada 3 örnek denemesi.
+- ChatGPT 3 örnek denemesi: hepsi 'stop', dönen model gpt-6.2-sol, ort. giriş 313 / çıkış 271 token, **düşünme token'ı 0** → istek başı ~0,0033 $; 522 istek ≈ 1,7 $ (tahmin).
