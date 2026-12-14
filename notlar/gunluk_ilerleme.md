@@ -1889,3 +1889,8 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   aşırı yıllar kullanıcı dosyasının `bilgi` sayfasından; gövde kümeleri
   eşleşmezse durur. Yalnızca okuma kısmı denendi (379/379); alt sınır
   çalıştırılmadı. Ek için `--isaretleme <kullanıcı dosyası>`.
+- Kullanıcı sordu: elle kontrol yerine metinleri vektöre çevirip
+  karşılaştırmak? Claude: sayım zaten çift çift program; anlam korunması
+  için vektör benzerliği yetersiz (olasılık→kesinlik, ters bulgu, sayı
+  değişimi yüksek benzerlik alır). Ek ölçü olarak önerildi; **kullanıcı:
+  yalnızca elle kontrol** (benzerlik ölçüsü eklenmedi).
