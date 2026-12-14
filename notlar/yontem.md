@@ -872,6 +872,47 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
 - Karşılaştırma: model işaretçilerinin kaçı DergiPark'ta 2024/2025'te aşırı
   çıkan ve ortak listede Ü olan gövdeler; aynı sıklıktaki rastgele gövdelerle
   kıyas.
+- **SAYIM KURALLARI — ONAYLANDI (kullanıcı, 2026-12-14; sayım yapılmadan,
+  elle kontrol yapılmadan, model cevapları okunmadan; yalnızca otomatik
+  kontrolün örnek no + sorun türü listesi görüldü). Yukarıdaki öneriyi
+  aşağıdaki şekilde değiştirir:**
+  1. *Model işaretçisi (ana kural):* her gövde için eşleştirilmiş McNemar
+     testi (b = EKLENEN, c = ÇIKARILAN çift sayısı) + Benjamini–Hochberg
+     düzeltmesi; ayrıca EKLENEN ≥ 10 (çok seyrek gövdeleri elemek için).
+     Model × koşul ayrı. *Sağlamlık kontrolü:* eski "EKLENEN ≥ 10 ve ≥ 3 ×
+     ÇIKARILAN" kuralı da uygulanır, iki listenin örtüşmesi raporlanır
+     (büyük örtüşme = eşik seçimi sonucu değiştirmiyor).
+  2. *Ortak işaretçi:* K1'de iki modelde de işaretçi olan gövdeler (asıl
+     liste); tek modelde olanlar "modele özgü" olarak ayrı raporlanır.
+     Gemini eklenirse: üç modelden en az ikisi.
+  3. *K1 ↔ K2 ("akademik" sözünün etkisi):* "birinde eşiği geçti, öbüründe
+     geçmedi" sınıflaması YAPILMAZ (anlamlılık farkı ≠ anlamlı fark). Aynı
+     200 özette gövdenin K1 çıktısında ve K2 çıktısında bulunup bulunmadığı
+     doğrudan McNemar ile karşılaştırılır; fark anlamlıysa "akademik"
+     sözünün etkisi var.
+  4. *DergiPark ile karşılaştırma:* ana ölçü = ortak işaretçilerin kaçı
+     DergiPark'ta 2024 ya da 2025'te aşırı çıktı (Ü şartı YOK; Ü etiketi
+     yalnızca aşırı gövdelerde olduğu ve model kelimeleri çoğunlukla üslup
+     olduğu için tabanı bozar). Ü şartlı oran ikinci ölçü. Taban: 2018–2021
+     sıklık dilimlerine göre eşleştirilmiş rastgele gövdeler, 1000 çekim,
+     sabit tohum; raporlanan değer = rastgele çekimlerin gözlenen örtüşmeye
+     ulaşma oranı (permütasyon p). Ters yön de raporlanır: DergiPark'ta
+     artan Ü gövdelerinin kaçı model işaretçisi.
+  5. *K3:* Ü gövdelerinin 1000 kelimedeki sıklığı (özet başına "en az bir
+     Ü" ölçüsü değil: "bir, için, bu" gibi gövdeler yüzünden tavan sorunu)
+     + gövde gövde tablo (etki birkaç gövdeden mi geliyor). Ana
+     karşılaştırmalar: (a) K3 ↔ yazarın Türkçe özeti, (b) **K3 ↔ K2** (ikisi
+     de "akademik"siz; tek fark düzenlemek / çevirmek); K3 ↔ K1 ek olarak.
+     K3 dışı kalan 78 örneğin nedenleri dökülür, dergi ve yıl dağılımına
+     bakılır (yoğunlaşma var mı); makaleye yazılır.
+  - *Uygulama ayrıntıları — Claude önerisi, ONAY BEKLİYOR:* (i) McNemar tam
+    (binom) ve tek yönlü (b > c); (ii) BH yanlış keşif oranı q = 0,05;
+    (iii) BH ailesi = uyumsuz çift sayısı b + c ≥ 10 olan gövdeler (süzgeç
+    yöne bağlı değil), işaretçi = q < 0,05 ve b ≥ 10; (iv) K1↔K2 testi her
+    modelde, o modelin K1 ya da K2 işaretçisi olan gövdelerde, iki yönlü,
+    ayrı BH; (v) permütasyon p = (k + 1) / (1000 + 1); ters yönün tabanı da
+    aynı eşleştirmeyle; (vi) K3 testleri örnek başına sıklıklarla Wilcoxon
+    eşleştirilmiş işaretli sıralar testi.
 - Ön bilgi notu: 3 deneme örneğinden "öne çıkmak" ve "çerçeve" Claude
   tarafından kullanıcıya gösterildi (2026-12-03); bu gövdeler için ayrı bir
   beklenti kurulmayacak.
