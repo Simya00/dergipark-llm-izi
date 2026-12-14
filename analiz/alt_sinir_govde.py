@@ -29,6 +29,8 @@ plasebo degerlerinin en buyugunu gecmeli.
 Kullanim (analiz/ klasorunde; Zemberek gerekmez):
   python3 alt_sinir_govde.py
   python3 alt_sinir_govde.py --dergiler dergi_paneli_tr_kisa.txt
+  # EK (seffaflik; kullanicinin etiketleriyle, 2026-12-14 karari):
+  python3 alt_sinir_govde.py --isaretleme isaretleme_kayit/isaretleme_tr_govde_2026-11-26.xlsx
 """
 
 import argparse
@@ -42,7 +44,11 @@ from govde_siklik import PARCA_KLASORU, SURUM
 from kelime_siklik import dergi_filtresi
 
 KLASOR = Path(__file__).resolve().parent
-VARSAYILAN_EXCEL = KLASOR / "isaretleme_kayit" / "isaretleme_tr_govde_2026-11-26.xlsx"
+# 2026-12-14 karari (kullanici): ANA sonuc HOCANIN KOR etiketleriyle; kullanicinin etiketleri
+# yalnizca ekte (seffaflik). Asiri yillar hoca dosyasinda yok -> her zaman kullanici dosyasinin
+# 'bilgi' sayfasindan (ayni 379 govde; hoca dosyasi karisik sirali, eslesme govde adiyla).
+VARSAYILAN_EXCEL = KLASOR / "isaretleme_kayit" / "isaretleme_tr_govde_hoca_kor_2026-12-02.xlsx"
+KULLANICI_EXCEL = KLASOR / "isaretleme_kayit" / "isaretleme_tr_govde_2026-11-26.xlsx"
 TABAN_YILI, X_ESIGI = 2022, 0.10           # on kayit karari 2
 KOBAK_ESIKLERI = [0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5]
 CAPRAZ = [(2024, 2025), (2025, 2024)]      # (secim yili, olcum yili)
@@ -50,20 +56,26 @@ CAPRAZ = [(2024, 2025), (2025, 2024)]      # (secim yili, olcum yili)
 # Kural: ana sonuc, plasebo degerlerinin EN BUYUGUNU gecmezse "LLM izi" diye yorumlanmaz.
 PLASEBO_YILLARI = range(2018, 2023)        # 2018-2022
 A_PLASEBO = [c for a in range(2018, 2022) for c in ((a, a + 1), (a + 1, a))]  # komsu yillar, iki yon
-ETIKET_BASLIK = "etiket (Ü/İ/B)"
 
 
-def etiketleri_oku(yol):
-    """govde -> (etiket, Kobak'a gore asiri oldugu yillar)."""
+def etiketleri_oku(yol, yillar_yolu=KULLANICI_EXCEL):
+    """govde -> (etiket, Kobak'a gore asiri oldugu yillar).
+    Etiket: verilen dosyadan (hoca: '2_isaretleme' sayfasi, sutun 'etiket (Ü/İ/B/D)';
+    kullanici: 'isaretleme' sayfasi, sutun 'etiket (Ü/İ/B)'). Asiri yillar: kullanici dosyasinin
+    'bilgi' sayfasi. Iki dosyanin govde kumesi ayni degilse durur."""
     from openpyxl import load_workbook
     wb = load_workbook(yol, read_only=True)
-    satirlar = list(wb["isaretleme"].iter_rows(values_only=True))
-    j = satirlar[0].index(ETIKET_BASLIK)
+    sayfa = "isaretleme" if "isaretleme" in wb.sheetnames else "2_isaretleme"
+    satirlar = list(wb[sayfa].iter_rows(values_only=True))
+    j = next(i for i, b in enumerate(satirlar[0]) if str(b or "").startswith("etiket (Ü/İ/B"))
     etiket = {r[1]: str(r[j] or "").strip().upper()[:1].replace("I", "İ").replace("U", "Ü")
               for r in satirlar[1:] if r[1]}
-    bilgi = list(wb["bilgi"].iter_rows(values_only=True))
+    bilgi = list(load_workbook(yillar_yolu, read_only=True)["bilgi"].iter_rows(values_only=True))
     k = bilgi[0].index("asiri yillar")
     yillar = {r[1]: {int(y) for y in str(r[k]).split(",") if y.strip()} for r in bilgi[1:] if r[1]}
+    if set(etiket) != set(yillar):
+        raise SystemExit(f"Govde kumeleri farkli: {len(set(etiket) ^ set(yillar))} govde (etiket: {yol})")
+    print(f"Etiketler: {Path(yol).name} ({sayfa}); asiri yillar: {Path(yillar_yolu).name}")
     return etiket, yillar
 
 

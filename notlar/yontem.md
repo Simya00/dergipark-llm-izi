@@ -673,6 +673,7 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   eğilimini ve Kobak seti yüzdelerini bildiği için bağımsız olmazdı);
   anlaşılamayan gövdeler hocayla birlikte konuşulup **ortak karar** verilir.
   Alt sınır ortak listeyle yeniden hesaplanır.
+  **→ DEĞİŞTİRİLDİ (14 Aralık), aşağıya bakınız; ortak karar artık engel değil.**
 - **Varsayılanlar (Claude önerisi; kullanıcı "liste yap" dedi):** bağımsız
   uyum ölçüsü kullanıcının İLK KÖR dosyası ↔ hocanın kör dosyası; ana kappa
   yalnızca Ü/İ (Kobak setiyle aynı), ek kappa Ü/İ/B/D (boşlar hariç).
@@ -685,6 +686,28 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   (23/23); kullanıcı Ü → hoca İ 61; kullanıcı B/boş → hoca çoğunlukla İ.
   Kobak kontrol setiyle tutarlı: kullanıcı içerik kelimelerine daha çok Ü
   diyor (%33 vs %17). Anlaşmazlık: 131 gövde (öncelik 1: 100).
+- **KARAR (kullanıcı, 2026-12-14): Ü listesinde HOCANIN KÖR etiketleri esas.**
+  Gerekçeler: (1) kullanıcının ilk işaretlemesi kılavuz yazılmadan, 6 satırlık
+  açıklamayla yapıldı; (2) kullanıcı araştırmacı olarak hipotezleri biliyor ve
+  veride çalıştığı için bazı kelimelere önyargısı olabilir; hoca kör ve hiçbir
+  sonucu görmedi; (3) Kobak kontrol setinde içerik → yanlış Ü: hoca %17,
+  kullanıcı %33. Kullanıcı etiketleri ana sonuçta kullanılmaz; ön kayıtlı A'nın
+  bu etiketlerle verdiği sonuç (+3,6 / +1,1; daha önce görüldü) şeffaflık için
+  ekte verilir. Hoca etiketleriyle sonuç henüz HESAPLANMADI; bu karar ondan önce
+  yazıldı. Zamanlama notu (dürüstlük): kullanıcı etiketleriyle A sonucu, kappa
+  ve kontrol seti sonuçları karardan önce görülmüştü; "hoca ana ölçü" önerisi
+  ilk kez 2026-12-01'de, bu sonuçlardan önce yazılmıştı.
+  Makale metni (kullanıcı): "İlk işaretleme, kılavuz yazılmadan ve
+  araştırmacının kendisi tarafından yapıldığı için ana analizde
+  kullanılmamıştır. Bu etiketlerle elde edilen sonuç karşılaştırma amacıyla
+  Ek X'te verilmiştir."
+  Uygulama: hoca dosyası (`2_isaretleme` sayfası, sütun `etiket (Ü/İ/B/D)`,
+  karışık sıra) "aşırı yıllar" içermez; `alt_sinir_govde.py` etiketi hoca
+  dosyasından, aşırı yılları kullanıcı dosyasının `bilgi` sayfasından alır
+  (aynı 379 gövde; eşleşme gövde adıyla, kümeler farklıysa program durur).
+  Hocanın B (4) ve D (1) etiketleri Ü sayılmaz (kullanıcı etiketlerindeki
+  B ile aynı muamele). Bu Ü listesi deney sayımında (§9.1 kural 4 ikinci
+  ölçü, ters yön ve K3) da kullanılır.
 
 
 

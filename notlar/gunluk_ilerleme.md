@@ -1880,3 +1880,12 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   karşılaştırmasında Ü şartı yok + ters yön; K3 ↔ K2 asıl). yontem §9.1'e
   yazıldı. Uygulama ayrıntıları (tek yönlü, q = 0,05, BH ailesi vb.)
   Claude önerisi, onay bekliyor.
+- Kullanıcı sordu: Ü listesine karar verildi mi? Hayır (131 gövdelik ortak
+  karar yapılmamıştı). **Karar (kullanıcı): hocanın kör etiketleri esas;**
+  kullanıcının etiketleri yalnızca ekte (A: +3,6/+1,1, daha önce görülmüştü).
+  Hoca etiketleriyle sonuç henüz hesaplanmadı. Ortak karar artık engel değil;
+  elle kontrole başlanabilir. yontem §6.4, karar_dokumu (22–24).
+- `alt_sinir_govde.py`: varsayılan etiket dosyası hocanınki (`2_isaretleme`);
+  aşırı yıllar kullanıcı dosyasının `bilgi` sayfasından; gövde kümeleri
+  eşleşmezse durur. Yalnızca okuma kısmı denendi (379/379); alt sınır
+  çalıştırılmadı. Ek için `--isaretleme <kullanıcı dosyası>`.
