@@ -1855,3 +1855,16 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   Sırada: dosyanın yedeği (deney/kayit/), kalite kontrolü (20 örnek × model),
   sayım kurallarının (§9.1 ve K3 kuralı) onayı — sayımdan ÖNCE.
 - Kullanıcı isteğiyle dal `main`e birleştirildi (ileri sarma, çakışma yok; 156 commit).
+
+## 2026-12-14
+
+- Proje yeni Claude oturumuna devredildi (çalışma dalı ve main aynı yerde).
+- Elle kalite kontrolü tasarımı onaylandı (kullanıcı; hiçbir cevap okunmadan):
+  K1+K2'den 20 örnek (her satırda 4 cevap), K3'ten ayrı 20; S1 E/K/H,
+  S2 eklenme E/H, S3 çıkarılma E/H (eski S2 ikiye bölündü); kör düzen
+  (A–D, gizli anahtar sayfası). yontem §9.1'e yazıldı.
+- `cikti_kontrol.py` `excel` / `hesapla` buna göre yeniden yazıldı
+  (`cikti_kontrol_elle.xlsx`); sahte veriyle denendi, gerçek veriyle
+  çalıştırılmadı (deney dosyası kullanıcının bilgisayarında).
+- Kullanıcı sordu: elle kontrolden önce yapılacak bir şey var mı? Sıra
+  önerisi sohbette verildi (yedek → sayım kuralları onayı → otomatik → elle).
