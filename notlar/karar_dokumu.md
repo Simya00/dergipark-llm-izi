@@ -32,6 +32,9 @@ Sütunlar: **Ö** = ilgili sonuç görülmeden önce · **S** = sonra · **K** =
 | 19 | 12-02 | Türkçe uyum: yeniden işaretleme yok, hocayla ortak karar; ana kappa Ü/İ, ilk kör dosya | kullanıcı (varsayılanlar Claude) | K — iki tarafın toplam etiket sayıları ve kontrol seti sonucu görülmüştü | Evet (son işaretçi listesi) | 6.4 |
 | 20 | 11-28 → 12-03 | Deney: K1/K2/K3 koşulları; Claude Sonnet 5.5, Batch, ayar yok; önce yalnız K1 | kullanıcı | Ö — deney sonuçlarından önce | Deney | 9 |
 | 21 | 12-04 | Deney sayım kuralı (eklenen ≥ 10 ve ≥ 3 × çıkarılan) | Claude önerisi | B — sayımdan önce; 3 deneme çıktısı görülmüştü | Deney | 9.1 |
+| 22 | 12-14 | Deney elle kalite kontrolü: K1+K2 20 (4 cevap), K3 20; S1 E/K/H, S2 ekleme, S3 çıkarma; kör A–D | kullanıcı (taslak Claude) | Ö — hiçbir cevap okunmadan | Deney | 9.1 |
+| 23 | 12-14 | Deney sayım kuralları: McNemar + BH, EKLENEN ≥ 10; 10/3 sağlamlık; K1↔K2 doğrudan; DergiPark tabanı (Ü şartsız) + ters yön; K3 ↔ K2 (21'in yerine) | kullanıcı | Ö — sayımdan önce; yalnızca otomatik kontrolün örnek no/sorun türü listesi görülmüştü | Deney | 9.1 |
+| 24 | 12-14 | Ü listesi: hocanın kör etiketleri esas; kullanıcının etiketleri yalnızca ekte | kullanıcı | K — kullanıcı etiketleriyle A (+3,6/+1,1), kappa ve kontrol seti görülmüştü; hoca etiketleriyle sonuç hesaplanmadan; "hoca ana ölçü" önerisi 12-01'de sonuçlardan önce yazılmıştı | Evet (A ve tüm Ü'ye bağlı sonuçlar) | 6.4 |
 
 ## Özet (Claude değerlendirmesi)
 

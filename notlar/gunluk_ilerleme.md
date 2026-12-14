@@ -1868,3 +1868,24 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   çalıştırılmadı (deney dosyası kullanıcının bilgisayarında).
 - Kullanıcı sordu: elle kontrolden önce yapılacak bir şey var mı? Sıra
   önerisi sohbette verildi (yedek → sayım kuralları onayı → otomatik → elle).
+- Otomatik kontrol (kullanıcı çalıştırdı): boş/kısalmış/İngilizce kayma
+  yok denecek kadar az (yalnız chatgpt_notr #106 ×0,68); çeviride 6 "BOŞ" =
+  k3_haric örnekler (beklenen). Sayı farklarının çoğu biçim gibi görünüyor
+  (aynı örnekler iki modelde); #169 1018→2018 (iki model de); Claude K1'de
+  5 cevapta **Amaç:** kalın başlık. Metinler okunmadı.
+- Kullanıcının yerel main'i GitHub'dan ayrışmış (1 yerel, 5 uzak commit);
+  birleştirme ve yedek komutları verildi.
+- **Sayım kuralları onaylandı** (kullanıcı; McNemar + BH, EKLENEN ≥ 10;
+  10/3 sağlamlık; ortak = iki model; K1↔K2 doğrudan McNemar; DergiPark
+  karşılaştırmasında Ü şartı yok + ters yön; K3 ↔ K2 asıl). yontem §9.1'e
+  yazıldı. Uygulama ayrıntıları (tek yönlü, q = 0,05, BH ailesi vb.)
+  Claude önerisi, onay bekliyor.
+- Kullanıcı sordu: Ü listesine karar verildi mi? Hayır (131 gövdelik ortak
+  karar yapılmamıştı). **Karar (kullanıcı): hocanın kör etiketleri esas;**
+  kullanıcının etiketleri yalnızca ekte (A: +3,6/+1,1, daha önce görülmüştü).
+  Hoca etiketleriyle sonuç henüz hesaplanmadı. Ortak karar artık engel değil;
+  elle kontrole başlanabilir. yontem §6.4, karar_dokumu (22–24).
+- `alt_sinir_govde.py`: varsayılan etiket dosyası hocanınki (`2_isaretleme`);
+  aşırı yıllar kullanıcı dosyasının `bilgi` sayfasından; gövde kümeleri
+  eşleşmezse durur. Yalnızca okuma kısmı denendi (379/379); alt sınır
+  çalıştırılmadı. Ek için `--isaretleme <kullanıcı dosyası>`.
