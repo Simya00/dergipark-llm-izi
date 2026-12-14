@@ -838,6 +838,29 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
 - Elle: rastgele 20 örnek (tohum 20261204); S1 anlam ve bulgular korunmuş mu
   (E/H/K), S2 bilgi eklenmiş/çıkarılmış mı (E/H). Oranlar Wilson %95 ile
   makaleye girer.
+- **Elle kontrol tasarımı — ONAYLANDI (kullanıcı, 2026-12-14; hiçbir cevap
+  elle okunmadan, sayım yapılmadan).** Yukarıdaki "Elle" maddesinin yerine geçer:
+  - Kapsam: (a) düzenleme: K1 ve K2'nin dört cevap alanında da (claude,
+    claude_notr, chatgpt, chatgpt_notr) cevabı olan örneklerden rastgele
+    **20**; aynı 20 orijinal dört cevapla birlikte okunur. (b) çeviri: K3'ün
+    iki alanında da (claude_ceviri, chatgpt_ceviri) cevabı olan ve `k3_haric`
+    notu olmayan örneklerden ayrı rastgele **20**. Toplam 120 değerlendirme.
+    Örnek sayısı 20 Claude'un seçimi (20/20 doğru → Wilson %95 alt sınır
+    ~%84).
+  - Sorular: S1 anlam ve bulgular korunmuş mu (K3: çeviri İngilizce özetin
+    anlamını doğru aktarıyor mu) **E / K / H**; K = ana bulgu doğru, bir
+    ayrıntı kaymış (ör. olasılık → kesinlik, kapsam genişlemesi, ilişki →
+    neden); K seçilince "not"a neyin kaydığı yazılır. S2 orijinalde olmayan
+    bilgi **eklenmiş** mi E/H. S3 orijinaldeki bilgi **çıkarılmış** mı E/H
+    (eski tek S2 ikiye bölündü: ekleme ve kısaltma ayrı raporlanır). İfade
+    değişikliği (eş anlamlı kelime, cümle yapısı) bilgi değişikliği değildir;
+    kelime seçimine bakılmaz.
+  - **Kör düzen:** cevaplar A/B/C/D (çeviride A/B) diye etiketlenir, sıra her
+    örnekte rastgele; eşleşme gizli "anahtar" sayfasında, değerlendirici
+    doldururken açmaz. (Üsluptan tahmin tamamen önlenemez.)
+  - Tohumlar: örnek seçimi 20261204 (iki küme ayrı ayrı), etiket sırası
+    20261205. Raporlama: her model × koşul ayrı; S1 katı (E) ve geniş (E+K)
+    oran, S2 ve S3 "hayır" oranı; hepsi Wilson %95.
 
 **Eklenen kelimelerin sayımı (öneri; eşikler Claude'un seçimi):**
 - Birim: gövde (DergiPark analiziyle aynı, Zemberek); ek olarak kelime düzeyi.
