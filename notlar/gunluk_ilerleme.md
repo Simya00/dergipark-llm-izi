@@ -1894,3 +1894,13 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   için vektör benzerliği yetersiz (olasılık→kesinlik, ters bulgu, sayı
   değişimi yüksek benzerlik alır). Ek ölçü olarak önerildi; **kullanıcı:
   yalnızca elle kontrol** (benzerlik ölçüsü eklenmedi).
+
+## 2026-12-15
+
+- Elle kalite kontrolü, **düzenleme sayfası tamam** (kullanıcı, kör;
+  `cikti_kontrol.py hesapla`): S1 katı (E) claude 20/20, claude_notr 19/20
+  (1 H), chatgpt 20/20, chatgpt_notr 19/20 (1 H); K hiç kullanılmadı.
+  S2 ekleme yok: 20, 19, 20, 20 /20. S3 çıkarma yok: 20, 19, 19, 19 /20.
+  Birleşik: model başına S1 39/40 %97,5 (Wilson 87–99,6); tüm düzenleme
+  78/80 (91–99). **Çeviri sayfası henüz boş** (her alanda 60 boş hücre).
+  Anahtar sayfası çeviri bitene kadar açılmayacak.
