@@ -1895,6 +1895,83 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   değişimi yüksek benzerlik alır). Ek ölçü olarak önerildi; **kullanıcı:
   yalnızca elle kontrol** (benzerlik ölçüsü eklenmedi).
 
+
+## Diğer oturumun kayıtları (affectionate-mayer dalı: literatür, Lee/Kobak kartları, kısa gövde duyarlılığı; 2026-12-04 … 12-07 arası yazıldı, birleştirme 2026-12-17)
+
+- Literatür okuma listesi başlatıldı: `notlar/literatur_listesi.md` (22 kaynak;
+  düzey A/B/C, konu a–e, künye durumu). Kullanıcının yapıştırdığı kaynaksız
+  metindeki (büyük olasılıkla başka bir yapay zekâ) kaynaklar eklendi;
+  "MHEL-LLaMo" ve "Matsui" Claude tarafından tanınmadı, Bergin (2026) de
+  tanınmadı → önce varlıkları kontrol edilecek. Okuma sırası (kullanıcı):
+  önce Lee (2026) ve Kobak vd. (2025), sonra ikisinin kaynakçasından işe
+  yarayanlar, sonra geri kalanlar; günde 1–2 kaynak. Bu oturumdan arXiv,
+  Crossref ve Semantic Scholar'a erişim yok (ağ engeli).
+- Lee (2026) için kullanıcının yapıştırdığı ikincil özet (birinci ağızdan,
+  büyük olasılıkla yapay zekâ üretimi) `literatur.md`'ye okuma kartı olarak
+  yazıldı; "tam metinden doğrulanmadı" işaretli. Listeye Holzwarth vd.
+  (karışım modeli) ve Kiwi eklendi. Claude'un çıkardığı, yöntemimize
+  etkisi olabilecek noktalar (KARAR DEĞİL, kullanıcıya sunuldu):
+  yapılandırılmış öz başlıklarının analizden önce silinmesi; üslup/içerik
+  ayrımında sözcük türüne dayalı otomatik kural (elle işaretlemeye sağlamlık
+  karşılaştırması); dergileri ikiye bölen split-half seçim/ölçüm; deneyde
+  eski nesil bir model; "yalnızca cila" koşulunun ayrı raporlanması;
+  belge düzeyinde yerine geçme testi.
+- Kobak vd. (2025) tam metni (arXiv v5, kullanıcının yapıştırdığı makine
+  çevirisi, kaynakça listesi yok) okundu; okuma kartı `literatur.md`'de.
+  Kaynakçasından 12 kaynak listeye eklendi (no 25–36); Matsui (2024)
+  Kobak'ın kaynakçasında geçiyor (no 22 güncellendi). Claude'un bulduğu,
+  bizim uygulamamızla farklar (KARAR DEĞİL): C hesabında Kobak'ın elle
+  ayarlanan "yaygın küme"si ve iki kümenin ortalaması yok; Kobak ≥ 4 harfli
+  kelime alıyor (biz ≥ 2); kirletici dize / öz başlığı temizliği bizde yok;
+  Covid karşılaştırma ölçeği (2021 Δ) bizde yapılmadı.
+- Kobak vd. kaynakçası (kullanıcı yapıştırdı, makine çevirisi): listedeki
+  Kobak kaynaklarının künyeleri tamamlandı; 9 satır eklendi (no 37–45);
+  ilgisi zayıf 25 kaynak gerekçesiyle "alınmayanlar" notunda. **Matsui
+  (2024)** Kobak'a göre PubMed (İngilizce) çalışması; kullanıcının
+  yapıştırdığı yapay zekâ metnindeki "Japonca akademik yazım" açıklaması
+  yanlıştı → o metindeki diğer açıklamalar da (MHEL-LLaMo, Bergin, Antoun
+  "çok dilli" iddiası) kaynaktan kontrol edilmeden kullanılmayacak.
+
+### En kısa kelime uzunluğu (2026-12-04, devam)
+- Kullanıcı ≥3 harf sınırı istedi. Claude işaretleme dosyasına baktı: Ü
+  gövdelerinden 9'u (aç, bu, el, en, et, i, iç, iş, ön) 3 harften kısa ve
+  "bu", "el" 2024–2025'te aşırı → sınır ana sonucu değiştirebilir.
+- Claude önceki önerisini (yüzey kelimede filtre + Zemberek'i yeniden
+  çalıştırma) geri aldı: aynı gövdeyi yazılışa göre bazen sayar.
+- Karar: ana sonuç ön kayıttaki gibi; ≥3 gövde düzeyinde duyarlılık analizi
+  (`alt_sinir_govde.py --en-kisa-govde 3`), yüzey kelime sayımında ayrı
+  çıktı (`kelime_siklik.py --en-kisa 3`). Kullanıcı notu: Türkçede iki
+  harfli kök çok, fiillerin çoğu üç harfli; Kobak'ın ≥4'ü bize uymaz.
+- Sahte veriyle test edildi (sınır yokken 283, 3 ile 274 Ü gövdesi; n>1'de
+  seçenek reddediliyor). Gerçek hesabı kullanıcı kendi bilgisayarında
+  çalıştıracak.
+
+## 2026-12-07
+- Kullanıcı K2/K3 komutlarını Lee (2026) ile karşılaştırmak istedi. Lee'nin
+  komut metinleri elimizde YOK (yalnızca yapay zekâ özetinde koşul adları:
+  sıfırdan yazma, eşit uzunlukta yazma, cilalama, yeniden yazma, çeviri);
+  tam metnin eki istendi.
+- Claude eleştirisi (karar değil): K2 ("yalnızca yazım/noktalama/dil
+  bilgisi, başka değişiklik yok") kendi amacını (kelimeler komuttaki
+  "akademik" sözünden mi, modelden mi?) sınayamaz: değişiklik yasaklandığı
+  için kelime eklenmemesi beklenir. Asıl kontrol: K1 ile aynı serbestlikte
+  ama "akademik" sözü olmayan komut. K3: yön (İng→Tr) Türk yazarlar için
+  gerçekçi değil; yazarın Türkçe özeti K3'ün tam karşılığı değil (taban
+  sorunu); İngilizce özetler dil/uzunluk süzgecinden geçmemiş. Sıfırdan
+  yazma koşulu yok (Lee'ye göre etkiyi asıl o üretiyor). Öneriler sohbette;
+  kullanıcı kararı bekleniyor. K2/K3 henüz gönderilmedi.
+- Kullanıcı Lee (2026) özgün metninin §3–§5.2'sini yapıştırdı → literatur.md
+  yeni kart (tam metin). Yapay zekâ özetinin iki hatası/abartısı bulundu
+  (karışım "tahmini" aslında senaryo; "dil bilgisi cilası" koşulu yok,
+  koşul "içeriği değiştirmeden cilala"). Lee'nin koşulları K1/K2/K3 ile
+  eşlendi; öneriler sohbette, karar kullanıcıda.
+- Lee (2026) ayrıntıları ilgili notlara işlendi: yontem.md §6.2.2 (yeni,
+  karşılaştırma notu; ön kayıt değişmedi), §6.5 (≥3 dayanağı), §9 (Lee
+  pozitif kontrolü; K2/K3 önerilen metinler: kullanıcı "cilala" doğal değil
+  dedi, K1'deki "akademik" Türkçede yaygın → K1 ana, K2 = K1 eksi
+  "akademik", K3 yalın çeviri); makale_iskelet.md (katkı, yöntem, tartışma,
+  sınırlılık, kaynak durumu); literatur_listesi.md (no 1, 23, 24).
+
 ## 2026-12-15
 
 - Elle kalite kontrolü, **düzenleme sayfası tamam** (kullanıcı, kör;

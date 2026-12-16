@@ -248,11 +248,20 @@ def main():
                         "tutulur, Kobak vd. gibi; n>1: 5)")
     p.add_argument("--parca", type=int, help="Her yilin sayimini kac parcaya bol (varsayilan n=1: 1, n>1: 8)")
     p.add_argument("--dergiler", help="Sadece bu dergiler (orn. dergi_paneli_tr.txt)")
+    p.add_argument("--en-kisa", type=int, default=2,
+                   help="Yalniz n=1: bundan kisa kelimeler sayilmaz (varsayilan 2 = on kayittaki hal; "
+                        "2026-12-04 duyarlilik/temizlik: 3)")
     p.add_argument("--cikti")
     arg = p.parse_args()
+    if arg.n != 1 and arg.en_kisa != 2:
+        raise SystemExit("--en-kisa yalniz n=1 icin: kelime gruplarinda kisa kelime silmek "
+                         "aslinda yan yana olmayan kelimeleri bitistirir.")
 
     dergiler = dergi_filtresi(arg.dergiler)
-    cikti = Path(arg.cikti or KLASOR / siklik_dosya_adi(arg.dil, arg.n))
+    ad = siklik_dosya_adi(arg.dil, arg.n)
+    if arg.en_kisa != 2:  # on kayitli dosyanin ustune yazilmasin
+        ad = ad.replace(".tsv.gz", f"_min{arg.en_kisa}.tsv.gz")
+    cikti = Path(arg.cikti or KLASOR / ad)
     parca_sayisi = arg.parca or (1 if arg.n == 1 else 8)
     if arg.min_belge is None:
         arg.min_belge = 1 if arg.n == 1 else 5
@@ -268,7 +277,10 @@ def main():
                 for satir in g:
                     m = json.loads(satir)
                     if m.get("yil_guvenilir") == yil and analize_girer(m, alan, dergiler):
-                        ozet_ogeleri.append(gruplar(m[alan], arg.dil, arg.n))
+                        ogeler = gruplar(m[alan], arg.dil, arg.n)
+                        if arg.n == 1:
+                            ogeler = {o for o in ogeler if len(o) >= arg.en_kisa}
+                        ozet_ogeleri.append(ogeler)
             belge_sayisi[yil] = len(ozet_ogeleri)
             farkli = tutulan = 0
             for k in range(parca_sayisi):

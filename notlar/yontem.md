@@ -636,6 +636,40 @@ değiştirilmez.
   doğrulanacak (çıktıda işaretçi listesi). C'de böyle bir süzgeç yok; C'de
   etkileri olabilir.
 
+### 6.2.3 Lee (2026) ile karşılaştırma — NOT (2026-12-07; birleştirmede 6.2.2 → 6.2.3, 2026-12-17; KARAR DEĞİL, ön kayıt değişmedi)
+
+Lee (2026) tam metin §3–§5.2'den (kart: `literatur.md`). Ön kayıtlı A, C ve
+plasebo kuralına dokunulmaz; aşağıdakiler makalede tartışma ya da
+sonradan eklenen sağlamlık olarak değerlendirilecek.
+- **Seçim–ölçüm ayrımı:** Lee dergileri ikiye bölüyor (split-half: bir
+  yarıda seç, öbüründe ölç); biz yılları ayırıyoruz (A: 2024'te seç → 2025'te
+  ölç). İkisi aynı "çifte daldırma"yı önler; farklı yollarla.
+- **Karşı-olgusal:** Lee 2018–2022 en küçük kareler doğrusu (5 yıl; uzun
+  ufuk); biz Kobak'ın T−2/T−3 kuralı. Lee, Kobak kuralını da §5.8'de
+  deniyor (okunacak).
+- **Plasebo:** Lee hedef 2022 (taban 2018–2021): en büyük tek kelime
+  fazlalığı 0,7 puan, üç plasebo yılında en çok 1,4 puan. Bizim plasebo
+  küme düzeyinde (birleşim); doğrudan kıyaslanamaz.
+- **Tek kelime sınırı:** Lee yıllar arası karşılaştırmada en büyük tek
+  kelime δ'sını yalnızca oranı ≥ 1,5 olan birimlerle arıyor (çok yaygın
+  işlev fiilleri küçük göreli kaymayla bile büyük puan verdiği için).
+  Bizim birleşim kümesindeki tavan sorununa (özetlerin %94–97'si) bir
+  çıkış olabilir → öneri, karar bekliyor.
+- **Belirsizlik:** Lee dergi kümeli bootstrap (dergiler yeniden örneklenir,
+  her dergi tüm özetleriyle). Bizde yok → öneri, karar bekliyor.
+- **Tanımlama varsayımları (Lee'nin dili; makaleye uyarlanacak):**
+  A1 karşı-olgusal eğilim doğru; A2 fazlalık LLM'den (aynı dönemde üslup
+  değişimi, dergi kuralı ya da model üslubunu taklit eden insan değil;
+  ölçülemez, yalnızca dolaylı sınanır); A3 bir öz bir kez sayılır (tanım
+  gereği). Sonuç "koşullu alt sınır".
+- **Senaryo hesabı:** P = πs + (1−π)q → π = (P−Q)/(s−Q). s = model
+  çıktılarında en az bir işaretçi içeren oran (bizim deneyden). Bizde Q çok
+  yüksek (birleşim) → s−Q küçük → alt sınır π'nin çok altında kalır; tavan
+  sorununun sayısal karşılığı. Tahmin değil, komut/modele bağlı senaryo.
+- **İşaretçi sabitleme:** Lee işaretçileri aynı derlemin önceki bir
+  geçişinde sabitlemiş ve "ön kayıttan zayıf" diyor; bizim §6.2 ön kaydımız
+  gerçek bir üstünlük (makalede vurgulanacak).
+
 ## 6.3 Kılavuz kontrol seti: Kobak vd. etiketleriyle sınama — ÖN KAYIT (2026-11-28)
 
 **Durum: KESİNLEŞTİ (kullanıcı onayı 2026-11-28; "0,6 uygundur" — kappa
@@ -756,6 +790,37 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
 - TR Dizin'de dizinli dergilerden panel (ULAKBİM resmi listesi) fikri
   ertelendi (kullanıcı).
 
+### 6.5 En kısa kelime/gövde uzunluğu — DUYARLILIK (2026-12-04, SONUÇLAR GÖRÜLDÜKTEN SONRA)
+
+- **Soru:** Kobak vd. yalnızca ≥4 harfli kelimeleri sayar; bizde sınır
+  ≥2 (`kelime_siklik.kelime_listesi`). Kullanıcı 3'ü önerdi.
+- **Bulgu (işaretleme dosyası):** Ü etiketli 283 gövdenin 9'u 3 harften
+  kısa: aç, bu, el, en, et, i, iç, iş, ön. "bu" 2024 ve 2025'te, "el" 2024
+  ve 2025'te, "aç/iç/ön" 2025'te, "iş" 2024'te aşırı; yani A ve C'ye
+  giriyorlar. de, da, al zaten D etiketli.
+- **Karar (kullanıcı, Claude önerisi):**
+  1. **Ana sonuç değişmez** (ön kayıttaki hal, uzunluk sınırı yok).
+     Gerekçe: Türkçede iki harfli kökler (al, et, ol, aç, el, iş) tam
+     anlamlıdır ve fiillerin çoğu zaten üç harflidir (yap, gör, ver, gel);
+     İngilizce için konmuş ≥4 kuralı Türkçeye aktarılamaz. Kısa işlev
+     kelimelerini ayıklama işini elle etiketleme (D) zaten yaptı. Ayrıca
+     sonuç görüldükten sonra ana kuralı değiştirmek çatallanan yollar
+     sorunudur.
+  2. **Duyarlılık analizi:** `alt_sinir_govde.py --en-kisa-govde 3`,
+     3 harften kısa gövdeleri Ü kümesinden çıkarır, A, C ve plaseboyu aynı
+     adımlarla yeniden hesaplar. Zemberek yeniden çalışmaz. Makalede ana
+     sonuçla yan yana, "sonradan eklendi" notuyla raporlanır.
+  3. **Kelime (yüzey) düzeyinde** sınır gövdeye UYGULANMAZ: "bu"yu atıp
+     "bunu"yu tutmak aynı gövdeyi özetin yazılışına göre bazen sayar bazen
+     saymaz (ölçüm tutarsızlığı).
+  4. **Yüzey kelime sayımı** (`kelime_siklik.py --en-kisa 3`, yalnızca
+     n=1): temizlik amaçlı ayrı çıktı (`siklik_tr_min3.tsv.gz`); ön kayıtlı
+     `siklik_tr.tsv.gz` korunur. Kelime grupları (n>1) için kapalı: arada
+     kelime silmek yan yana olmayan kelimeleri bitiştirir.
+- **Eşik:** 3 (kullanıcının seçimi).
+- **Dayanak (2026-12-07):** Lee (2026) İngilizce özetleri küçük harfli,
+  ≥3 harfli kelime biçimleriyle sayıyor (kök bulma yok); Kobak vd. ≥4.
+
 ## 8. İşaretçi listeleri
 
 - `analiz/aday_liste_tr.txt`: veriye bakmadan önce yazıldı (2026-10-24, git
@@ -874,6 +939,35 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   kaydedilir. `api_yeniden_yaz.py` tek tek gönderir (Batch indirimi yok).
   Dönen tam sürüm adı her cevapta kayıtlı (`api.chatgpt.donen_model`).
   Önce 3 örnekle deneme ve maliyet hesabı.
+
+- **Lee (2026) pozitif kontrolüyle karşılaştırma (2026-12-07):** Lee 2019
+  malzemesiyle 16 koşul: taslak (başlıktan, 300–400 ve 600–700 karakter),
+  düzenleme ("içeriği değiştirmeden cilala"), yeniden yazma ("kaba
+  taslağı gönderim standardına göre yeniden yaz"), çeviri (İngilizce
+  özetten "gönderim standardında Korece öz" = çeviri + düzenleme); 5 model
+  (gpt-4o-mini, gpt-5.6-luna/terra, Claude Sonnet 5, EXAONE 3.5). Yalın
+  dil bilgisi düzeltme koşulu yok. Ölçü: model özetlerinin yüzde kaçında
+  işaretçi var, gerçek 2019 ve 2026 oranlarıyla kıyas (çiftli koşullarda
+  özgün özetle de).
+  Bizde: K1 ≈ düzenleme ile yeniden yazma arası; taslak koşulu yok.
+- **K2/K3 komutları — ÖNERİ (2026-12-07; SONRA KARARLAŞTIRILDI, bkz. §9 "K2 değişti" ve "K3 tutuldu"; kullanıcı tartışması, son onay ve
+  `deney_ornekleri.json` kontrolü bekleniyor):**
+  - K1 değişmez (gönderildi). Kullanıcı: "akademik" Türkçede bu tür
+    komutlarda çok kullanılır → K1 gerçekçi ana koşul.
+  - K2 = K1'den yalnızca "akademik" sözleri çıkarılmış: "Aşağıdaki özeti,
+    anlamını ve bulgularını değiştirmeden yeniden düzenle. Sadece
+    düzenlenmiş özeti yaz; başlık, açıklama veya not ekleme." Gerekçe: eski
+    katı K2 ("yalnızca yazım/noktalama/dil bilgisi, başka değişiklik yok")
+    kendi sorusunu sınayamaz; tek fark ilkesi. "Cilala" Türkçede doğal
+    değil (kullanıcı), bu yüzden Lee'nin sözü çevrilmedi.
+  - K3 = "Aşağıdaki İngilizce özeti Türkçeye çevir. Sadece çeviriyi yaz;
+    başlık, açıklama veya not ekleme." ("akademik" çıkarıldı; Lee'den farklı
+    olarak yalın çeviri, bilinçli tercih.)
+  - K3 ölçüsü (öneri): eklenen kelime değil, Lee gibi Ü gövdelerinin geçtiği
+    özet oranı; yazarın kendi Türkçe özetiyle kıyas. Sınırlılık: yön
+    (Türk yazarlar çoğunlukla Tr→İng çevirtir).
+  - İngilizce özet kontrolü (öneri, eşik Claude'un): ≥80 Latin harfi ve dil
+    tespiti "en".
 
 ### 9.1 Deney çıktılarının analizi — ilk öneri Claude 2026-12-04; elle kontrol tasarımı ve sayım kuralları ONAYLANDI 2026-12-14, uygulama ayrıntıları ONAYLANDI 2026-12-16 (hepsi sayımdan önce; aşağıdaki işaretli maddeler geçerli)
 
