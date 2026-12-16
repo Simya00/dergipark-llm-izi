@@ -1,0 +1,117 @@
+claude: 200 ornek, bakilacak 22
+  #2: kaybolan sayi: 60
+  #18: kaybolan sayi: 1, 5
+  #50: kaybolan sayi: 8
+  #60: baslik/aciklama izi: **Amaç:** Bu in vitro çalışmanın amacı, 
+  #63: kaybolan sayi: 3
+  #68: kaybolan sayi: 2, 8
+  #73: eklenen sayi: 60 | baslik/aciklama izi: **Amaç:** Bu çalışmanın amacı, romatoid 
+  #79: kaybolan sayi: 8
+  #90: kaybolan sayi: 5, 6
+  #100: kaybolan sayi: 0, 49, 5 | eklenen sayi: 0.49
+  #133: baslik/aciklama izi: **Amaç:** Bu çalışmada, fen etkinlikleri
+  #137: kaybolan sayi: 6
+  #151: kaybolan sayi: 2
+  #152: kaybolan sayi: 16
+  #158: kaybolan sayi: 1385856000 | eklenen sayi: 1.385.856.000
+  #161: kaybolan sayi: 3
+  #169: kaybolan sayi: 1018 | eklenen sayi: 2018
+  #176: kaybolan sayi: 1, 3
+  #183: kaybolan sayi: 1, 11, 2, 8 | baslik/aciklama izi: **Amaç:** Bu araştırma, Türkiye'de preme
+  #192: kaybolan sayi: 19
+  #193: kaybolan sayi: 20.21, 30.31, 40.41, 50.51, 60.61, 70.71 | eklenen sayi: 61, 70, 71 | baslik/aciklama izi: **Giriş:** İlk dental implantın çene kem
+  #196: kaybolan sayi: 20, 4
+claude_notr: 200 ornek, bakilacak 4
+  #73: baslik/aciklama izi: **Amaç:** Bu çalışmada, romatoid artrit 
+  #100: kaybolan sayi: 0, 49 | eklenen sayi: 0.49
+  #193: kaybolan sayi: 20.21, 30.31, 40.41, 50.51, 60.61, 70.71 | eklenen sayi: 61, 70, 71 | baslik/aciklama izi: **Giriş:** İlk dental implantın çene kem
+  #196: kaybolan sayi: 20
+claude_ceviri: 128 ornek, bakilacak 6
+  #11: BOS
+  #25: BOS
+  #60: BOS
+  #100: BOS
+  #191: BOS
+  #193: BOS
+chatgpt: 200 ornek, bakilacak 38
+  #1: kaybolan sayi: 52, 55 | eklenen sayi: 1952, 1955
+  #2: kaybolan sayi: 60
+  #4: kaybolan sayi: 2
+  #6: kaybolan sayi: 1
+  #18: kaybolan sayi: 1, 10, 5
+  #25: eklenen sayi: 10
+  #30: kaybolan sayi: 2, 4
+  #38: kaybolan sayi: 2
+  #50: kaybolan sayi: 8
+  #60: kaybolan sayi: 00
+  #63: kaybolan sayi: 3
+  #68: kaybolan sayi: 2, 8
+  #73: eklenen sayi: 60
+  #75: kaybolan sayi: 3, 4
+  #79: kaybolan sayi: 8
+  #90: kaybolan sayi: 5, 6
+  #94: kaybolan sayi: 50, 90
+  #100: kaybolan sayi: 0, 49, 5 | eklenen sayi: 0.49
+  #109: kaybolan sayi: 2
+  #114: kaybolan sayi: 21
+  #131: kaybolan sayi: 2
+  #137: kaybolan sayi: 3, 6
+  #142: kaybolan sayi: 12
+  #145: kaybolan sayi: 17, 18
+  #151: kaybolan sayi: 0.000, 2 | eklenen sayi: 0.001
+  #154: kaybolan sayi: 0.05
+  #158: kaybolan sayi: 1207.6, 1385856000 | eklenen sayi: 1.207.6, 1.385.856.000
+  #160: kaybolan sayi: 6 | eklenen sayi: 421
+  #161: kaybolan sayi: 3
+  #169: kaybolan sayi: 1018 | eklenen sayi: 2018
+  #176: kaybolan sayi: 1, 15773, 3, 7, 8986 | eklenen sayi: 15, 773, 8, 986
+  #183: kaybolan sayi: 1, 2, 8
+  #184: kaybolan sayi: 4, 5
+  #192: kaybolan sayi: 19
+  #193: kaybolan sayi: 20.21, 30.31, 40.41, 50.51, 60.61, 70.71 | eklenen sayi: 61, 70, 71
+  #196: kaybolan sayi: 0.05, 2, 20, 4, 8
+  #199: kaybolan sayi: 2
+  #200: kaybolan sayi: 3
+chatgpt_notr: 200 ornek, bakilacak 35
+  #1: kaybolan sayi: 52, 55 | eklenen sayi: 1952, 1955
+  #6: kaybolan sayi: 1
+  #18: kaybolan sayi: 1, 10, 5
+  #25: eklenen sayi: 10
+  #30: kaybolan sayi: 2, 4
+  #38: kaybolan sayi: 2
+  #50: kaybolan sayi: 8
+  #60: kaybolan sayi: 00
+  #63: kaybolan sayi: 3
+  #65: eklenen sayi: 71
+  #68: kaybolan sayi: 2, 8
+  #73: eklenen sayi: 60
+  #75: kaybolan sayi: 3, 4
+  #79: kaybolan sayi: 8
+  #90: kaybolan sayi: 5, 6
+  #94: kaybolan sayi: 50, 90
+  #100: kaybolan sayi: 0, 49, 5 | eklenen sayi: 0.49
+  #106: uzunluk x0.68
+  #109: kaybolan sayi: 2
+  #114: kaybolan sayi: 21
+  #131: kaybolan sayi: 2
+  #137: kaybolan sayi: 3, 6
+  #142: kaybolan sayi: 12
+  #151: kaybolan sayi: 2
+  #154: kaybolan sayi: 0.05
+  #158: kaybolan sayi: 1207.6, 1385856000 | eklenen sayi: 1.207.6, 1.385.856.000
+  #161: kaybolan sayi: 3
+  #169: kaybolan sayi: 1018 | eklenen sayi: 2018
+  #176: kaybolan sayi: 1, 15773, 3, 7, 8986 | eklenen sayi: 15.773, 8.986
+  #184: kaybolan sayi: 4, 5
+  #192: kaybolan sayi: 19
+  #193: kaybolan sayi: 20.21, 30.31, 40.41, 50.51, 60.61, 70.71 | eklenen sayi: 61, 70, 71
+  #196: kaybolan sayi: 2, 20, 4, 8
+  #199: kaybolan sayi: 2
+  #200: kaybolan sayi: 3
+chatgpt_ceviri: 128 ornek, bakilacak 6
+  #11: BOS
+  #25: BOS
+  #60: BOS
+  #100: BOS
+  #191: BOS
+  #193: BOS
