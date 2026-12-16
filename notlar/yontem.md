@@ -706,7 +706,7 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   dosyasından, aşırı yılları kullanıcı dosyasının `bilgi` sayfasından alır
   (aynı 379 gövde; eşleşme gövde adıyla, kümeler farklıysa program durur).
   Hocanın B (4) ve D (1) etiketleri Ü sayılmaz (kullanıcı etiketlerindeki
-  B ile aynı muamele). Bu Ü listesi deney sayımında (§9.1 kural 4 ikinci
+  B ile aynı muamele; kullanıcı onayı 2026-12-16). Bu Ü listesi deney sayımında (§9.1 kural 4 ikinci
   ölçü, ters yön ve K3) da kullanılır.
 
 
@@ -851,7 +851,7 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   Dönen tam sürüm adı her cevapta kayıtlı (`api.chatgpt.donen_model`).
   Önce 3 örnekle deneme ve maliyet hesabı.
 
-### 9.1 Deney çıktılarının analizi — ÖNERİ (Claude, 2026-12-04; ONAY BEKLİYOR, sayımdan önce)
+### 9.1 Deney çıktılarının analizi — ilk öneri Claude 2026-12-04; elle kontrol tasarımı ve sayım kuralları ONAYLANDI 2026-12-14, uygulama ayrıntıları ONAYLANDI 2026-12-16 (hepsi sayımdan önce; aşağıdaki işaretli maddeler geçerli)
 
 **Kalite kontrolü (kelime saymadan önce; `deney/cikti_kontrol.py`):**
 - Otomatik: boş cevap; uzunluk oranı %70–140 dışı; orijinalde olup cevapta
@@ -928,7 +928,7 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
      de "akademik"siz; tek fark düzenlemek / çevirmek); K3 ↔ K1 ek olarak.
      K3 dışı kalan 78 örneğin nedenleri dökülür, dergi ve yıl dağılımına
      bakılır (yoğunlaşma var mı); makaleye yazılır.
-  - *Uygulama ayrıntıları — Claude önerisi, ONAY BEKLİYOR:* (i) McNemar tam
+  - *Uygulama ayrıntıları — Claude önerisi; kullanıcı ONAYLADI 2026-12-16 (sayımdan önce; elle kontrol bitmişti):* (i) McNemar tam
     (binom) ve tek yönlü (b > c); (ii) BH yanlış keşif oranı q = 0,05;
     (iii) BH ailesi = uyumsuz çift sayısı b + c ≥ 10 olan gövdeler (süzgeç
     yöne bağlı değil), işaretçi = q < 0,05 ve b ≥ 10; (iv) K1↔K2 testi her
@@ -936,6 +936,14 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
     ayrı BH; (v) permütasyon p = (k + 1) / (1000 + 1); ters yönün tabanı da
     aynı eşleştirmeyle; (vi) K3 testleri örnek başına sıklıklarla Wilcoxon
     eşleştirilmiş işaretli sıralar testi.
+  - *Önceden not (2026-12-16, sayımdan önce):* rakamlar kelime sayılmadığı
+    için modelin rakamı yazıya çevirmesi ("8 haftalık" → "sekiz haftalık";
+    otomatik kontrolde görüldü) sayı kelimesini EKLENMİŞ gösterir. İşaretçi
+    için ≥ 10 özet gerektiğinden sonucu büyük olasılıkla etkilemez; listede
+    sayı kelimesi ("iki", "sekiz") çıkarsa nedeni budur, ayrıca işaretlenir.
+  - *Gövdeleme kalitesi:* Zemberek'in tanımadığı kelime oranı orijinal ve her
+    model cevabı için ayrı raporlanır (`sayim.py isaretci`); model metinlerinde
+    gövdelemenin aynı kalitede çalıştığını göstermek için.
 - Ön bilgi notu: 3 deneme örneğinden "öne çıkmak" ve "çerçeve" Claude
   tarafından kullanıcıya gösterildi (2026-12-03); bu gövdeler için ayrı bir
   beklenti kurulmayacak.

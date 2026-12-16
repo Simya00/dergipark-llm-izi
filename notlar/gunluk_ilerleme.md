@@ -1934,3 +1934,18 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   dönem"), büyük bir bilgi değil → anlam korunmuş (S1=E), çıkarma var
   (S3=E). #198'deki H ile tutarsızlık yok: orada eksik olan bir bulgu
   bilgisiydi. Tutarlılık notu bu açıklamayla kapandı.
+- Kullanıcı onayı: sayım uygulama ayrıntıları (i–vi) ve hocanın B/D
+  etiketlerinin Ü sayılmaması (yontem §9.1, §6.4 güncellendi).
+  Kullanıcı isteği: kod sade dille açıklanacak; **kullanıcı "commitle"
+  demeden commit yapılmayacak.**
+- `deney/sayim.py` (yeni; kural 1–3): `govdele` (Zemberek, DergiPark'la
+  aynı `ozet_coz`), `isaretci` (tek yönlü tam McNemar, b+c ≥ 10 ailesi,
+  BH q < 0,05 ve b ≥ 10; 10/3 sağlamlık ve Jaccard; ortak K1 listesi),
+  `k1k2` (iki yönlü tam McNemar + BH). İstatistik fonksiyonları bilinen
+  değerlerle, bütün akış 40 örneklik sahte deneyle denendi (bu oturumda
+  Zemberek kuruldu). Gerçek veriyle çalıştırılmadı.
+- Kullanıcı düzeltmeleri: §9.1 başlığı "onay bekliyor" diyordu → onay
+  tarihleriyle güncellendi; karar_dokumu 25. satır (uygulama ayrıntıları,
+  12-16, sayımdan önce). Rakam→yazı sahte etki notu ve tanınmayan kelime
+  raporu sayımdan önce §9.1'e yazıldı; `sayim.py isaretci` tanınmayan
+  kelime oranını orijinal ve her model cevabı için yazdırıyor.

@@ -35,6 +35,7 @@ Sütunlar: **Ö** = ilgili sonuç görülmeden önce · **S** = sonra · **K** =
 | 22 | 12-14 | Deney elle kalite kontrolü: K1+K2 20 (4 cevap), K3 20; S1 E/K/H, S2 ekleme, S3 çıkarma; kör A–D | kullanıcı (taslak Claude) | Ö — hiçbir cevap okunmadan | Deney | 9.1 |
 | 23 | 12-14 | Deney sayım kuralları: McNemar + BH, EKLENEN ≥ 10; 10/3 sağlamlık; K1↔K2 doğrudan; DergiPark tabanı (Ü şartsız) + ters yön; K3 ↔ K2 (21'in yerine) | kullanıcı | Ö — sayımdan önce; yalnızca otomatik kontrolün örnek no/sorun türü listesi görülmüştü | Deney | 9.1 |
 | 24 | 12-14 | Ü listesi: hocanın kör etiketleri esas; kullanıcının etiketleri yalnızca ekte | kullanıcı | K — kullanıcı etiketleriyle A (+3,6/+1,1), kappa ve kontrol seti görülmüştü; hoca etiketleriyle sonuç hesaplanmadan; "hoca ana ölçü" önerisi 12-01'de sonuçlardan önce yazılmıştı | Evet (A ve tüm Ü'ye bağlı sonuçlar) | 6.4 |
+| 25 | 12-16 | Sayım uygulama ayrıntıları: tam McNemar tek yönlü, BH q = 0,05, BH ailesi b+c ≥ 10, K1↔K2 iki yönlü + ayrı BH, permütasyon p = (k+1)/(1000+1), K3 Wilcoxon; hocanın B/D etiketleri Ü sayılmaz; rakam→yazı notu; tanınmayan kelime raporu | kullanıcı (taslak Claude) | Ö — sayımdan önce; elle kontrol bitmişti, kelime sayımı yapılmamıştı | Deney | 9.1 |
 
 ## Özet (Claude değerlendirmesi)
 
