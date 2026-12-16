@@ -1889,3 +1889,19 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   aşırı yıllar kullanıcı dosyasının `bilgi` sayfasından; gövde kümeleri
   eşleşmezse durur. Yalnızca okuma kısmı denendi (379/379); alt sınır
   çalıştırılmadı. Ek için `--isaretleme <kullanıcı dosyası>`.
+
+## 2026-12-16
+
+- Kullanıcı (diğer oturumda yazılan) `deney/sayim.py`'yi incelemeye verdi:
+  McNemar (tek/iki yön) ve BH, scipy/statsmodels ile birebir aynı; kural 1–3
+  doğru. Eksikler: uygulama ayrıntılarının onayı notlarda "onay bekliyor"
+  (kod 12-16 onay diyor); rakam→yazı ("8"→"sekiz") sahte EKLENEN olabilir;
+  tanınmayan kelime oranı raporlanmıyor; dosya depoda yok.
+- Kullanıcının danışman değerlendirmesi (6 madde): ana sonuç hoca
+  etiketleriyle hesaplanmadı (bu haftanın tek kritik işi), özgünlük (Lee
+  2026), kapsam genişlemesi, kappa 0,35, literatür ince, iki paralel oturum.
+  Öneriler: kapsam dondurulsun, A/C/plasebo bu hafta, yazım hemen, tek
+  oturum + günlük commit, hedef dergi seçilsin; takvim: Aralık sonu taslak
+  hocada, Ocak sonu gönderim.
+- Yapılanlar: `kapsam.md` DONDURULDU; yontem §6.2.2 — iki olası sonucun
+  yorumu hesaplamadan ÖNCE yazıldı (kurallar değişmez).
