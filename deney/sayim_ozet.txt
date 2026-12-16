@@ -1,0 +1,15 @@
+K1 claude: 200 cift, teste giren 120 govde; ana kural 36, saglamlik (10/3) 39, ortak 36 (Jaccard 0.92)
+K1 chatgpt: 200 cift, teste giren 175 govde; ana kural 33, saglamlik (10/3) 33, ortak 30 (Jaccard 0.83)
+K2 claude: 200 cift, teste giren 68 govde; ana kural 11, saglamlik (10/3) 15, ortak 11 (Jaccard 0.73)
+K2 chatgpt: 200 cift, teste giren 154 govde; ana kural 21, saglamlik (10/3) 26, ortak 21 (Jaccard 0.81)
+Taninmayan kelime orijinal: 700/23766 = %2.95
+Taninmayan kelime claude: 686/24016 = %2.86
+Taninmayan kelime chatgpt: 672/22790 = %2.95
+Taninmayan kelime claude_notr: 661/23042 = %2.87
+Taninmayan kelime chatgpt_notr: 639/21911 = %2.92
+Taninmayan kelime claude_ceviri: 530/14656 = %3.62
+Taninmayan kelime chatgpt_ceviri: 524/14575 = %3.60
+ORTAK isaretci (K1, iki modelde de ana kural): 21
+  amaç, ardından, ayrıca, aç, bakım, belirle, birlikte, biçim, bulgu, doğrultu, düzey, göster, ilişkin, incele, sapta, sun, sıra, taşı, yol, yürüt, önem
+Yalnizca claude (K1): 15: aracılığıyla, biri, büyük, el, geliştir, gerçekleştir, kıyas, nitelik, oluştur, sayı, süreç, yalnızca, yönelik, çerçeve, çeşitli
+Yalnizca chatgpt (K1): 12: ara, başlıca, değerlendir, dönem, istatistiksel, katkı, koy, koşul, sür, temel, yaşam, ölçü
