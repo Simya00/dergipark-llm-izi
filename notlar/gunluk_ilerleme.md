@@ -2074,3 +2074,17 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
     (seçim yanlılığı; A'nın ana ölçü olma gerekçesi).
   * Karşılaştırma (ek): kullanıcı etiketleriyle A +3,6 / +1,1 idi →
     hoca etiketleriyle daha yüksek, yön aynı.
+- İş bölümü (kullanıcı): yazım ve literatür ayrı bir oturumda; bu oturum
+  yalnızca kod ve planlama. Literatür için kartopu yöntemi konuşuldu
+  (asıl kaynak okunmadan atıf yok; ulaşılamazsa "aktaran").
+- **Üç dal birleştirildi** (kullanıcı onayı; bu oturumun dalında, yerel):
+  origin/main + vigilant-hawking (kapsam dondurma, §6.2.2 yorumlar) +
+  affectionate-mayer (literatür, Lee/Kobak kartları, `literatur_listesi.md`,
+  kısa gövde duyarlılığı kodu). Çakışmalar iki taraf korunarak çözüldü
+  (her iki dala göre silinen satır: 0). Numara çakışması: iki oturum da
+  §6.2.2 kullanmıştı → hoca etiketli yorum §6.2.2 kaldı, Lee notu §6.2.3
+  oldu (makale_iskelet atıfları güncellendi; eski günlük kaydındaki "§6.2.2"
+  Lee notunu kastediyor). `alt_sinir_govde.py` iki değişiklik birlikte
+  çalışıyor (etiket okuma denendi; `--en-kisa-govde` varsayılanı ana sonucu
+  değiştirmiyor). Önceki "~15 kaynak" sözü yanlıştı (yalnız main'e
+  bakılmıştı); literatür dalında ~40 kaynaklık liste var.
