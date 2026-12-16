@@ -17,7 +17,7 @@ Kararlar (kullanici, 2026-11-07):
 
 KOSULLAR (2026-11-28; dis degerlendirme onerisi; komutlar deney_ornekleri.json "komutlar"):
   --kosul duzenle : (varsayilan) eski KOMUT ile Turkce ozet  -> cevaplar[<alan>]
-  --kosul duzelt  : notr komut (yalnizca yazim/dil bilgisi)   -> cevaplar[<alan>_duzelt]
+  --kosul notr    : K1 komutunun "akademik"siz hali (2026-12-07) -> cevaplar[<alan>_notr]
   --kosul ceviri  : ayni makalenin INGILIZCE ozeti -> Turkceye -> cevaplar[<alan>_ceviri]
   (once: python3 deney_hazirla.py --kosullar-ekle)
 
@@ -149,7 +149,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("saglayici", choices=sorted(SAGLAYICILAR))
     p.add_argument("--model", help="tam model surum adi (saglayicinin listesinden); --durum disinda zorunlu")
-    p.add_argument("--kosul", choices=["duzenle", "duzelt", "ceviri"], default="duzenle")
+    p.add_argument("--kosul", choices=["duzenle", "notr", "ceviri"], default="duzenle")
     p.add_argument("--durum", action="store_true", help="hicbir sey gonderme; her kosulda kac cevap dolu, yaz")
     p.add_argument("--sinir", type=int, help="yalnizca bu kadar bos ornegi doldur (deneme icin)")
     p.add_argument("--kuru", action="store_true", help="hicbir sey gonderme; ilk istegi ekrana bas")
@@ -171,9 +171,12 @@ def main():
     def kaynak_alan(kosul):
         return "ozet_en" if kosul == "ceviri" else "ozet_tr"
 
+    def girdi_var(o, kosul):  # kaynak dolu ve (K3 icin) 'k3_haric' notu yok
+        return bool((o.get(kaynak_alan(kosul)) or "").strip()) and not (kosul == "ceviri" and o.get("k3_haric"))
+
     if arg.durum:
-        for k in ("duzenle", "duzelt", "ceviri"):
-            uygun = [o for o in veri["ornekler"] if (o.get(kaynak_alan(k)) or "").strip()]
+        for k in ("duzenle", "notr", "ceviri"):
+            uygun = [o for o in veri["ornekler"] if girdi_var(o, k)]
             dolu = sum(1 for o in uygun if o["cevaplar"].get(alan_adi(k), "").strip())
             print(f"  {arg.saglayici:<9} {k:<8} cevaplar['{alan_adi(k)}']: {dolu}/{len(uygun)} dolu")
         return
@@ -184,7 +187,7 @@ def main():
     komut = veri.get("komutlar", {}).get(arg.kosul, veri["komut"])
     alan, kaynak = alan_adi(arg.kosul), kaynak_alan(arg.kosul)
     bekleyen = [o for o in veri["ornekler"]
-                if (o.get(kaynak) or "").strip() and not o["cevaplar"].get(alan, "").strip()]
+                if girdi_var(o, arg.kosul) and not o["cevaplar"].get(alan, "").strip()]
     if arg.sinir:
         bekleyen = bekleyen[:arg.sinir]
     print(f"{arg.saglayici} / {arg.model} / kosul {arg.kosul} -> cevaplar['{alan}']: "

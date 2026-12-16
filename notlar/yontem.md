@@ -707,6 +707,7 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   eğilimini ve Kobak seti yüzdelerini bildiği için bağımsız olmazdı);
   anlaşılamayan gövdeler hocayla birlikte konuşulup **ortak karar** verilir.
   Alt sınır ortak listeyle yeniden hesaplanır.
+  **→ DEĞİŞTİRİLDİ (14 Aralık), aşağıya bakınız; ortak karar artık engel değil.**
 - **Varsayılanlar (Claude önerisi; kullanıcı "liste yap" dedi):** bağımsız
   uyum ölçüsü kullanıcının İLK KÖR dosyası ↔ hocanın kör dosyası; ana kappa
   yalnızca Ü/İ (Kobak setiyle aynı), ek kappa Ü/İ/B/D (boşlar hariç).
@@ -719,6 +720,28 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   (23/23); kullanıcı Ü → hoca İ 61; kullanıcı B/boş → hoca çoğunlukla İ.
   Kobak kontrol setiyle tutarlı: kullanıcı içerik kelimelerine daha çok Ü
   diyor (%33 vs %17). Anlaşmazlık: 131 gövde (öncelik 1: 100).
+- **KARAR (kullanıcı, 2026-12-14): Ü listesinde HOCANIN KÖR etiketleri esas.**
+  Gerekçeler: (1) kullanıcının ilk işaretlemesi kılavuz yazılmadan, 6 satırlık
+  açıklamayla yapıldı; (2) kullanıcı araştırmacı olarak hipotezleri biliyor ve
+  veride çalıştığı için bazı kelimelere önyargısı olabilir; hoca kör ve hiçbir
+  sonucu görmedi; (3) Kobak kontrol setinde içerik → yanlış Ü: hoca %17,
+  kullanıcı %33. Kullanıcı etiketleri ana sonuçta kullanılmaz; ön kayıtlı A'nın
+  bu etiketlerle verdiği sonuç (+3,6 / +1,1; daha önce görüldü) şeffaflık için
+  ekte verilir. Hoca etiketleriyle sonuç henüz HESAPLANMADI; bu karar ondan önce
+  yazıldı. Zamanlama notu (dürüstlük): kullanıcı etiketleriyle A sonucu, kappa
+  ve kontrol seti sonuçları karardan önce görülmüştü; "hoca ana ölçü" önerisi
+  ilk kez 2026-12-01'de, bu sonuçlardan önce yazılmıştı.
+  Makale metni (kullanıcı): "İlk işaretleme, kılavuz yazılmadan ve
+  araştırmacının kendisi tarafından yapıldığı için ana analizde
+  kullanılmamıştır. Bu etiketlerle elde edilen sonuç karşılaştırma amacıyla
+  Ek X'te verilmiştir."
+  Uygulama: hoca dosyası (`2_isaretleme` sayfası, sütun `etiket (Ü/İ/B/D)`,
+  karışık sıra) "aşırı yıllar" içermez; `alt_sinir_govde.py` etiketi hoca
+  dosyasından, aşırı yılları kullanıcı dosyasının `bilgi` sayfasından alır
+  (aynı 379 gövde; eşleşme gövde adıyla, kümeler farklıysa program durur).
+  Hocanın B (4) ve D (1) etiketleri Ü sayılmaz (kullanıcı etiketlerindeki
+  B ile aynı muamele). Bu Ü listesi deney sayımında (§9.1 kural 4 ikinci
+  ölçü, ters yön ve K3) da kullanılır.
 
 
 
@@ -820,6 +843,78 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   çalıştırılacak; kullanıcı tahmini toplam ~30 $. Gemini'nin düşmesi
   durumunda en az iki model (ChatGPT + Claude) şartı korunur (ortak
   işaretçi kuralı).
+- **İngilizce orijinalli 13 örnek (kullanıcı, 2026-12-06):** Otomatik
+  kontrol 200 örneğin 13'ünde (%6,5; no 9, 49, 66, 71, 73, 75, 107, 110,
+  121, 130, 159, 169, 183) "Türkçe özet" alanında İngilizce metin buldu
+  (dergi yanlış alana girmiş; örnekler Ekim'de, dil temizliğinden önce
+  seçilmişti). Karar: bu 13 örnek `deney_hazirla.py --degistir` ile aynı
+  seçim kuralına göre kullanılmamış dergilerden yenileriyle değiştirilir.
+  200 örnek baştan GÖNDERİLMEZ: Claude K1'e yalnızca yeni 13 örnek sorulur
+  (187 cevap 2026-12-04 tarihli kalır). Aynı model adı ve komut; her cevabın
+  dönen model sürümü kayıtlıdır ve iki günün sürümü aynı mı diye kontrol
+  edilir (`claude_batch.py durum`). Göndermeden önce yeni örnekler
+  `ornek_kontrol.py` ile ve kullanıcının gözüyle kontrol edilir (Türkçe mi,
+  İngilizce özeti var mı). K2, K3 ve ikinci model yalnızca değiştirilmiş
+  200 örnekle çalıştırılır; İngilizce orijinaller hiçbir yere gönderilmez.
+- **Değişiklik sonucu ve K3 örneklemi (kullanıcı, 2026-12-07):**
+  `--degistir` 13 değil **19** örnek değiştirdi: 13 İngilizce + 6 Türkçe
+  örnek (8, 61, 63, 70, 145, 197); bu 6'sı büyük olasılıkla "boşluk kaybı
+  ≥ 2" kuralına takıldı (Ekim'de sözlük yoktu, kontrol yapılamamıştı).
+  Değişiklik korundu (kural tutarlı uygulandı); Claude K1'e 19 örnek
+  yeniden sorulur. 200 örneğin yalnızca **128'inde İngilizce özet var**
+  (dergiler girmemiş; örnekler K3 koşulu yokken seçilmişti). Karar: K3 ek
+  örnekle 200'e TAMAMLANMAZ; İngilizce özeti olan ve gözle kontrolde gerçekten
+  İngilizce çıkan örneklerle (~122–128) yapılır. Sınırlılık: K3 örneklemi
+  K1/K2'den küçük ve İngilizce özet giren dergilerle sınırlı.
+- **K2 değişti (kullanıcı, 2026-12-07; hiç gönderilmeden):** Eski K2
+  ("yalnızca yazım, noktalama ve dil bilgisi hatalarını düzelt") yerine,
+  K1 komutunun "akademik" sözleri çıkarılmış hali (kullanıcının metni):
+  "Aşağıdaki özeti, anlamını ve bulgularını değiştirmeden yeniden düzenle.
+  Sadece düzenlenmiş özeti yaz; başlık, açıklama veya not ekleme."
+  Gerekçe: K1 ile K2 arasındaki TEK fark "akademik" isteği → eklenen
+  kelimeler bu istekten mi, modelin kendi yeniden yazma alışkanlığından mı
+  geliyor, ayrılabilir. Bedeli: "yalnızca düzelt" türü en hafif kullanım
+  ölçülmüyor. Kod adı `notr` (alan `cevaplar[<model>_notr]`).
+- **K3 hakkında açık sorunlar (kullanıcı, 2026-12-07; karar bekliyor):**
+  (1) yön gerçekçi değil (Türk yazarlar çoğunlukla TR→EN çevirtir; Lee 2026
+  çeviri yolunun kaymayı açıklamadığını bildiriyor — kaynak sayfası
+  kullanıcı tarafından kontrol edilecek); (2) karşılaştırma tabanı: yazarın
+  Türkçe özeti İngilizcenin çevirisi değil → yalnızca Ü gövdelerinin oranı
+  (ortak etiket listesi) karşılaştırılır, ayrıca K3 ↔ K1; analizden önce
+  yazılmalı; (3) İngilizce özetlere uzunluk/kesiklik kontrolü eklenmeli.
+  Claude önerisi: K3 bu makaleden çıkarılsın (ikinci çalışmaya).
+- **K3 tutuldu, metin değişti (kullanıcı, 2026-12-07; hiç gönderilmeden):**
+  "Aşağıdaki İngilizce özeti Türkçeye çevir. Sadece çeviriyi yaz; başlık,
+  açıklama veya not ekleme." ("akademik" sözü çıkarıldı.) Makalede
+  "gerçek dünyadaki en olası yol" olarak DEĞİL, yan deney olarak sunulur.
+  **K3 analiz kuralı (ÖNERİ, sayımdan önce onaylanmalı):** eklenen kelime
+  sayılmaz; yalnızca ortak etiket listesindeki Ü gövdelerinin 1000 kelimede
+  sıklığı karşılaştırılır: (a) K3 çıktısı ↔ yazarın kendi Türkçe özeti
+  (kullanıcı önerisi), (b) K3 ↔ K1 aynı örneklerde (Claude ekledi; ikisi de
+  LLM çıktısı, "çeviri olmak" etkisini kısmen ayırır). İngilizce özet
+  kontrolü genişletildi (`ornek_kontrol.py`): 400 karakterden (kullanıcı: Türkçe özetle aynı alt sınır) kısa ve
+  noktalama ile bitmeyen (kesik olabilir) özetler işaretlenir; eşikler
+  Claude'un seçimi, otomatik çıkarma yok, gözle bakılır.
+- **Kesik İngilizce özetler K3'ten çıkarıldı (kullanıcı, 2026-12-07):**
+  Kontrol 128 özetin 8'ini "kesik olabilir" diye işaretledi (kısa yok).
+  6'sı net kesik → K3 dışı: #25, 60, 100, 191, 193 "(p" ile bitiyor
+  ("p<0,05" gibi ifadenin "<" işaretinde kesilmiş olmalı; bizim ayrıştırıcı
+  bu hatayı Kasım'da düzeltmişti → kesinti büyük olasılıkla DergiPark
+  kaydında), #11 cümle ortasında bitiyor. #184, 196 yalnızca son nokta
+  eksik → kaldı. İngilizce özet silinmez; örneğe `k3_haric` notu (gerekçeli)
+  düşülür, gönderme programları K3'te atlar. **K3 = 122 örnek.**
+  Sınırlılık notu: aynı "<" kesintisi DergiPark'taki bazı Türkçe özetlerde
+  de olabilir (ana analizde birkaç kelime kaybı; sonucu değiştirmesi
+  beklenmez, ölçülmedi).
+- **İkinci model (2026-12-07):** OpenAI `gpt-6.2-sol` (Claude önerisi;
+  kullanıcı OpenAI model sayfasının ekran görüntüsüyle teyit etti: "go-to
+  model for everyday work", $2 / $10 milyon token giriş/çıkış = Sonnet 5.5
+  normal fiyatıyla aynı → aynı sınıf). Bu model her zaman "düşünür"
+  (reasoning: low…max; "none" yok); ayar gönderilmez, servis varsayılanı
+  (Claude ile aynı karar). Düşünme token'ları çıkış olarak faturalanır ve
+  kaydedilir. `api_yeniden_yaz.py` tek tek gönderir (Batch indirimi yok).
+  Dönen tam sürüm adı her cevapta kayıtlı (`api.chatgpt.donen_model`).
+  Önce 3 örnekle deneme ve maliyet hesabı.
 
 - **Lee (2026) pozitif kontrolüyle karşılaştırma (2026-12-07):** Lee 2019
   malzemesiyle 16 koşul: taslak (başlıktan, 300–400 ve 600–700 karakter),
@@ -860,6 +955,29 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
 - Elle: rastgele 20 örnek (tohum 20261204); S1 anlam ve bulgular korunmuş mu
   (E/H/K), S2 bilgi eklenmiş/çıkarılmış mı (E/H). Oranlar Wilson %95 ile
   makaleye girer.
+- **Elle kontrol tasarımı — ONAYLANDI (kullanıcı, 2026-12-14; hiçbir cevap
+  elle okunmadan, sayım yapılmadan).** Yukarıdaki "Elle" maddesinin yerine geçer:
+  - Kapsam: (a) düzenleme: K1 ve K2'nin dört cevap alanında da (claude,
+    claude_notr, chatgpt, chatgpt_notr) cevabı olan örneklerden rastgele
+    **20**; aynı 20 orijinal dört cevapla birlikte okunur. (b) çeviri: K3'ün
+    iki alanında da (claude_ceviri, chatgpt_ceviri) cevabı olan ve `k3_haric`
+    notu olmayan örneklerden ayrı rastgele **20**. Toplam 120 değerlendirme.
+    Örnek sayısı 20 Claude'un seçimi (20/20 doğru → Wilson %95 alt sınır
+    ~%84).
+  - Sorular: S1 anlam ve bulgular korunmuş mu (K3: çeviri İngilizce özetin
+    anlamını doğru aktarıyor mu) **E / K / H**; K = ana bulgu doğru, bir
+    ayrıntı kaymış (ör. olasılık → kesinlik, kapsam genişlemesi, ilişki →
+    neden); K seçilince "not"a neyin kaydığı yazılır. S2 orijinalde olmayan
+    bilgi **eklenmiş** mi E/H. S3 orijinaldeki bilgi **çıkarılmış** mı E/H
+    (eski tek S2 ikiye bölündü: ekleme ve kısaltma ayrı raporlanır). İfade
+    değişikliği (eş anlamlı kelime, cümle yapısı) bilgi değişikliği değildir;
+    kelime seçimine bakılmaz.
+  - **Kör düzen:** cevaplar A/B/C/D (çeviride A/B) diye etiketlenir, sıra her
+    örnekte rastgele; eşleşme gizli "anahtar" sayfasında, değerlendirici
+    doldururken açmaz. (Üsluptan tahmin tamamen önlenemez.)
+  - Tohumlar: örnek seçimi 20261204 (iki küme ayrı ayrı), etiket sırası
+    20261205. Raporlama: her model × koşul ayrı; S1 katı (E) ve geniş (E+K)
+    oran, S2 ve S3 "hayır" oranı; hepsi Wilson %95.
 
 **Eklenen kelimelerin sayımı (öneri; eşikler Claude'un seçimi):**
 - Birim: gövde (DergiPark analiziyle aynı, Zemberek); ek olarak kelime düzeyi.
@@ -871,6 +989,47 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
 - Karşılaştırma: model işaretçilerinin kaçı DergiPark'ta 2024/2025'te aşırı
   çıkan ve ortak listede Ü olan gövdeler; aynı sıklıktaki rastgele gövdelerle
   kıyas.
+- **SAYIM KURALLARI — ONAYLANDI (kullanıcı, 2026-12-14; sayım yapılmadan,
+  elle kontrol yapılmadan, model cevapları okunmadan; yalnızca otomatik
+  kontrolün örnek no + sorun türü listesi görüldü). Yukarıdaki öneriyi
+  aşağıdaki şekilde değiştirir:**
+  1. *Model işaretçisi (ana kural):* her gövde için eşleştirilmiş McNemar
+     testi (b = EKLENEN, c = ÇIKARILAN çift sayısı) + Benjamini–Hochberg
+     düzeltmesi; ayrıca EKLENEN ≥ 10 (çok seyrek gövdeleri elemek için).
+     Model × koşul ayrı. *Sağlamlık kontrolü:* eski "EKLENEN ≥ 10 ve ≥ 3 ×
+     ÇIKARILAN" kuralı da uygulanır, iki listenin örtüşmesi raporlanır
+     (büyük örtüşme = eşik seçimi sonucu değiştirmiyor).
+  2. *Ortak işaretçi:* K1'de iki modelde de işaretçi olan gövdeler (asıl
+     liste); tek modelde olanlar "modele özgü" olarak ayrı raporlanır.
+     Gemini eklenirse: üç modelden en az ikisi.
+  3. *K1 ↔ K2 ("akademik" sözünün etkisi):* "birinde eşiği geçti, öbüründe
+     geçmedi" sınıflaması YAPILMAZ (anlamlılık farkı ≠ anlamlı fark). Aynı
+     200 özette gövdenin K1 çıktısında ve K2 çıktısında bulunup bulunmadığı
+     doğrudan McNemar ile karşılaştırılır; fark anlamlıysa "akademik"
+     sözünün etkisi var.
+  4. *DergiPark ile karşılaştırma:* ana ölçü = ortak işaretçilerin kaçı
+     DergiPark'ta 2024 ya da 2025'te aşırı çıktı (Ü şartı YOK; Ü etiketi
+     yalnızca aşırı gövdelerde olduğu ve model kelimeleri çoğunlukla üslup
+     olduğu için tabanı bozar). Ü şartlı oran ikinci ölçü. Taban: 2018–2021
+     sıklık dilimlerine göre eşleştirilmiş rastgele gövdeler, 1000 çekim,
+     sabit tohum; raporlanan değer = rastgele çekimlerin gözlenen örtüşmeye
+     ulaşma oranı (permütasyon p). Ters yön de raporlanır: DergiPark'ta
+     artan Ü gövdelerinin kaçı model işaretçisi.
+  5. *K3:* Ü gövdelerinin 1000 kelimedeki sıklığı (özet başına "en az bir
+     Ü" ölçüsü değil: "bir, için, bu" gibi gövdeler yüzünden tavan sorunu)
+     + gövde gövde tablo (etki birkaç gövdeden mi geliyor). Ana
+     karşılaştırmalar: (a) K3 ↔ yazarın Türkçe özeti, (b) **K3 ↔ K2** (ikisi
+     de "akademik"siz; tek fark düzenlemek / çevirmek); K3 ↔ K1 ek olarak.
+     K3 dışı kalan 78 örneğin nedenleri dökülür, dergi ve yıl dağılımına
+     bakılır (yoğunlaşma var mı); makaleye yazılır.
+  - *Uygulama ayrıntıları — Claude önerisi, ONAY BEKLİYOR:* (i) McNemar tam
+    (binom) ve tek yönlü (b > c); (ii) BH yanlış keşif oranı q = 0,05;
+    (iii) BH ailesi = uyumsuz çift sayısı b + c ≥ 10 olan gövdeler (süzgeç
+    yöne bağlı değil), işaretçi = q < 0,05 ve b ≥ 10; (iv) K1↔K2 testi her
+    modelde, o modelin K1 ya da K2 işaretçisi olan gövdelerde, iki yönlü,
+    ayrı BH; (v) permütasyon p = (k + 1) / (1000 + 1); ters yönün tabanı da
+    aynı eşleştirmeyle; (vi) K3 testleri örnek başına sıklıklarla Wilcoxon
+    eşleştirilmiş işaretli sıralar testi.
 - Ön bilgi notu: 3 deneme örneğinden "öne çıkmak" ve "çerçeve" Claude
   tarafından kullanıcıya gösterildi (2026-12-03); bu gövdeler için ayrı bir
   beklenti kurulmayacak.

@@ -104,14 +104,14 @@ kalıpları kendisi çağırabilir. İki koşul eklendi (komutlar `deney_ornekle
 | Koşul | Girdi | Komut | Cevap alanı |
 |---|---|---|---|
 | duzenle | Türkçe özet | eski KOMUT | `cevaplar[<model>]` |
-| duzelt | Türkçe özet | yalnızca yazım/noktalama/dil bilgisi düzelt, başka değişiklik yok | `cevaplar[<model>_duzelt]` |
+| notr | Türkçe özet | K1 ile aynı komut, "akademik" sözleri yok (2026-12-07; eski "duzelt" hiç gönderilmeden değiştirildi) | `cevaplar[<model>_notr]` |
 | ceviri | aynı makalenin İngilizce özeti | Türkçeye çevir | `cevaplar[<model>_ceviri]` |
 
 ```bash
 cd deney
 python3 deney_hazirla.py --kosullar-ekle          # komutlar + ozet_en; CEVAPLARA DOKUNMAZ
 python3 api_yeniden_yaz.py gemini --durum
-python3 api_yeniden_yaz.py gemini --model <tam-ad> --kosul duzelt --sinir 3
+python3 api_yeniden_yaz.py gemini --model <tam-ad> --kosul notr --sinir 3
 pip install anthropic
 python3 claude_batch.py gonder --model <tam-ad> --kosul duzenle --sinir 3   # Batch: yarı fiyat
 python3 claude_batch.py topla                                               # sonuçları yaz

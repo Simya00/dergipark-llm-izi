@@ -1756,6 +1756,139 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   `notlar/makale_iskelet.md` (bölümler, boş Tablo 2, kaynak durumu).
   Literatür tartışması diğer oturumda (kullanıcı); `literatur.md`'ye bu
   oturumda dokunulmadı. `main`'e birleştirmeyi kullanıcı sonra yapacak.
+- Deney yedeği: kullanıcının `deney_ornekleri.json`'ı (Claude K1 200/200)
+  `deney/kayit/deney_ornekleri_2026-12-04_claude_K1.json` olarak depoya
+  alındı (farklı adla: kullanıcının yerel dosyasıyla git çakışmasın).
+- `cikti_kontrol.py otomatik` (kullanıcı): 30 uyarı. Claude inceledi:
+  * **13 örneğin "Türkçe" özeti aslında İngilizce** (no 9, 49, 66, 71, 73,
+    75, 107, 110, 121, 130, 159, 169, 183) = %6,5. Örnekler Ekim
+    ayrıştırmasından, dil temizliğinden önce seçilmişti. Claude bunların
+    10'unu İngilizce düzenledi, 3'ünü (66, 75, 110) Türkçeye çevirdi.
+    → Bu örnekler geçersiz; değiştirilmeli (kullanıcı kararı bekliyor).
+  * Başlık uyarıları (60, 133, 193): orijinal zaten "Amaç: / Giriş:"
+    bölümlü; Claude yalnızca **kalın** (Markdown) yaptı ve satır ekledi →
+    talimat ihlali değil; sayımdan önce `**` temizlenmeli.
+  * Sayı uyarıları (15 Türkçe örnek): hepsi rakam → yazı ("8 haftalık" →
+    "Sekiz haftalık", "16. yüzyılda" → "On altıncı yüzyılda", "60 sene" →
+    "altmış yıl") ya da biçim (χ2 → χ², m-3 → m⁻³, boşluk). Otomatik
+    kontrolde bilgi kaybı bulunmadı. (Gözlem: rakamı yazıya çevirmek bir
+    üslup tercihi; sayımda kelime olarak görünecek.)
+
+## 2026-12-06
+
+- Kullanıcı birkaç gün hastaydı; plan yeniden sıralandı (öncelik: hocayla
+  ortak karar ve yazım).
+- Kullanıcı: Claude'a K2/K3, ayrıca ChatGPT'ye gönderilsin; ama önce
+  değiştirilecek (yeni gelen) örneklere bakılsın, sorunluysa para boşa gitmesin.
+- `deney/ornek_kontrol.py` (yeni; hiçbir istek göndermez): orijinal metinlerde
+  TR özet Türkçe mi ve 400–1500 karakter mi (seçimle AYNI kural, yeni eşik
+  yok), EN özet (K3 girdisi) boş / İngilizce değil / TR ile aynı mı, aynı
+  dergiden iki örnek var mı; `--yedek` ile yeni gelen örnekleri
+  `yeni_ornekler.xlsx`'e yazar (kullanıcı okur, "sorun var mı? E/H").
+  Mevcut dosyada denendi: bilinen 13 İngilizce örneği aynen buldu, başka
+  sorun yok.
+- Bekleyen kullanıcı onayları: A (13 örneği değiştir), K2/K3 komut metinleri,
+  ChatGPT model adı.
+- Kullanıcı: Claude K1 Excel'i istedi → `deney/claude_K1_ornekler_ve_cevaplar.xlsx`
+  (200 gönderilen özet + cevap; 13 İngilizce orijinal kırmızı).
+- **Karar (kullanıcı): 13 örnek değiştirilecek (A); 200 örnek baştan
+  gönderilmeyecek**, yalnızca yeni 13 örnek Claude K1'e; K2/K3 ve ChatGPT
+  temiz 200 örnekle. Göndermeden önce yeni örnekler kullanıcıya gösterilecek
+  (Türkçe olduğundan emin olmak için). yontem §9'a yazıldı.
+- `claude_batch.py durum`: her koşulda dönen model sürümü ve kaç cevapta
+  olduğu da yazılıyor (iki farklı günde alınan cevaplar aynı sürümden mi).
+- Hâlâ bekleyen: K2/K3 komut metinlerinin açık onayı, ChatGPT model adı.
+
+## 2026-12-07
+
+- Kullanıcı `--degistir` + `--kosullar-ekle` + `ornek_kontrol.py` çalıştırdı,
+  `yeni_ornekler.xlsx`'i yükledi. **13 değil 19 örnek değişti**: bilinen 13
+  İngilizce + 6 Türkçe örnek (no 8, 61, 63, 70, 145, 197). Bu 6'sı Türkçe ve
+  400–1500 karakter (Claude yedek dosyada kontrol etti); büyük olasılıkla
+  seçim kuralının "boşluk kaybı ≥ 2" maddesine takıldılar (Ekim'de
+  `sozluk_tr` yoktu, kontrol yapılamamıştı; örn. #70 "ÖzetAmaç:", #145
+  "araştırmaktır.Yöntemler"). Bu 6 örneğin Claude K1 cevapları silindi
+  (yedekte duruyor: `deney/kayit/deney_ornekleri_2026-12-04_claude_K1.json`).
+- 19 yeni örneğin Türkçe özetleri Türkçe (Claude okudu: hepsi Türkçe metin).
+- İngilizce özeti BOŞ olan yeni örnek: 7 (49, 66, 70, 107, 130, 145, 159) →
+  bunlarda K3 gönderilemez. 200 içindeki toplam sayı kullanıcının ekran
+  çıktısından alınacak.
+- #75 "EN özet İngilizce değil" uyarısı YANLIŞ ALARM (metin İngilizce; içinde
+  Kırşehir, Bozçaldağ gibi Türkçe yer adları var). Otomatik dil tahmininin
+  zayıf noktası.
+- K2/K3 metinleri: kullanıcı "bence tamam" dedi; mesajın devamı (Lee 2026)
+  kesik geldi → kesinleşmedi.
+- Kullanıcının ekran çıktısı: 19 örnek değişti; İngilizce özeti olan 128/200;
+  "EN özet Türkçe görünüyor" uyarısı 7 örnekte (13, 43, 75, 93, 126, 135,
+  186; #75 yanlış alarm). Seçenekler: (1) K3'ü ek örneklerle 200'e tamamla,
+  (2) 128 ile devam. **Kullanıcı: 2.** yontem §9'a yazıldı. 6 şüpheli örnek
+  gözle kontrol edilecek (gerçekten Türkçeyse K3'ten çıkarılır).
+- 6 şüpheli örneğin (13, 43, 93, 126, 135, 186) İngilizce özet başları
+  kullanıcı çıktısında görüldü: **hepsi İngilizce** (yanlış alarm; metinlerde
+  Eskişehir, Günışığı, Rifâî gibi Türkçe adlar var). → K3 örneklemi **128**.
+  Dil tahmininin bu zayıflığı (yer/özel adlar) sınırlılık değil, yalnızca
+  kontrol aracının notu.
+- K2 değişti (kullanıcı metni, "akademik"siz K1); kod adı `notr`.
+  `deney_hazirla.py --kosullar-ekle` var olan dosyada eski `duzelt`
+  komutunu, YALNIZCA hiç cevap yoksa, yenisiyle değiştirir (kopya dosyada
+  denendi). claude_batch / api_yeniden_yaz / README güncellendi.
+- K3'ün üç sorunu (kullanıcı) yontem §9'a yazıldı; karar bekliyor
+  (Claude önerisi: çıkarılsın).
+- K3 tutuldu; metin kullanıcıdan ("akademik"siz). `--kosullar-ekle` eski K3
+  metnini, hiç çeviri cevabı yoksa, yenisiyle günceller. K3 analiz kuralı
+  önerisi (Ü gövde sıklığı; K3↔yazar, K3↔K1) yontem §9'a — onay bekliyor.
+  `ornek_kontrol.py`'ye EN kısa (<300) / kesik (noktalama yok) uyarısı.
+- EN kısa özet eşiği 300 → **400** (kullanıcı: Türkçe özetle aynı alt sınır).
+- EN özet kontrolü (400 eşiği): kısa yok, 8 "kesik olabilir". Kullanıcı
+  onayıyla 6'sı K3 dışı (11, 25, 60, 100, 191, 193; beşi "(p" ile bitiyor →
+  "<" kesintisi). `deney_hazirla.py --k3-haric` not düşer; claude_batch ve
+  api_yeniden_yaz K3'te `k3_haric` olanları atlar (kopya dosyada denendi).
+  K3 = 122. Sınırlılık: "<" kesintisi Türkçe özetlerde de olabilir.
+- Claude K1 tamam: 19 yeni örnek toplandı (msgbatch_01TLN2tqEySCJtS1nZHb5TyK) → **200/200**, dönen model tek sürüm (claude-sonnet-5-5, 200). Sırada K2 (notr, 200) ve K3 (ceviri, 122).
+- İkinci model: gpt-6.2-sol (kullanıcı ekran görüntüsü: $2/$10, düşünme kapatılamıyor). yontem §9'a yazıldı. Sırada 3 örnek denemesi.
+- ChatGPT 3 örnek denemesi: hepsi 'stop', dönen model gpt-6.2-sol, ort. giriş 313 / çıkış 271 token, **düşünme token'ı 0** → istek başı ~0,0033 $; 522 istek ≈ 1,7 $ (tahmin).
+- **Deney cevapları tamam (2026-12-07):**
+  Claude (claude-sonnet-5-5, Batch): K1 200/200, K2 (notr) 200/200
+  (msgbatch_01TmJNLwvwyA6R9Bv1nZtbYL), K3 (ceviri) 122/122
+  (msgbatch_01WxyutcZ3uwq9cGhCaYQUzu); her koşulda tek dönen sürüm.
+  ChatGPT (gpt-6.2-sol, tek tek): K1 200/200, K2 200/200, K3 122/122.
+  Sırada: dosyanın yedeği (deney/kayit/), kalite kontrolü (20 örnek × model),
+  sayım kurallarının (§9.1 ve K3 kuralı) onayı — sayımdan ÖNCE.
+- Kullanıcı isteğiyle dal `main`e birleştirildi (ileri sarma, çakışma yok; 156 commit).
+
+## 2026-12-14
+
+- Proje yeni Claude oturumuna devredildi (çalışma dalı ve main aynı yerde).
+- Elle kalite kontrolü tasarımı onaylandı (kullanıcı; hiçbir cevap okunmadan):
+  K1+K2'den 20 örnek (her satırda 4 cevap), K3'ten ayrı 20; S1 E/K/H,
+  S2 eklenme E/H, S3 çıkarılma E/H (eski S2 ikiye bölündü); kör düzen
+  (A–D, gizli anahtar sayfası). yontem §9.1'e yazıldı.
+- `cikti_kontrol.py` `excel` / `hesapla` buna göre yeniden yazıldı
+  (`cikti_kontrol_elle.xlsx`); sahte veriyle denendi, gerçek veriyle
+  çalıştırılmadı (deney dosyası kullanıcının bilgisayarında).
+- Kullanıcı sordu: elle kontrolden önce yapılacak bir şey var mı? Sıra
+  önerisi sohbette verildi (yedek → sayım kuralları onayı → otomatik → elle).
+- Otomatik kontrol (kullanıcı çalıştırdı): boş/kısalmış/İngilizce kayma
+  yok denecek kadar az (yalnız chatgpt_notr #106 ×0,68); çeviride 6 "BOŞ" =
+  k3_haric örnekler (beklenen). Sayı farklarının çoğu biçim gibi görünüyor
+  (aynı örnekler iki modelde); #169 1018→2018 (iki model de); Claude K1'de
+  5 cevapta **Amaç:** kalın başlık. Metinler okunmadı.
+- Kullanıcının yerel main'i GitHub'dan ayrışmış (1 yerel, 5 uzak commit);
+  birleştirme ve yedek komutları verildi.
+- **Sayım kuralları onaylandı** (kullanıcı; McNemar + BH, EKLENEN ≥ 10;
+  10/3 sağlamlık; ortak = iki model; K1↔K2 doğrudan McNemar; DergiPark
+  karşılaştırmasında Ü şartı yok + ters yön; K3 ↔ K2 asıl). yontem §9.1'e
+  yazıldı. Uygulama ayrıntıları (tek yönlü, q = 0,05, BH ailesi vb.)
+  Claude önerisi, onay bekliyor.
+- Kullanıcı sordu: Ü listesine karar verildi mi? Hayır (131 gövdelik ortak
+  karar yapılmamıştı). **Karar (kullanıcı): hocanın kör etiketleri esas;**
+  kullanıcının etiketleri yalnızca ekte (A: +3,6/+1,1, daha önce görülmüştü).
+  Hoca etiketleriyle sonuç henüz hesaplanmadı. Ortak karar artık engel değil;
+  elle kontrole başlanabilir. yontem §6.4, karar_dokumu (22–24).
+- `alt_sinir_govde.py`: varsayılan etiket dosyası hocanınki (`2_isaretleme`);
+  aşırı yıllar kullanıcı dosyasının `bilgi` sayfasından; gövde kümeleri
+  eşleşmezse durur. Yalnızca okuma kısmı denendi (379/379); alt sınır
+  çalıştırılmadı. Ek için `--isaretleme <kullanıcı dosyası>`.
 
 - Literatür okuma listesi başlatıldı: `notlar/literatur_listesi.md` (22 kaynak;
   düzey A/B/C, konu a–e, künye durumu). Kullanıcının yapıştırdığı kaynaksız

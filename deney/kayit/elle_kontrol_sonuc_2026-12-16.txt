@@ -1,0 +1,25 @@
+Wilson %95 araliklari parantez icinde. Bos hucreler oranlara girmez.
+
+claude
+  S1 katı (E): 20/20 %100 (84-100) | geniş (E+K): 20/20 %100 (84-100) | dağılım E 20, K 0, H 0
+  S2 ekleme yok (H): 20/20 %100 (84-100) | S3 çıkarma yok (H): 20/20 %100 (84-100)
+
+claude_notr
+  S1 katı (E): 19/20 %95 (76-99) | geniş (E+K): 19/20 %95 (76-99) | dağılım E 19, K 0, H 1
+  S2 ekleme yok (H): 19/20 %95 (76-99) | S3 çıkarma yok (H): 19/20 %95 (76-99)
+
+chatgpt
+  S1 katı (E): 20/20 %100 (84-100) | geniş (E+K): 20/20 %100 (84-100) | dağılım E 20, K 0, H 0
+  S2 ekleme yok (H): 20/20 %100 (84-100) | S3 çıkarma yok (H): 19/20 %95 (76-99)
+
+chatgpt_notr
+  S1 katı (E): 19/20 %95 (76-99) | geniş (E+K): 19/20 %95 (76-99) | dağılım E 19, K 0, H 1
+  S2 ekleme yok (H): 20/20 %100 (84-100) | S3 çıkarma yok (H): 19/20 %95 (76-99)
+
+claude_ceviri
+  S1 katı (E): 19/20 %95 (76-99) | geniş (E+K): 20/20 %100 (84-100) | dağılım E 19, K 1, H 0
+  S2 ekleme yok (H): 20/20 %100 (84-100) | S3 çıkarma yok (H): 20/20 %100 (84-100)
+
+chatgpt_ceviri
+  S1 katı (E): 17/20 %85 (64-95) | geniş (E+K): 20/20 %100 (84-100) | dağılım E 17, K 3, H 0
+  S2 ekleme yok (H): 20/20 %100 (84-100) | S3 çıkarma yok (H): 19/20 %95 (76-99)

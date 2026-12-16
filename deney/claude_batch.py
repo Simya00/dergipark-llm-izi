@@ -29,7 +29,7 @@ Kullanim (deney/ klasorunde):
   python3 claude_batch.py gonder --model <model> --kosul duzenle --sinir 3   # once 3 ornekle deneme
   python3 claude_batch.py topla
   python3 claude_batch.py gonder --model <model> --kosul duzenle            # kalanlar
-  python3 claude_batch.py gonder --model <model> --kosul duzelt
+  python3 claude_batch.py gonder --model <model> --kosul notr
   python3 claude_batch.py gonder --model <model> --kosul ceviri
   python3 claude_batch.py durum
 """
@@ -55,6 +55,11 @@ def alan_adi(kosul):
 
 def kaynak_alan(kosul):
     return "ozet_en" if kosul == "ceviri" else "ozet_tr"
+
+
+def girdi_var(o, kosul):
+    """Bu ornek bu kosulda gonderilebilir mi: kaynak metin dolu ve (K3 icin) 'k3_haric' notu yok."""
+    return bool((o.get(kaynak_alan(kosul)) or "").strip()) and not (kosul == "ceviri" and o.get("k3_haric"))
 
 
 def oku(dosya, varsayilan):
@@ -89,7 +94,7 @@ def gonder(arg):
     komut, alan, kaynak = komut_bul(veri, arg.kosul), alan_adi(arg.kosul), kaynak_alan(arg.kosul)
     yolda = {(b["kosul"], n) for b in kayit if not b.get("toplandi") for n in b["numaralar"]}
     bekleyen = [o for o in veri["ornekler"]
-                if (o.get(kaynak) or "").strip() and not o["cevaplar"].get(alan, "").strip()
+                if girdi_var(o, arg.kosul) and not o["cevaplar"].get(alan, "").strip()
                 and (arg.kosul, o["no"]) not in yolda]
     if arg.sinir:
         bekleyen = bekleyen[:arg.sinir]
@@ -159,10 +164,18 @@ def topla(arg):
 
 
 def durum_yaz(veri):
-    for k in ("duzenle", "duzelt", "ceviri"):
-        uygun = [o for o in veri["ornekler"] if (o.get(kaynak_alan(k)) or "").strip()]
+    for k in ("duzenle", "notr", "ceviri"):
+        uygun = [o for o in veri["ornekler"] if girdi_var(o, k)]
         dolu = sum(1 for o in uygun if o["cevaplar"].get(alan_adi(k), "").strip())
         print(f"  claude {k:<8} cevaplar['{alan_adi(k)}']: {dolu}/{len(uygun)} dolu")
+        # donen model surumu: farkli gunlerde alinan cevaplar ayni surumden mi? (tek satir olmali)
+        surum = {}
+        for o in uygun:
+            m = o.get("api", {}).get(alan_adi(k), {}).get("donen_model")
+            if m and o["cevaplar"].get(alan_adi(k), "").strip():
+                surum[m] = surum.get(m, 0) + 1
+        if surum:
+            print("           donen model: " + ", ".join(f"{m} ({c})" for m, c in surum.items()))
 
 
 def durum(arg):
@@ -177,7 +190,7 @@ def main():
     alt = p.add_subparsers(dest="komut", required=True)
     g = alt.add_parser("gonder")
     g.add_argument("--model", required=True, help="tam model adi (ornegin Anthropic model listesinden)")
-    g.add_argument("--kosul", choices=["duzenle", "duzelt", "ceviri"], default="duzenle")
+    g.add_argument("--kosul", choices=["duzenle", "notr", "ceviri"], default="duzenle")
     g.add_argument("--sinir", type=int, help="yalnizca bu kadar ornek (deneme icin)")
     g.add_argument("--kuru", action="store_true", help="gondermeden ilk istegi goster")
     alt.add_parser("topla")
