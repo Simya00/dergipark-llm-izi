@@ -1904,3 +1904,15 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   Birleşik: model başına S1 39/40 %97,5 (Wilson 87–99,6); tüm düzenleme
   78/80 (91–99). **Çeviri sayfası henüz boş** (her alanda 60 boş hücre).
   Anahtar sayfası çeviri bitene kadar açılmayacak.
+
+## 2026-12-16
+
+- Elle kalite kontrolü **tamam** (kullanıcı, kör; çeviri sayfası da dolduruldu).
+  Çeviri S1: claude_ceviri E 19, K 1, H 0; chatgpt_ceviri E 17, K 3, H 0.
+  S2 ekleme yok 20/20 (iki model); S3 çıkarma yok claude 20/20, chatgpt 19/20.
+  Birleşik çeviri: katı 36/40 %90 (Wilson 77–96), geniş 40/40 (91–100).
+  Tüm 120 değerlendirme: S1 katı 114/120 %95 (89,5–97,7), geniş 118/120
+  %98,3 (94–99,5). Düzenlemede K hiç kullanılmadı, çeviride 4 kez.
+  Kullanıcı Excel'i `deney/kayit/cikti_kontrol_elle_2026-12-16.xlsx` ve
+  çıktıyı `elle_kontrol_sonuc_2026-12-16.txt` olarak kaydetti (git'e
+  gönderilecek). Olumsuz işaretlerin notları Excel'den okunacak.
