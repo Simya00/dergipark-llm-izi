@@ -1,0 +1,63 @@
+Etiketler: isaretleme_tr_govde_hoca_kor_2026-12-02.xlsx (2_isaretleme); asiri yillar: isaretleme_tr_govde_2026-11-26.xlsx
+Etiketler: /home/simyanurciftci/Desktop/dergipark-llm-izi/dergipark-llm-izi/analiz/isaretleme_kayit/isaretleme_tr_govde_hoca_kor_2026-12-02.xlsx
+Olcum: dergi_paneli_tr_kisa.txt | ozet: 2018:17464, 2019:20204, 2020:24848, 2021:28392, 2022:28632, 2023:28519, 2024:29621, 2025:31091
+Ü govde: 241 | formul: Delta = p_T - q_T (Kobak vd.), q: taban T-2, egilim T-3 -> T-2
+
+A) ANA SONUC — capraz secim (secim yili != olcum yili), tabanda (2022) < %10:
+  2024'te secilen 49 govdeyle 2025: p = 0.9001, q = 0.8432, ALT SINIR = +0.0569 (5.7%)
+    yillara gore p: 2015:0.653, 2016:0.667, 2017:0.686, 2018:0.710, 2019:0.726, 2020:0.746, 2021:0.766, 2022:0.767, 2023:0.793, 2024:0.840, 2025:0.900
+    govdeler: aracılığıyla, artır, azalt, belirgin, dair, denge, derin, derinlemesine, destekle, destekli, detaylı, doğrula, doğruluk, eksiklik, etkileşim, etkili, eğilim, gelecek, geniş, güçlendir, güçlü, hedefle, içer, kapsamlı, karmaşık, kritik, kıyas, mevcut, nasıl, odakla, olanak, oyna, perspektif, potansiyel, rol, sınırla, tema, unsur, vadeli, vurgula, yalnızca, yeniden, yenilikçi, zorluk, çerçeve, öner, öneri, şekillen, şekillendir
+  2025'te secilen 101 govdeyle 2024: p = 0.9430, q = 0.9203, ALT SINIR = +0.0227 (2.3%)
+    yillara gore p: 2015:0.846, 2016:0.851, 2017:0.865, 2018:0.885, 2019:0.896, 2020:0.907, 2021:0.914, 2022:0.916, 2023:0.922, 2024:0.943, 2025:0.967
+    govdeler: algı, alternatif, anlayış, aracılığıyla, artır, azalt, aç, belirgin, belirleyici, belirsizlik, benimse, biçim, boyut, bütüncül, dair, dayalı, dayan, denge, destekle, destekli, değil, doğrudan, doğrula, doğrultu, doğruluk, duyarlılık, dönüştür, düzen, düzenle, düşük, eksiklik, etkileşim, eğilim, gelecek, görünür, gösterge, gözlemle, güncel, güçlendir, güçlü, hedefle, ilişkili, ilke, izle, işaret, işlev, işlevsel, kapsamlı, karar, karşılık, kavramsal, klasik, konumlandır, koşul, kritik, kuram, kuramsal, kıl, kıyas, mekanizma, mekansal, mevcut, nasıl, nitelik, norm, odaklı, perspektif, potansiyel, rol, sergile, sistematik, söylem, süreklilik, sınırla, sınırlı, tabanlı, taşı, tema, temelli, teorik, unsur, uyum, uyumlu, vadeli, vurgula, yalnızca, yansı, yansıt, yapısal, yarat, yeniden, yönelim, çerçeve, çözümle, öner, öte, özgü, özgün, üstlen, şekillen, şekillendir
+
+C) Kobak vd. ile birebir (ayni yil secim ve olcum; 11 esik, en buyuk Delta = iyimser):
+  2024:     esik  govde       p       q   Delta
+        0.0002      0  0.0000  0.0000 -0.0000
+        0.0005      0  0.0000  0.0000 -0.0000
+         0.001      0  0.0000  0.0000 -0.0000
+         0.002      0  0.0000  0.0000 -0.0000
+         0.005      0  0.0000  0.0000 -0.0000
+          0.01      0  0.0000  0.0000 -0.0000
+          0.02      5  0.0676  0.0445 +0.0231
+          0.05     25  0.4578  0.3506 +0.1072
+           0.1     43  0.7677  0.6775 +0.0902
+           0.2     65  0.9623  0.9461 +0.0162
+           0.5     86  0.9984  0.9983 +0.0002
+     en buyuk Delta: +0.1072 (10.7%), esik 0.05
+  2025:     esik  govde       p       q   Delta
+        0.0002      0  0.0000  0.0000 -0.0000
+        0.0005      0  0.0000  0.0000 -0.0000
+         0.001      0  0.0000  0.0000 -0.0000
+         0.002      0  0.0000  0.0000 -0.0000
+         0.005      0  0.0000  0.0000 -0.0000
+          0.01      0  0.0000  0.0000 -0.0000
+          0.02      1  0.0200  0.0074 +0.0126
+          0.05     41  0.6635  0.5097 +0.1538
+           0.1     83  0.9284  0.8627 +0.0657
+           0.2    117  0.9939  0.9873 +0.0066
+           0.5    145  0.9993  0.9990 +0.0003
+     en buyuk Delta: +0.1538 (15.4%), esik 0.05
+
+PLASEBO (ek on kayit §6.2.1; LLM oncesi yillarda ayni adimlar):
+  A) capraz secim, komsu yillar:
+     2018->2019:   19 govde  Delta = -4.4%
+     2019->2018:   16 govde  Delta = -0.6%
+     2019->2020:   16 govde  Delta = -4.5%
+     2020->2019:    2 govde  Delta = +0.1%
+     2020->2021:    2 govde  Delta = +0.4%
+     2021->2020:    7 govde  Delta = -1.8%
+     2021->2022:    7 govde  Delta = -2.9%
+     2022->2021:    2 govde  Delta = -0.2%
+     plasebo en buyuk: +0.4%
+     ANA 2024->2025: +5.7%  -> GECIYOR
+     ANA 2025->2024: +2.3%  -> GECIYOR
+  C) Kobak ile birebir (ayni yil, 11 esik, en buyuk Delta):
+     2018: Delta = +7.5% (esik 0.1)
+     2019: Delta = +5.7% (esik 0.1)
+     2020: Delta = +3.2% (esik 0.5)
+     2021: Delta = +4.1% (esik 0.2)
+     2022: Delta = +3.3% (esik 0.5)
+     plasebo en buyuk: +7.5%
+     ANA 2024: +10.7%  -> GECIYOR
+     ANA 2025: +15.4%  -> GECIYOR
