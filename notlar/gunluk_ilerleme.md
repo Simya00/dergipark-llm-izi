@@ -1930,3 +1930,7 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   Tutarlılık notu: #142 (chatgpt, "12 dönem" bilgisi eksik) S1=E ama S3=E;
   #198'de benzer eksiklik H. Etiketler değiştirilmeyecek (kör değerlendirme
   korunur); makalede örnek olarak verilir.
+- Kullanıcı açıklaması (#142): eksik olan tek bir kelime/ayrıntı ("12
+  dönem"), büyük bir bilgi değil → anlam korunmuş (S1=E), çıkarma var
+  (S3=E). #198'deki H ile tutarsızlık yok: orada eksik olan bir bulgu
+  bilgisiydi. Tutarlılık notu bu açıklamayla kapandı.
