@@ -1949,3 +1949,34 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   12-16, sayımdan önce). Rakam→yazı sahte etki notu ve tanınmayan kelime
   raporu sayımdan önce §9.1'e yazıldı; `sayim.py isaretci` tanınmayan
   kelime oranını orijinal ve her model cevabı için yazdırıyor.
+
+## 2026-12-17
+
+- Deney sayımı (kural 1–3) kullanıcı bilgisayarında çalıştırıldı
+  (`govdele` 2026-12-16 04:29; `isaretci`, `k1k2`):
+  * İşaretçi (ana kural / 10-3 sağlamlık / Jaccard): K1 claude 36/39/0,92;
+    K1 chatgpt 33/33/0,83; K2 claude 11/15/0,73; K2 chatgpt 21/26/0,81.
+    → eşik seçimi sonucu büyük ölçüde değiştirmiyor.
+  * Tanınmayan kelime: orijinal %2,95; model cevapları %2,86–2,95; çeviri
+    %3,6 → gövdeleme model metinlerinde de aynı kalitede.
+  * ORTAK (K1, iki model) 21 gövde: amaç, ardından, ayrıca, aç, bakım,
+    belirle, birlikte, biçim, bulgu, doğrultu, düzey, göster, ilişkin,
+    incele, sapta, sun, sıra, taşı, yol, yürüt, önem. Yalnız claude 15,
+    yalnız chatgpt 12. Sayı kelimesi (iki, sekiz…) listede yok.
+  * K1↔K2 anlamlı fark: claude 26/39, chatgpt 4/34 (yönler tsv'de).
+  * Kalıp parçalanması listede görünüyor (önem+taşı, yol+aç olası).
+- **ANA SONUÇ, hocanın kör etiketleriyle** (kullanıcı çalıştırdı; 241 Ü
+  gövde; çıktılar `analiz/alt_sinir_hoca_tum.txt`, `_kisa.txt`):
+  * A (çapraz, ön kayıtlı ana ölçü): 2024'te seçilen 49 gövdeyle 2025:
+    **+5,1 %** (tüm veri), **+5,7 %** (kısa panel); 2025'te seçilen 101
+    gövdeyle 2024: **+1,7 %** / **+2,3 %**.
+  * Plasebo A en büyük: +1,2 % (tüm) / +0,4 % (panel) → dört değer de
+    ön kayıtlı kuralı GEÇİYOR. Plasebo dağılımı −5,1 … +1,2 (tüm veri):
+    olumsuz yönde büyük sapmalar var (yorumda belirtilmeli; kural
+    yalnızca en büyük değere bakıyor).
+  * C (Kobak'la birebir, iyimser): 2024 +11,8 %, 2025 +15,5 % (panel
+    10,7 / 15,4); plasebo C en büyük +7,3 / +7,5 → geçiyor. Aynı yıl
+    seçiminin plasebo yıllarında da +2…+7 % ürettiği görülüyor
+    (seçim yanlılığı; A'nın ana ölçü olma gerekçesi).
+  * Karşılaştırma (ek): kullanıcı etiketleriyle A +3,6 / +1,1 idi →
+    hoca etiketleriyle daha yüksek, yön aynı.
