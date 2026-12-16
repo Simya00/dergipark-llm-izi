@@ -1916,3 +1916,17 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   Kullanıcı Excel'i `deney/kayit/cikti_kontrol_elle_2026-12-16.xlsx` ve
   çıktıyı `elle_kontrol_sonuc_2026-12-16.txt` olarak kaydetti (git'e
   gönderilecek). Olumsuz işaretlerin notları Excel'den okunacak.
+- Kullanıcı `main`i GitHub'a gönderdi (abeef4e..5c07825; `gh auth login`
+  ile). Depoda artık: tüm cevapların yedeği (12-07 ve 12-14), ham API
+  cevapları, otomatik kontrol çıktısı, doldurulmuş elle kontrol Excel'i ve
+  sonuç çıktısı. Çalışma dalı main ile birleştirildi.
+- Elle kontrol notları (Claude okudu; anahtar açıldı, değerlendirme bitmişti):
+  iki H da **bilgi çıkarma** (#45 claude_notr: cinsiyet–TMD anlamlı farkı
+  eksik; #198 chatgpt_notr: "telif hakkı nedeniyle içerik incelendi" bilgisi
+  eksik). Eklemeyle anlam bozulması yok. Çeviride 4 K: terim/vurgu
+  ("nitelik kazanmıştır" olumlu çağrışım), alt boyutların atlanması,
+  bir yerde kararsızlık; #178 notsuz. #144 claude_notr S2=E notsuz.
+  Kullanıcı gözlemi (#188 chatgpt_notr): metin süslenmemiş, kısalmış.
+  Tutarlılık notu: #142 (chatgpt, "12 dönem" bilgisi eksik) S1=E ama S3=E;
+  #198'de benzer eksiklik H. Etiketler değiştirilmeyecek (kör değerlendirme
+  korunur); makalede örnek olarak verilir.
