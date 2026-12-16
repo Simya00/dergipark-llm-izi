@@ -612,6 +612,30 @@ yorumlanmaz.** A ve C ayrı ayrı değerlendirilir.
   2019–2023 −1,8…+0,5) bu kural yazılmadan önce görüldü. C plasebosu hiç
   hesaplanmadı. Kesin değerler `alt_sinir_govde.py` ile hesaplanacak.
 
+### 6.2.2 Ana sonucun yorumu — ÖNCEDEN YAZILDI (2026-12-16, hoca etiketleriyle alt sınır HESAPLANMADAN)
+
+Kaynak: kullanıcının danışman değerlendirmesi (2026-12-16). Hoca etiketleriyle
+A, C ve plasebo `alt_sinir_govde.py` ile, §6.2 ve §6.2.1'deki kurallar HİÇ
+DEĞİŞTİRİLMEDEN hesaplanacak (tüm veri ana; kısa panel sağlamlık; kullanıcı
+etiketleri ekte). Sonuç görüldükten sonra kural, eşik, etiket ya da yıl
+değiştirilmez.
+
+- **A (2024 ve/veya 2025) plasebo en büyüğünü geçerse:** "Türkçe DergiPark
+  özetlerinde LLM ile ilişkili bir üslup izi var; Korece'den (Lee 2026)
+  küçük ve daha geç." (Hangi yılın geçtiği aynen yazılır.)
+- **Geçmezse:** "Türkçe özetlerde güvenilir bir LLM üslup izi bulunamadı ya
+  da iz bu yöntemin duyarlılığının altında." Yayımlanabilir bir sonuç; ön
+  kayıt sayesinde inandırıcı. Yıllara göre aşırı kelime artışı (§6) ayrıca
+  betimsel olarak raporlanır, "LLM izi" diye yorumlanmaz.
+- Bilinen kırılganlık (önceden yazılıyor): kullanıcı etiketleriyle A 2024
+  (+1,1) kaba plasebo tahmininin (2018 +3,4) altındaydı; 2025 (+3,6) çok
+  yakındı. Hoca listesi daha kısa → değer düşebilir. Hocanın "de, da, al"
+  gibi çok sık gövdelere verdiği Ü etiketleri A'yı büyük olasılıkla
+  ETKİLEMEZ: A'nın %10 kuralı (taban yılında özetlerin %10'undan fazlasında
+  geçen gövde işaretçi olamaz) bunları zaten dışarıda bırakır — hesapla
+  doğrulanacak (çıktıda işaretçi listesi). C'de böyle bir süzgeç yok; C'de
+  etkileri olabilir.
+
 ## 6.3 Kılavuz kontrol seti: Kobak vd. etiketleriyle sınama — ÖN KAYIT (2026-11-28)
 
 **Durum: KESİNLEŞTİ (kullanıcı onayı 2026-11-28; "0,6 uygundur" — kappa

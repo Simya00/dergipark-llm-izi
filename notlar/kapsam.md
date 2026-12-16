@@ -1,4 +1,14 @@
-# Kapsam listesi — TASLAK (Claude, 2026-12-04; kullanıcı onayı bekliyor)
+# Kapsam listesi — DONDURULDU (2026-12-16; danışman değerlendirmesi, kullanıcı)
+
+**Kapsam donduruldu.** Yeni koşul, yeni model ya da yeni sağlamlık analizi
+eklenmez. Aşağıdaki "girecekler" dışındaki her fikir "Gelecek çalışma"
+bölümüne yazılır. Değişiklikler (12-04 taslağına göre): deney = K1 + K2
+(notr) + K3 (çeviri, yan deney) × iki model (Claude, ChatGPT); Gemini yok.
+İstatistik: yalnızca §9.1'de onaylanmış kurallar.
+Öncelik sırası: (1) hoca etiketleriyle A, C, plasebo; (2) yazım (yöntem
+hemen); (3) deney sayımı; (4) literatür/tartışma.
+
+*(Eski başlık: Kapsam listesi — TASLAK, Claude, 2026-12-04)*
 
 Amaç: Aralık sonuna yetişmek için neyin bu makaleye gireceğini, neyin
 sonraya kalacağını şimdi dondurmak. Yeni bir analiz fikri çıkarsa önce bu
