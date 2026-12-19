@@ -1066,7 +1066,7 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   tarafından kullanıcıya gösterildi (2026-12-03); bu gövdeler için ayrı bir
   beklenti kurulmayacak.
 
- (kullanıcı onayı, 2026-11-05)
+## 10. Bilinen sınırlılıklar (kullanıcı onayı, 2026-11-05)
 
 Veri temizliğinde bilerek düzeltilmeyen ya da düzeltilemeyen sorunlar.
 Ortak gerekçe: her biri verinin küçük bir kısmını etkiliyor; daha fazla

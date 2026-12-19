@@ -232,6 +232,46 @@ Bu bölümler için önceki "ikincil özet" kartının yerine geçer.
   - Plasebo "%0,7–2,9": 0,7 ve ≤1,4 (1,5) doğrulandı; 2,9 §5.8'de
     (uzun ufuk) kontrol edilecek.
 
+## Okuma kartı: Lee (2026) — TAM METİN, s. 1–24 (2026-12-19)
+
+Kaynak: kullanıcının yüklediği PDF; başlıkta "Working paper, version 8,
+4 September 2026", DOI 10.5281/zenodo.22303588, **hakemsiz**. Yazar Ahron Lee,
+bağlı kurum **INTFRAME Research, Seoul** (kurumun niteliği — şirket vb. —
+**doğrulanmadı**). Dosya adı "v1", belge başlığı "version 8" → atıf sürümü
+arXiv/Zenodo'dan teyit edilecek. Özet: `lee_ozeti.md`. Okunan: s. 1–24
+(özet–§9). **Okunmadı:** s. 25–30 (kaynakça, ekler A–J). Önceki iki kartın
+yerine geçer; ikincil özetin alt sınır sayıları **doğrulandı** (özet + Tablo 9).
+Sayfa/tablo atıfları PDF'e göre.
+
+**Alt sınır, Korece (Tablo 9, Tablo 10, özet; yüzde puan):**
+
+| Yıl (ufuk h) | Tek kelime, oran ≥ 1,5 | Küme (split-half) | Plasebo tabanı (tek kelime ≥1,5 / küme) |
+|---|---|---|---|
+| 2023 (h=1) | 0,1 | işaretçi yok | 0,5 / — |
+| 2024 (h=2) | 3,5 [2,9–4,3] (기여하다) | 7,8 [6,7–9,0] (6 lemma) | 1,5 / −0,8…1,8 |
+| 2025 (h=3) | 10,5 (특히); bootstrap 11,0 [9,4–12,5] | 20,6 [18,5–22,8] (38 lemma) | 1,8 / 0,6…2,2 |
+| 2026 Oca–Ağu (h=4) | 16,1 (시사하다); bootstrap 15,9 [14,7–17,1] | 33,0 [30,8–35,4] (47 lemma) | 2,2 / 2,1…2,9 |
+
+- **Plasebo tabanı ufukla büyüyor** (karşı-olgusal eğilimi ne kadar ileri uzatırsa o kadar): bu yüzden her yılın tabanı ayrı verilmiş.
+- **Küme nasıl kuruluyor (§5.9, Tablo 11–12):** dergilerin yarısında (A) seçim, öbür yarısında (B) ölçüm; aday = oran ≥ 1,5, fazlalık ≥ 1 puan ve **taban dönemi payı çok düşük** (eşik A yarısında seçiliyor: 2024 < %5, 2025 < %2, 2026 < %1). Yani küme **nadir** lemmalardan oluşuyor; ölçülen Q (beklenen oran): 2024 %15,4, 2025 %39,1, 2026 %27,0.
+- **Karşı-olgusal (§4.4):** 2018–2022 en küçük kareler doğrusu, ileriye uzatılıyor. Kobak kuralı ve eğilimsiz model §5.8'de aynı plasebo ızgarasında denenmiş (Tablo 10 sütunları; değerler tabloda, ufuk uzadıkça büyüyor).
+- **Kobak %13,5'iyle ilgili Lee'nin kendi uyarısı (§5.9):** %13,5 de küme türü bir istatistik, ama başka derlemde, başka taban döneminde ve **seçim ölçümle aynı veride**; "iki taban da bir sınırdır ve sınırlar sınırladıkları nicelikleri sıralamaz"; karşılaştırmanın desteklediği tek şey, Korece 2026 tabanının İngilizce 2024 tabanının çok üstünde olması.
+- **İngilizce özetler (§5.12):** aynı makalelerin İngilizce özetlerinde tek kelime sınırı 2024'te 13,2, 2025'te 23,1, 2026'da 34,3 puan (plasebo 1,1–1,6); 2023'te bile 3,3 (Korece'de 0). İngilizce taraf bir yıl önde. Çiftleştirme: Korece kayma, İngilizcesinde işaretçi olmayan makalelerde de sürüyor ama oran düşük (Korece oranın %30–66'sı).
+- **Atıf varsayımları (§4.7, §6.3):** A1 karşı-olgusal eğilim, A2 fazlalık modelin dokunmadığı yazımdan gelmiyor (modeli taklit eden insan ayrılamaz), A3 bir öz bir kez. Sınır "koşullu alt sınır"; yaygınlık tahmini DEĞİL, senaryo.
+- **Senaryo (§5.10, Tablo 13):** s duyarlılık; ima edilen pay π = (P−Q)/(s−Q): 2026 için komuta göre %58'den >%100'e; "dil cilası" tek başına kaymayı üretmiyor.
+- **Karışım kestiricisi (§5.15; Holzwarth, González-Márquez, Kobak [2]):** aynı kurallarla 2025 %41,9, 2026 %72,1 (eşik ölçüm yarısında seçilirse %48,6 / %81,1); Lee bunu kendi alt sınırından ayrı, "kendi varsayımı altında ne kadar üstte" diye gösteriyor (§6.3); alt sınırın yerine koymuyor.
+- **Çeviri yolu (§5.14):** çeviri izleri (에 의해, 것이다 …) artmıyor, azalıyor; çeviri yolu genel açıklama değil.
+- **Üslup/içerik (§5.13):** üç dil modeli üslup/konu etiketlemiş, Fleiss κ = 0,24; "hepsi üslup dedi" alt kümesinde sınır 14,7 puan (33,0'dan); başlığı eşleştirilmiş özetlerle fark 34,1 (eşleşmeyen 34,0) → konu açıklamıyor.
+- **Vietnamca (§5.7):** 2025'te kayıt var ama plasebo tabanını aşmıyor; "bulgu" değil, zayıf işaret.
+- **Sınırlılıklar (§7):** yalnız özet; KCI akredite dergiler; tek biçimbilim çözümleyicisi; **işaretçi seçimi ön kayıtlı DEĞİL** (aynı derlemin önceki geçişi; kendisi "ön kayıttan zayıf" diyor).
+- **Beyan (§9):** makale, Claude Code ajanıyla yazılmış (İngilizce metin ve kod ajanın, yazar Korece yönlendirme ve doğrulama yapmış; sayılar betikle metne işleniyor). Bu bir ön baskı; atıf yaparken "hakemsiz çalışma" denmeli.
+
+**Bizim için çıkanlar (Claude değerlendirmesi, karar değil):**
+1. Korece rakamları ("tek kelime %10,5 / küme %20,6, 2025") doğru; ama **A'mız Lee'nin kümesiyle aynı şey değil**: Lee'nin kümesi nadir kelimeler (taban payı %1–5), Q %15–39; bizim A'da taban sınırı %10 ve Q ≈ %85–92 → tavan 8–15 puan. Kıyas, Lee'nin kendi "tavan"/"sıralamaz" uyarısı altında yapılmalı.
+2. **Daha benzer ölçüt:** bizim C (Kobak birebir) 2025'te +15,5 ↔ Lee küme 20,6; C 2024 +11,8 ↔ Lee 7,8. C iyimser (seçim=ölçüm), plasebosu +7,3; Lee'nin kümesi plaseboda 0,6–2,2.
+3. **12-16'da önceden yazılan cümle ("Korece'den küçük ve daha geç")** iki ayrı iddia taşıyor; "daha geç" dayanaksız olabilir: Lee'de 2023 hareketsiz, başlangıç 2024 sonu; bizde A 2024 plaseboyu dar farkla geçiyor (+1,7 / +1,2; panelde +2,3 / +0,4), yani başlangıç yılı aynı görünüyor. Bizde 2023 için A hesaplanmadı.
+4. İngilizce özetlerde Lee'nin bulgusu (daha erken, daha büyük) H-İng (1) ile aynı yönde; bizim ilk okumamız (δ>0,01 sayıları) "daha büyük" kısmını desteklemiyordu → farklı ölçü; ayrı raporlanacak.
+
 ## Okunacaklar
 
 - [ ] Lee (2026) tam metin — birimler (biçimbirim mi, kök mü, ek mi, n-gram mı?),

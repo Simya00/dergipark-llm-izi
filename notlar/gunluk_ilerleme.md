@@ -2088,3 +2088,59 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   çalışıyor (etiket okuma denendi; `--en-kisa-govde` varsayılanı ana sonucu
   değiştirmiyor). Önceki "~15 kaynak" sözü yanlıştı (yalnız main'e
   bakılmıştı); literatür dalında ~40 kaynaklık liste var.
+
+## 2026-12-17
+
+- Claude (admiring-einstein oturumu): dal `origin/main`'e (18b3840, üç dalın
+  birleşmesi) hızlı ileri alındı; önceki yerel değişiklikler yedeklenip
+  (git stash + oturum klasörü) birleşik dosyaların üstüne elle yeniden
+  uygulandı. `makale_iskelet.md` v3: v2 içeriği + `affectionate-mayer`
+  (Lee katkı cümlesi, A1–A3, senaryo hesabı) + `vigilant-hawking` (kapsam
+  dondurma, §6.2.2 önceden yazılmış yorum kuralı). `yontem.md`: "## 10.
+  Bilinen sınırlılıklar" başlığı (12-04'te yanlışlıkla silinmişti) birleşmede
+  de eksik kaldığı için yeniden eklendi; içeriğe dokunulmadı.
+  İskelette kullanıcı kararı bekleyen konular listelendi (yıl tanımı onayı,
+  Kobak kıyası, §6.5 ↔ kapsam dondurma, `kapsam.md` gövdesi eski vb.).
+  Commit yapılmadı.
+- Kullanıcı kararı: makale iskeletine bütün alt başlıklar işlensin, içeriği
+  olmayanlara sonra bakılır. `makale_iskelet.md` v4: Giriş 1.1–1.5, Veri
+  2.1–2.6, Yöntem 3.1–3.11, Bulgular 4.1–4.8, Tartışma 5.1–5.7, Sınırlılıklar
+  6.1–6.6. Kullanıcı hatırlattı: Ü listesinde hocanın etiketleri esas ve ana
+  sonuçlar onunla hesaplandı (karar 12-14) → iskelette "de/da/en etiketleri"
+  maddesi açık konulardan çıkarıldı (hoca D vermiş, D Ü sayılmaz). Commit
+  yapılmadı.
+- Kullanıcı (danışman değerlendirmesi): özgünlük itirazı "Lee'nin Türkçe tekrarı";
+  çözüm: makaleyi "ön kayıtlı, Türkçe karşılaştırma" diye konumlandırmak ve Lee'nin
+  sayılarıyla doğrudan kıyaslamak (önerilen cümle: Korecede 2025 alt sınırı %10–20,
+  Türkçede ~5). Claude kontrol etti: konumlandırma iskelete 1.4b olarak işlendi;
+  ama **Lee'nin %10,5 / %20,6 rakamları yalnızca yapay zekâ özetinde var, tam metin
+  kartında yok** (`literatur.md` ikincil kart "alıntı yapılmaz" diyor) →
+  doğrulanmadan makaleye yazılmayacak. Ayrıca A küme ölçüsü, Lee'nin "tek kelime"
+  %10,5'i başka ölçü (küme karşılığı %20,6); A'nın tavanı q ≈ 0,85/0,925 olduğu için
+  ≤ ~14,8 / ~7,5 puan. C 2025 +%15,5. Ayrıntı: makale_iskelet.md 5.3. Commit yapılmadı.
+
+## 2026-12-19
+
+- Kullanıcı Lee (2026) PDF'ini yükledi (arXiv:2609.07447, "working paper
+  version 8, 4 Eylül 2026", hakemsiz). Claude s. 1–24'ü okudu (kaynakça ve
+  ekler s. 25–30 okunmadı). **Alt sınır rakamları doğrulandı:** tek kelime
+  %3,5 / %10,5 / %16,1, küme (split-half) %7,8 / %20,6 / %33,0 (2024/25/26);
+  plasebo tabanı 1,5–2,2 (tek kelime), −0,8…2,9 (küme), ufukla büyüyor.
+  Okuma kartı `literatur.md`'ye (12-19) yazıldı. Bulgular: (1) Lee'nin kümesi
+  nadir lemmalardan (taban payı %1–5) kurulu, Q %15–39; bizim A'da q ≈ %85–92
+  → A, Lee kümesinin eşi değil; daha yakın aday C. (2) Lee kendisi "tabanlar
+  sınırladıkları nicelikleri sıralamaz" diyor. (3) Önceden yazılan cümledeki
+  "daha geç" iddiası Lee'nin zaman seyriyle desteklenmiyor olabilir (kural
+  değişmez; cümle kullanıcı kararıyla veriye uyarlanır). (4) Lee'nin
+  İngilizce bulgusu H-İng (1) ile aynı yönde. `makale_iskelet.md` 5.3 ve
+  karar bekleyen konular güncellendi. Commit yapılmadı.
+- Kullanıcı: "gerekli her şeyi notlara al, Lee'yi özetle." Yapılanlar:
+  `notlar/lee_ozeti.md` (yeni; Lee'nin tek sayfalık özeti, bizimle fark tablosu,
+  yapılacaklar); `literatur.md` Lee kartına künye notu (INTFRAME Research,
+  kurum niteliği doğrulanmadı; "v1" dosya adı ↔ "version 8" belge başlığı →
+  sürüm teyidi); `literatur_listesi.md` içine 12-19 okuma planı (bugünkü beş
+  makale); `danisman_sorulari.md` §7 (kıyas ölçüsü, tek kelime ölçüsü, "daha
+  geç" cümlesi, Lee'nin statüsü); `makale_iskelet.md` 1.4'e Lee statü notu.
+  Kullanıcı bugün Lee ile birlikte Liang vd. (2024b), Yakura vd. (2024),
+  Er & Çoğalmış (2024), Gray (2024) okuyor; okuma notları gelince karta
+  yazılacak. Commit yapılmadı.

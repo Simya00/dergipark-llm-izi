@@ -28,8 +28,21 @@ sayılır; özellikle "tanınmadı" olanlar uydurma olabilir.
 
 | no | kaynak | konu | düzey | nereden | eklenme | künye | durum |
 |---|---|---|---|---|---|---|---|
-| 1 | Lee (2026), *An LLM-Associated Register Shift in Korean Journal Abstracts: A Morphology-Aware Excess-Vocabulary Study, 2018–2026*, arXiv:2609.07447 | b | A | web araması (2026-10-24) | 2026-10-24 | bilinen | ikincil özet okundu (2026-12-04); **tam metin §3–§5.2 okundu (2026-12-07**, kart `literatur.md`); §5.3–sonu, ekler (komut metinleri) ve kaynakça bekleniyor |
+| 1 | Lee (2026), *An LLM-Associated Register Shift in Korean Journal Abstracts: A Morphology-Aware Excess-Vocabulary Study, 2018–2026*, arXiv:2609.07447 | b | A | web araması (2026-10-24) | 2026-10-24 | bilinen | ikincil özet okundu (2026-12-04); **tam metin §3–§5.2 okundu (2026-12-07**, kart `literatur.md`); **s. 1–24 (özet–§9) okundu 2026-12-19** (kart `literatur.md`, alt sınır sayıları doğrulandı); s. 25–30 (kaynakça, ekler A–J) bekliyor; kaynakçadan no 23 (Holzwarth vd.) ve 24 (Kiwi) künyesi alınacak |
 | 2 | Kobak, González-Márquez, Horvát, Lause (2025), *Delving into LLM-assisted writing in biomedical publications through excess vocabulary*, Science Advances 11(27); arXiv:2406.07016 | a | A | kaynak çalışma | 2026-10-24 | doğrulandı (arXiv v5, 03.07.2025; kodu 2026-11-11) | okundu 2026-12-04 (makine çevirisi, kaynakça listesi hariç; kart `literatur.md`) |
+
+## Okuma planı — 2026-12-19 (kullanıcı beş makale okuyor)
+
+| sıra | kaynak | liste no | neden |
+|---|---|---|---|
+| 1 | Lee (2026), s. 1–24 okundu; s. 25–30 kaldı | 1 | alt sınır sayıları; kart ve `lee_ozeti.md` yazıldı |
+| 2 | Liang vd. (2024b), arXiv:2404.01268 | 10 | Giriş 1.2; dağılım düzeyi yaklaşım |
+| 3 | Yakura vd. (2024), arXiv:2409.01754 | 26 | A2 varsayımı: insanlar LLM kelimelerini benimsiyor mu |
+| 4 | Er & Çoğalmış (2024), IEEE ICMI | 6 | Giriş 1.3; DergiPark özetleriyle tek Türkçe dedektör çalışması |
+| 5 | Gray (2024), arXiv:2403.16887 | 11 | Giriş 1.2; kelime sıklığıyla yaygınlık tahmini |
+
+Yedek: Geng & Trotta (no 12), Padmakumar & He (no 38). Her biri için 3–4 satırlık
+not kullanıcıdan gelince `literatur.md`'ye okuma kartı yazılır.
 
 ## Öncelik 2 — Lee ve Kobak'ın kaynakçasından seçilecekler
 

@@ -64,3 +64,19 @@ kısmında nasıl belirtilmeli? (Kod asistanla yazıldı; eşik/yöntem kararlar
 ve elle doğrulamalar kullanıcıya ait, notlarda ayrı ayrı kayıtlı.)
 
 Görüşme özeti belgesi (Claude Docs): https://claude.ai/artifact/T4UPHJdEtY4PVFEh2CFexg
+
+## 7. Lee (2026) ile kıyas ve konumlandırma (2026-12-19)
+
+Lee'nin sayıları PDF'ten doğrulandı (tek kelime 2025 %10,5; küme %20,6;
+`lee_ozeti.md`). Danışman değerlendirmesi: makale "ön kayıtlı, Türkçe karşılaştırma"
+diye konumlandırılsın, Lee'nin sayılarıyla kıyaslansın. Claude'un bulduğu sorunlar:
+- Lee'nin kümesi nadir kelimeler (Q %15–39); bizim A'nın kümesinde q ≈ %85–92 →
+  doğrudan kıyaslanamaz; Lee kendisi "tabanlar sıralanamaz" diyor.
+- Daha yakın ölçü C (Kobak birebir; 2025 +%15,5 ↔ Lee küme %20,6; 2024 +%11,8 ↔ Lee %7,8).
+- Önceden yazılan "Korece'den küçük ve **daha geç**" cümlesinde "daha geç" Lee'nin
+  zaman seyriyle desteklenmeyebilir.
+**Sorular:** (a) kıyas C ile mi yapılsın, A ile hiç kıyas yapılmasın mı? (b) Lee'nin
+tek kelime ölçüsü bizde hesaplansın mı (yeni analiz; kapsam donduruldu)?
+(c) "daha geç" ifadesi veriye göre uyarlansın mı (kural değişmez, cümle)?
+(d) Lee hakemsiz ve kurumu (INTFRAME Research) doğrulanmadı: "en yakın çalışma"
+olarak nasıl anılsın?
