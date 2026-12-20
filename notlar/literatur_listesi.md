@@ -95,7 +95,7 @@ Van Veen vd. 2024; Zhang vd. 2024.
 | 3 | Koo, Kim, Kim (2026), *Language and Information* (Korece KCI özetleri) | b | A | web araması | 2026-10-24 | bulunmalı (başlık yok) | okunacak |
 | 4 | Tübingen grubu, PubMed Central tam metinleri (Aralık 2025) | a | B | ikincil kaynak | 2026-10-24 | bulunmalı (asıl kaynak) | okunacak |
 | 5 | arXiv:2602.03864 (2026), inşaat ve çevre mühendisliği yazımı, 25 yıl | a | B | web araması | 2026-10-24 | bulunmalı (yazar yok) | okunacak |
-| 6 | Er & Çoğalmış (2024), *Determining Whether a Turkish Text is Produced by Artificial Intelligence or Human*, IEEE ICMI 2024 | c | B | web araması | 2026-10-24 | bilinen | okunacak |
+| 6 | Er & Çoğalmış (2024), *Determining Whether a Turkish Text is Produced by Artificial Intelligence or Human*, IEEE (ICMI 2024 PDF'ten teyit edilemedi) | c | B | web araması | 2026-10-24 | başlık ve yazarlar PDF'ten doğrulandı (2026-12-20); yayın yeri/yılı teyit edilecek | tam metin okundu 2026-12-20 (kart `literatur.md`) |
 | 7 | İZÜ lisansüstü tezi, *Yapay Zekâ ile Üretilmiş Türkçe Bir Metni Tespit Etmek* (2. gruptaki "Er, İZÜ tezi" ile aynı olabilir; 6 ile ilişkisi kontrol edilecek) | c | B | web araması + kullanıcı | 2026-10-24 | bulunmalı (yazar, yıl) | okunacak |
 | 8 | MDPI *Applied Sciences* 15(10):5541, Türkçe LSTM dedektörü | c | B | web araması | 2026-10-24 | bulunmalı (yazar, başlık) | okunacak |
 
@@ -105,7 +105,7 @@ Van Veen vd. 2024; Zhang vd. 2024.
 |---|---|---|---|---|---|---|---|
 | 9 | Liang vd. (2024a), *Monitoring AI-Modified Content at Scale: A Case Study on the Impact of ChatGPT on AI Conference Peer Reviews*, ICML 2024 | a | A | kullanıcı + Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
 | 10 | Liang vd. (2024b), *Mapping the Increasing Use of LLMs in Scientific Papers*, arXiv:2404.01268 | a | A | kullanıcı + Kobak kaynakçası | 2026-12-04 | özgün başlık ve künye PDF'ten alındı (2026-12-20, v1 1 Nisan 2024); hakemli statü teyit edilecek | ana metin s. 1–10 okundu 2026-12-20 (kart `literatur.md`); ekler s. 11–25 kaldı |
-| 11 | Gray (2024), ChatGPT "contamination": bilimsel literatürde LLM yaygınlığı tahmini, arXiv:2403.16887 | a | B | kullanıcı + Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
+| 11 | Gray (2024), ChatGPT "contamination": bilimsel literatürde LLM yaygınlığı tahmini, arXiv:2403.16887 | a | B | kullanıcı + Kobak kaynakçası | 2026-12-04 | özgün başlık ve künye PDF'ten alındı (2026-12-20; v1 Mart 2024); hakemli statü teyit edilecek | tam metin okundu 2026-12-20 (kart `literatur.md`); istatistiksel doğrulama yok |
 | 12 | Geng & Trotta (2024), *Is ChatGPT Transforming Academics' Writing Style?*, ICML 2024 Next Generation of AI Safety çalıştayı | a | B | kullanıcı + Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
 | 13 | Sadasivan vd. (2023), *Can AI-Generated Text be Reliably Detected?* | c | B | kullanıcı | 2026-12-04 | bilinen | okunacak |
 | 14 | Weber-Wulff vd. (2023), *Testing of detection tools for AI-generated text*, Int. J. for Educational Integrity | c | B | kullanıcı | 2026-12-04 | bilinen | okunacak |

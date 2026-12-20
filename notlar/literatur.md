@@ -489,3 +489,106 @@ sınırlılığı: konu gibi başka etkenler karıştırıcı olabilir (s. 10).
 **Yapılacak:** ekleri (özellikle prompt'lar ve Ek C) okumak; sürüm/statü teyidi
 (v1 ↔ sonraki sürümler); Liang vd. (2024a) künyesi (yöntemin asıl kaynağı)
 listeye eklenecek mi karar.
+
+## Okuma kartı: Er & Çoğalmış (2024) — TAM METİN, 4 sayfa (2026-12-20)
+
+- **Künye:** Rezzan Nisa Er, Kevser Nur Çoğalmış (İstanbul Sabahattin Zaim
+  Üniversitesi, Bilgisayar Mühendisliği). "Determining Whether a Turkish Text is
+  Produced by Artificial Intelligence or Human". IEEE kısa makale; PDF'te
+  şablon yer tutucuları duruyor ("XXX-X-XXXX-XXXX-X/XX/$XX.00 ©20XX IEEE"),
+  yıl/kongre adı PDF'te YOK. Listedeki "IEEE ICMI 2024" bilgisi PDF'ten
+  teyit EDİLEMEDİ; künye makalenin yayımlandığı yerden doğrulanmalı.
+- **Soru:** Bir Türkçe akademik özetin ChatGPT mi insan mı yazdığı ayırt edilebilir mi?
+- **Veri:** DergiPark, **yalnızca bilgisayar mühendisliği**, **92 makale**, ChatGPT
+  öncesi (Kasım 2022 öncesi) özetler = "insan". ChatGPT 3.5'e makale başlığı ve
+  anahtar kelimeler verilip "Write an article summary with the title ... and
+  keywords ..." isteniyor = "ai". **1941 satır** (978 insan, 963 ai). 92 makaleden
+  1941 satır çıkması tutarsız; satırların ne olduğu (cümle mi, çoklu üretim mi)
+  açıklanmıyor.
+- **Yöntem:** TF-IDF + LSTM, ayrıca Çok terimli Naive Bayes; %80/%20 bölme.
+  Sonuç: Naive Bayes %85,86; LSTM test doğruluğu en çok **%88,69** (epoch 50,
+  batch 32). Aynı kod, İngilizce Kaggle veri setinde %99,5. Eğitim doğruluğu ~%99,4,
+  val_loss artıyor (aşırı öğrenme belirtisi).
+- **Sınırlılıklar (yazarlar):** ChatGPT'nin az değiştirilmiş hali ("fuzzy text")
+  denenmedi; veri küçük; büyük veri seti ve ön işleme gelecek iş.
+- **Kendi içinde sorunlar (Claude değerlendirmesi):** (1) Tek alan, 92 makale;
+  eğitim ve test aynı makalelerden gelmiş olabilir (makale düzeyinde bölme
+  belirtilmiyor) → sızıntı riski. (2) "ai" metni yalnızca başlık+anahtar
+  kelimeden üretildi, gerçek kullanımı (insan yazar taslağını LLM'e düzelttirme)
+  temsil etmiyor. (3) Hangi LLM ve istem biçimine bağlı; sonraki modellere
+  genellenme sınanmadı. (4) Metinde "en çok doğruluk 0,8534" gibi çelişkili
+  ifade var (Tablo I'de en yüksek 0,8869). (5) Veri seti yayımlanmamış görünüyor.
+- **Bizim çalışma için (Claude değerlendirmesi, karar değil):**
+  1. **Giriş 1.3:** "DergiPark özetleriyle yapılmış tek bilinen Türkçe dedektör
+     çalışması, bilgisayar mühendisliğinde 92 makalelik bir veride %88,7
+     doğruluk bildirmiştir; bireysel metin sınıflandırması yapar, DergiPark
+     genelinde LLM izinin düzeyini ve zaman seyrini ölçmez." Bizim katkımızı
+     (dağılım düzeyi, tüm alanlar, 2015–2025, ön kayıt) bununla ayırır.
+  2. **Deneyimizle ilişki:** K1/K2 de LLM metni üretiyor, ama amacımız dedektör
+     değil işaretçi seçimini sınamak; burada fark vurgulanabilir.
+  3. Dedektör doğruluğu bizim ölçümümüze girdi olmaz; yalnızca bağlam.
+  4. Kobak ve Lee'nin dedektör yaklaşımını neden seçmediği gerekçesinin
+     (yanlış pozitif, dil/alan kayması, Liang vd. 2023) Türkçe örneği olarak
+     kullanılabilir.
+- **Yapılacak:** yayın yeri ve yılı teyidi (IEEE sayfası ya da kullanıcının eriştiği
+  künye); 1.3 metninde sayıları (92 makale, 1941 satır, %88,7) birlikte ver.
+
+## Okuma kartı: Gray (2024) — arXiv:2403.16887v1, TAM METİN, 12 sayfa (2026-12-20)
+
+- **Künye:** Andrew Gray (UCL Library Services). "ChatGPT 'contamination':
+  estimating the prevalence of LLMs in the scholarly literature",
+  arXiv:2403.16887v1 (Mart 2024). Veri: Dimensions veritabanı (verisi UCL
+  Research Data Repository, doi:10.5522/04/25471957). Hakemli yayın bilgisi yok.
+- **Yöntem:** Liang vd.'nin (2024a) hakem raporları tablolarından en sık 12 sıfat
+  ve 12 zarf alınıyor (örn. intricate, meticulous, commendable, meticulously);
+  12 "nötr kontrol sözcüğü" (consider, blue, after, before...). Dimensions'ta
+  **tam metin** aramasıyla, yalnızca "article" türü, yıla göre belgelerin yüzdesi;
+  yılbaşı oranı normalleştirilmiş (2019–2023 grafik). Tüm makale sayısı taban
+  (2015: ~3,4 milyon; 2023: ~5,3 milyon). Veri toplama 18–22 Mart 2024.
+- **Bulgu (sayılar yazarın):** 2022→2023 on iki sıfat ortalama %33,7 arttı
+  (intricate +%117, commendable +%83, meticulous +%59; meticulously +%137);
+  kontrol sözcükleri ±%5 içinde. Güçlü dört işaretçiden en az birini içeren
+  makaleler 2023'te %83,5 arttı (önceki yıllarda en çok %6,6).
+- **"Aşırı makale" tahmini:** 2014–22 ortalama artış ve en büyük yıllık artış
+  (~%5) temel alınarak 2023 için "beklenen" sayı hesaplanmış; gerçek sayı bunu
+  **85.761 (%1,63)** ve **65.772 (%1,25)** (grup 4 ve 5); çoklu işaretçi grupları
+  için 60.514 ve 65.735 (%1,15–1,25) aşıyor. Sonuç: "en az 60.000 makale (%1'in
+  biraz üstü)". Özet "at least 60,000" diyor, gövde 60.000–85.000 aralığı veriyor.
+- **Kullanım ve açıklama (yazarın):** yalnızca 767 makale (%0,1) LLM kullanımı
+  bildirmiş; 2024 verisi eksik ama artış hızlanıyor; "model collapse" riski,
+  üslup homojenleşmesi kaygısı.
+
+**İstatistiksel doğrulama eksiği (kullanıcının gözlemi, kontrol edildi):**
+1. **Hiç istatistik test, güven aralığı, hata çubuğu ya da bootstrap yok.**
+   Yalnızca betimsel yüzdeler ve "yılda ±%5'ten fazla değişmedi" gibi göz kararı.
+2. **Beklenen artış keyfî:** "en büyük yıllık artışı %5 al, %11 al" (grup 9–10 için
+   %11) yazarın seçimi; Kobak'ın karşı-olgusal kuralı (T−2 ve eğilim) gibi
+   biçimsel bir kural yok, duyarlılık analizi yok.
+3. **Kontrol sözcükleri kanıt sayılmış:** 12 kelimeyle "2023 olağandışı değil"
+   deniyor ama seçim ölçütü yalnızca "nötr"; sıklık dağılımı eşleştirilmemiş
+   (kontroller işaretçilerden çok daha sık; işaretçilerin bir kısmı çok seyrek,
+   "lucidly" ~1000 makale/yıl).
+4. **Veri kaynağı karışıklığı:** tam metin indeksleme oranı yıllara göre değişebilir
+   (yazar da bunu söylüyor, taban yalnızca tam metinli makalelerle yapılamadı);
+   işaretçiler hakem raporlarından (Liang vd.) alınmış, makale özetlerinden değil;
+   veritabanı sayıları zaman içinde güncellenebilir.
+5. **Neden-sonuç dili:** "no other likely explanation" gibi ifadeler testsiz
+   güçlü iddia. Yazar iddiayı "en az 60.000, kesin değil" diye sınırlıyor.
+6. **Seçim:** kelimeleri Liang'ın tablolarından seçmiş, 2023 verisine bakmadan
+   mı seçildiği belirtilmiyor.
+
+**Bizim çalışma için (Claude değerlendirmesi, karar değil):**
+1. **Giriş 1.2:** Gray, aşırı kelime yaklaşımının erken, yalnızca betimsel
+   bir uygulaması; kelime listesi dışarıdan alınıyor, "beklenen" artış elle
+   seçilmiş. Bizim katkımız bunun karşılığında: ön kayıtlı karşı-olgusal kural,
+   plasebo yılları, ikinci bir (kör) etiketleme. Kısa, saygılı bir cümleyle
+   ayrılır; eleştiri tonu yok.
+2. **Gray'in tavan fikri:** "bir tavan/alt sınır" değil, "beklenenden fazla makale".
+   Bizim A alt sınırı da "en az" demesi bakımından ona yakın; Gray'in %1,25–1,63'ü
+   (tam metin, tüm alanlar, yalnızca ilk yıl) ile kıyas anlamsız, farklı birim.
+3. **Kullanılabilir fikir:** çoklu işaretçi ("iki ya da daha çok işaretçi içeren
+   makale") 2023'te tek işaretçiden çok daha keskin (grup 6: +%468). Bizde "en az
+   bir işaretçi" Δ'sı var; "en az iki işaretçi" duyarlılığı yeni analiz olur,
+   şimdilik gelecek iş olarak anılabilir. Karar kullanıcıda.
+4. **Dikkat:** özette "en az 60.000" ve gövde "60.000–85.000" tutarsız;
+   atıf yaparken gövdedeki aralık verilir.

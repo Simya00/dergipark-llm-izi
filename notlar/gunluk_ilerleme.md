@@ -2170,3 +2170,16 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   benzerliği, uzunluk). Kullanıcının hatırasındaki "uzun makalelerde daha çok
   LLM" düzeltildi: makalede **kısa** makalelerde daha yüksek (%17,7 ↔ %13,6).
   Commit yapılmadı.
+- Kullanıcı Er & Çoğalmış PDF'ini yükledi ("literatürde kullanmalı mıyız?").
+  Claude 4 sayfayı okudu; `literatur.md`'ye kart yazıldı: 92 makale (bilgisayar
+  mühendisliği), 1941 satır, TF-IDF+LSTM %88,69; ChatGPT 3.5 başlık+anahtar
+  kelimeden üretim. Öneri: Giriş 1.3'te kısa atıf (tek Türkçe DergiPark dedektör
+  çalışması; bireysel sınıflandırma, bizimki dağılım düzeyi), dayanak olarak
+  değil. Yayın yeri/yılı PDF'te yok, teyit edilecek. Commit yapılmadı.
+- Kullanıcı Gray (2024, arXiv:2403.16887v1) PDF'ini yükledi ve "istatistiksel
+  doğrulama göremedim" dedi. Claude 12 sayfayı okudu; gözlem doğru: güven aralığı,
+  test, bootstrap, biçimsel karşı-olgusal kural yok; "beklenen" artış (%5/%11)
+  yazarın seçimi; kontrol sözcükleri yalnızca göz kararı. `literatur.md`'ye kart
+  yazıldı; Giriş 1.2'de betimsel erken uygulama olarak, bizim ön kayıtlı kural ve
+  plasebodan ayrılarak anılması önerildi. "En az iki işaretçi" fikri
+  gelecek iş notu (yeni analiz değil). Commit yapılmadı.
