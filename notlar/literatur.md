@@ -363,3 +363,57 @@ Sonuç (2026-11-01): iki dilli alanlar analiz dışı bırakıldı (`yontem.md`
     beklenir; ama 2020 hedef yılı (taban 2018) düşük (12/22/36). Kalıcı bir
     karışım değişimi 2020'de de aşırı kelime üretirdi. Uzun panel (sabit
     dergiler) de 2019'da yüksek. Kullanım: yalnızca bağlam; neden-sonuç yok.
+
+## Okuma kartı: Yakura vd. (arXiv:2409.01754) — arXiv özeti + KULLANICININ OKUMA ÖZETİ (2026-12-20)
+
+**Okuma durumu:** Makaleyi kullanıcı okudu; kart, kullanıcının yapıştırdığı
+arXiv özeti ve kendi Türkçe özetine dayanır (Claude tam metni görmedi). "özet"
+etiketli satırlar arXiv özetinden, "kullanıcı özeti" etiketli olanlar yalnızca
+kullanıcının özetinden; sayılar makaleye girerken kullanıcı kendi okumasıyla
+teyit eder.
+
+- **Künye:** Yakura, Lopez-Lopez, Brinkmann, de la Serna, Kirfel, Gupta,
+  Soraperra, Eisenmann, Wulff, Rahwan. "Empirical evidence of Large Language
+  Model's influence on human spoken communication". arXiv:2409.01754 [cs.CY].
+  Sürümler: v1 3 Eylül 2024, v2 30 Haziran 2025, v3 8 Temmuz 2025, **v4 16
+  Temmuz 2026**. Hakemli yayın bilgisi yapıştırılan metinde YOK; statü
+  teyit edilmeli. **Atıf yılı sorunu:** listede "2024" yazıyor (v1); yapıştırılan
+  Türkçe özet "2026" diyor (v4). Hangi sürüme atıf yapılacağı ve içeriğin
+  v1'den ne kadar değiştiği (v1 ile v4 arasında dosya 2,3 → 11,5 MB, içerik
+  büyük olasılıkla genişledi) kontrol edilmeli; makalede sürüm ve tarih belirtilir.
+- **Ana iddia (özet):** ChatGPT'nin tercih ettiği kelimeler (delve, showcase,
+  boast, intricacies, meticulous) spontane insan konuşmasında ani arttı.
+  824.634 podcast bölümü (737.083 saat), yazılı metne yakın olanlar elenerek;
+  sentetik kontrol analizi artışı ChatGPT'nin çıkışına bağlıyor.
+- **Deney (özet):** ön kayıtlı, N = 496; kısa sohbet botu etkileşimi sonrası
+  katılımcılar botun kelimelerini benimsedi; dikkat dağıtıcı görevden sonra da
+  sürdü; zorunlu seçimde de görüldü.
+- **Sonuç (özet):** insanlar LLM'in sözcük seçimlerini içselleştiriyor; "dil
+  homojenleşmesi" ve az sayıda sağlayıcının örtük kültürel etkisi kaygısı.
+- **Kullanıcı özetinde olup arXiv özetinde olmayanlar:** kelime
+  puanlaması için çeşitli insan metinlerinin (bilimsel özet, e-posta,
+  kompozisyon, Wikipedia, podcast) GPT'ye yeniden yazdırılması ve log-odds
+  oranı; 360.445 akademik YouTube konuşmasında doğrulama; "delve" gibi
+  kelimelerin sonradan başlangıç düzeyinin altına düşmesi; zorunlu seçimde %63;
+  katılımcıların %97'sinin yönlendirmeyi fark etmemesi; "yapay zekâ bizi
+  etkiliyor mu değil, hangi kanallarla…" cümlesi.
+
+**Bizim çalışma için (Claude değerlendirmesi, karar değil):**
+1. **Asıl önemi sınırlılıkta:** Kobak vd. de bunu sınırlılık olarak anıyor.
+   Aşırı kelime yöntemi "LLM kullanan yazar"ı değil, "LLM'in kelimelerini
+   kendi diline almış yazar"ı da yakalar; bu ikisi ayrılamaz. Bizim "alt sınır
+   LLM izi" ifademiz zaten "LLM ile ilişkili iz" diyor (§6.2.2); Yakura bu
+   seçimi destekleyen bir kaynaktır (Sınırlılıklar 6.x, Tartışma).
+2. **Etki yönü:** özet yalnızca "İngilizce konuşma" için; Türkçede benzer bir
+   bulgu yok. "Aynı mekanizma Türkçede de var" demeyiz.
+3. **Yöntem benzerliği sınırlı:** Yakura'nın kelime listesi LLM'e yeniden
+   yazdırarak ve log-odds ile çıkıyor (ikincil özete göre); bizim deneyimizin
+   K1/K2'sine benzer ama amaç farklı (onlar insana etkiyi, biz yazılı özetteki
+   izi ölçüyor). Gerekirse 3.9 (deney) bölümünde "aday kelime çıkarma
+   yöntemlerinden biri" olarak anılabilir; bunun için tam metin gerekir.
+4. **Kullanılacak cümle (taslak, tam metinle teyit sonrası):** "Aşırı
+   kelime yöntemi LLM kullanımını insan dilinin LLM kelimelerini benimsemesinden
+   ayıramaz (Yakura vd.)."
+
+**Yapılacak:** sürüm/statü teyidi (v1 mi v4 mü, hakemli yayın var mı); makaleye
+sayı girecekse (%63, %97, 360.445) kullanıcı kendi okumasından teyit eder.

@@ -2144,3 +2144,16 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   Kullanıcı bugün Lee ile birlikte Liang vd. (2024b), Yakura vd. (2024),
   Er & Çoğalmış (2024), Gray (2024) okuyor; okuma notları gelince karta
   yazılacak. Commit yapılmadı.
+
+## 2026-12-20
+
+- Kullanıcı "Kobak ile karşılaştırsak" dedi. Claude seçenekleri anlattı, hesap
+  YAPILMADI, karar kullanıcıda: (a) mevcut C sayılarıyla etiketli kıyas
+  (2024 +%11,8; 2025 +%15,5; plasebo +%7,3; Kobak %13,5; bizim C yalnızca
+  nadir küme, "birebir" değil); (b) (a) + 2021 Covid kümesi kıyası (Kobak
+  Δ = 0,069; yeni analiz, önce gövde listesi yazılıp onaylanacak); (c) elle
+  ayarlı yaygın küme eklemek (Claude önermedi: veriye bakarak seçim). Cevap bekleniyor.
+- Kullanıcı Yakura vd. (arXiv:2409.01754) özetini ve bir Türkçe özet paragrafını
+  yapıştırdı. `literatur.md`'ye "Okuma kartı: Yakura" yazıldı (kullanıcı makaleyi
+  okudu, kart onun özetine dayanır; v1 2024 ↔ v4 2026 atıf/sürüm sorunu kaldı). `literatur_listesi.md` no 26 satırı güncellendi.
+  Commit yapılmadı.
