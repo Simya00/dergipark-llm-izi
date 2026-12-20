@@ -104,7 +104,7 @@ Van Veen vd. 2024; Zhang vd. 2024.
 | no | kaynak | konu | düzey | nereden | eklenme | künye | durum |
 |---|---|---|---|---|---|---|---|
 | 9 | Liang vd. (2024a), *Monitoring AI-Modified Content at Scale: A Case Study on the Impact of ChatGPT on AI Conference Peer Reviews*, ICML 2024 | a | A | kullanıcı + Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
-| 10 | Liang vd. (2024b), *Mapping the Increasing Use of LLMs in Scientific Papers*, arXiv:2404.01268 | a | A | kullanıcı + Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
+| 10 | Liang vd. (2024b), *Mapping the Increasing Use of LLMs in Scientific Papers*, arXiv:2404.01268 | a | A | kullanıcı + Kobak kaynakçası | 2026-12-04 | özgün başlık ve künye PDF'ten alındı (2026-12-20, v1 1 Nisan 2024); hakemli statü teyit edilecek | ana metin s. 1–10 okundu 2026-12-20 (kart `literatur.md`); ekler s. 11–25 kaldı |
 | 11 | Gray (2024), ChatGPT "contamination": bilimsel literatürde LLM yaygınlığı tahmini, arXiv:2403.16887 | a | B | kullanıcı + Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
 | 12 | Geng & Trotta (2024), *Is ChatGPT Transforming Academics' Writing Style?*, ICML 2024 Next Generation of AI Safety çalıştayı | a | B | kullanıcı + Kobak kaynakçası | 2026-12-04 | künye Kobak kaynakçasından (başlık makine çevirisinden; özgün İngilizce başlık kaynaktan alınacak) | okunacak |
 | 13 | Sadasivan vd. (2023), *Can AI-Generated Text be Reliably Detected?* | c | B | kullanıcı | 2026-12-04 | bilinen | okunacak |

@@ -2157,3 +2157,16 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   yapıştırdı. `literatur.md`'ye "Okuma kartı: Yakura" yazıldı (kullanıcı makaleyi
   okudu, kart onun özetine dayanır; v1 2024 ↔ v4 2026 atıf/sürüm sorunu kaldı). `literatur_listesi.md` no 26 satırı güncellendi.
   Commit yapılmadı.
+- Kullanıcı Liang vd. (2024b, arXiv:2404.01268v1) PDF'ini yükledi ve "bizimki
+  onlardan daha zor mu?" diye sordu. Claude s. 1–10'u okudu (ekler okunmadı).
+  Cevap: Liang etiketleme ve işaretçi listesi gerektirmiyor ama LLM ile üretilmiş
+  referans derleme ve belirli model/prompt varsayımına bağlı; nokta tahmin,
+  cümle birimi, İngilizce. Bizim zahmetimizin çoğu bilinçli (plasebo, ön kayıt)
+  ve Türkçe gövde düzeyi etiketlemeden. `literatur.md`'ye okuma kartı yazıldı;
+  Liang'ı yan yöntem yapma önerilmedi. Kobak kıyası (a/b) kararı hâlâ bekliyor.
+  Commit yapılmadı.
+- Kullanıcı isteği: Liang kartına sorular ve bulgular da yazılsın. `literatur.md`
+  Liang kartına S1–S4 tablosu eklendi (alan farkı, ön baskı sıklığı, komşu
+  benzerliği, uzunluk). Kullanıcının hatırasındaki "uzun makalelerde daha çok
+  LLM" düzeltildi: makalede **kısa** makalelerde daha yüksek (%17,7 ↔ %13,6).
+  Commit yapılmadı.

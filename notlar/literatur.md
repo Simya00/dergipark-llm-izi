@@ -417,3 +417,75 @@ teyit eder.
 
 **Yapılacak:** sürüm/statü teyidi (v1 mi v4 mü, hakemli yayın var mı); makaleye
 sayı girecekse (%63, %97, 360.445) kullanıcı kendi okumasından teyit eder.
+
+## Okuma kartı: Liang vd. (2024b) — arXiv:2404.01268v1, s. 1–10 (2026-12-20)
+
+**Okuma durumu:** Claude ana metni (s. 1–10) okudu; ekler (s. 11–25: prompt'lar,
+Ek C uygulama ayrıntıları, Ek G ilgili çalışmalar) OKUNMADI. Kullanıcı makaleyi
+kendisi de okudu (12-19/20).
+
+- **Künye:** Liang, Zhang, Wu, Lepp, Ji, Zhao, Cao, Liu, He, Huang, Yang, Potts,
+  Manning, Zou (Stanford). "Mapping the Increasing Use of LLMs in Scientific
+  Papers", arXiv:2404.01268 (v1, 1 Nisan 2024). Hakemli yayın bilgisi bu
+  sürümde yok; statü teyit edilecek.
+- **Veri:** 950.965 makale, Ocak 2020–Şubat 2024: arXiv 773.147, bioRxiv 161.280,
+  Nature grubu (15 dergi) 16.538. Her kaynaktan ayda en çok 2.000 makale;
+  özet ve giriş bölümü. Yalnızca İngilizce.
+- **Yöntem ("dağılım düzeyinde LLM nicelleştirme", Liang vd. 2024a'dan):**
+  derlem, insan ve LLM metni karışımı kabul edilir: D_α = (1−α)P + αQ. Amaç α'yı
+  (LLM ile değişmiş metin oranı) en çok olabilirlikle (MLE) tahmin etmek. Birim
+  **cümle**. İşaretçi listesi YOK: tüm sözcük dağarcığı kullanılıyor (sıfat,
+  zarf, fiil alt kümeleri de iyi çalışıyor). Bireysel metin sınıflandırması
+  yapılmıyor.
+- **Referans derlem Q (iki aşama):** LLM'siz bilinen (2020 öncesi) paragraf →
+  LLM ile ana hat özeti → LLM'e ana hattan tam paragraf yazdırma. "Aynı içerik
+  insan yerine LLM yazsaydı" karşı-olgusal kontrolü. Model: GPT ailesi
+  (ayrıntı ekte).
+- **Doğrulama:** 2020 verisiyle eğitim, 2022-01-01 → 2022-11-29 (3.000 makale)
+  üzerinde, α = %0–25 (5'er puan) bilinen karışımlarla sınama: hata her
+  durumda %3,5'ten küçük. ChatGPT öncesi (Kasım 2022) tahmin: bilgisayar
+  bilimi %2,3, elektrik-elektronik %2,9, matematik %2,4, Nature %3,1
+  (yanlış pozitif tabanı).
+- **Ana sonuçlar (Şubat 2024, özet):** bilgisayar bilimi %17,5 (giriş %15,5);
+  EE/sistem %14,4 (%12,4); matematik %4,9 (%3,9); Nature grubu %6,3 (%4,3).
+  Artış ChatGPT'den yaklaşık beş ay sonra başlıyor.
+- **İlişkisel bulgular (yalnızca bilgisayar bilimi, korelasyon):** yılda ≥3 ön
+  baskı atan ilk yazarlar %19,3 vs ≤2 olanlar %15,6; kalabalık araştırma
+  alanları (en yakın komşuya uzaklık medyan altı) %22,2 vs %14,7; kısa makaleler
+  (≤5.000 sözcük) %17,7 vs uzunlar %13,6.
+- **Yazarların sınırlılıkları (s. 10):** yalnızca ChatGPT ele alınmış, başka
+  LLM'ler var; çok dilli yazarların yanlış pozitifi tamamen dışlanmıyor; yazar
+  nüfusu değişimi ve konu farkları tahmini etkileyebilir; ilişkiler nedensel değil.
+
+**Araştırma soruları ve bulguları (s. 1–10; sayılar Şubat 2024, özet bölümü, LLM ile değiştirilmiş CÜMLE payı α):**
+
+| Soru | Bulgu |
+|---|---|
+| S1. LLM kullanımı zamanla nasıl değişti, alanlara göre fark var mı? (§5.1) | Ocak 2020–Kasım 2022 düz (%2–3); ChatGPT'den (30 Kasım 2022) yaklaşık 5 ay sonra düzenli artış. En hızlı ve en yüksek: **bilgisayar bilimi %17,5** (giriş %15,5). Sonra elektrik-elektronik/sistem %14,4; istatistik ve bioRxiv ortalarda (ayrı sayılar yalnızca şekilde); fizik daha düşük; **matematik %4,9** ve **Nature grubu %6,3** en düşük. Girişlerde de aynı sıra, biraz düşük düzeyde. |
+| S2. Yazarın ön baskı sıklığı ile LLM kullanımı ilişkili mi? (§5.2) | Evet, bilgisayar bilimi: yılda **≥3 ön baskı** atan ilk yazarlar **%19,3**, ≤2 atanlar **%15,6** (girişte %16,9 vs %13,7). Cs.CV, cs.LG, cs.CL alt alanlarının her birinde aynı. Yazarlar yorumu: rekabetçi, hızlı alanlarda yazımı hızlandırmak için kullanılıyor olabilir; makalelerin kabul edilip edilmediğine bakmıyorlar. |
+| S3. Komşu makalelere çok benzeyen (kalabalık alan) makalelerde LLM payı daha mı yüksek? (§5.3) | Evet: en yakın komşusuna uzaklığı medyanın altında olanlarda **%22,2**, üstünde olanlarda **%14,7**. Yakınlık gömme vektörleriyle (OpenAI text-embedding-ada-002) ölçülmüş; üç alt alanda tutuyor. Yazarlar iki yön de olası sayıyor: LLM benzerliği artırıyor olabilir, ya da LLM kalabalık alanlarda daha çok kullanılıyor. |
+| S4. Makale uzunluğu ile LLM payı? (§5.4) | **Kısa** makalelerde (≤5.000 sözcük, ek dahil) **%17,7**, uzunlarda **%13,6**. Cs.CV ve cs.LG'de tutuyor, cs.CL'de anlamlı fark yok (örnek küçük). Yorum: ek bölümü kalın, kapsamlı çalışmalarda LLM'e daha az güveniliyor olabilir; bunun için daha fazla araştırma gerek diyorlar. |
+
+*Not:* S2–S4 yalnızca arXiv bilgisayar bilimi için ve **korelasyon**; yazarların kendi
+sınırlılığı: konu gibi başka etkenler karıştırıcı olabilir (s. 10).
+
+**Bizim çalışma için (Claude değerlendirmesi, karar değil):**
+1. **Yöntem ailesi farklı:** Liang LLM'le üretilmiş referans derlemden α'yı nokta
+   olarak tahmin ediyor; biz LLM'siz alt sınır (Kobak ailesi) kullanıyoruz.
+   Birimleri de farklı (cümle payı ↔ en az bir işaretçi içeren özet payı); sayılar
+   doğrudan kıyaslanmaz.
+2. **Giriş 1.2:** "dağılım düzeyli tahmin" yöntem ailesinin temsilcisi olarak
+   anılır; bizim tercihimizin gerekçesi: referans derlem belirli model ve
+   prompt'a bağlı, Türkçe için doğrulanmamış; bizim alt sınırımız LLM'siz.
+3. **Plasebo benzeri:** Liang'ın Kasım 2022 ölçümü (%2–3) yanlış pozitif tabanı
+   olarak raporlanıyor; bizim plasebo kuralımız (§6.2.1) aynı mantığı yıllara
+   yayıyor ve ön kayıtlı.
+4. **Olası yan yöntem:** deney K1/K2 (200 özet, 2 model) Liang'ın referans derlem
+   fikrine benziyor ama tam dağarcıklı bir karışım modeli için küçük. Önerilmedi;
+   yalnızca "gelecek çalışma / sınırlılık" cümlesi.
+5. **Dikkat:** Liang'ın sayıları İngilizce ve cümle düzeyinde; makalede
+   "%17,5" gibi rakamlar yalnızca bağlam için, birim belirtilerek anılır.
+
+**Yapılacak:** ekleri (özellikle prompt'lar ve Ek C) okumak; sürüm/statü teyidi
+(v1 ↔ sonraki sürümler); Liang vd. (2024a) künyesi (yöntemin asıl kaynağı)
+listeye eklenecek mi karar.
