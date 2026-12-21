@@ -2088,3 +2088,45 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   çalışıyor (etiket okuma denendi; `--en-kisa-govde` varsayılanı ana sonucu
   değiştirmiyor). Önceki "~15 kaynak" sözü yanlıştı (yalnız main'e
   bakılmıştı); literatür dalında ~40 kaynaklık liste var.
+
+## 2026-12-21
+
+- Yazıma başlandı. Kullanıcı kararları: makale **Türkçe** yazılacak (gönderilecek
+  dergi İngilizce isterse o zaman düşünülecek); metin **Word (.docx)** olarak
+  tutulacak. Genel biçim (Claude önerisi, dergi belli olunca uyarlanacak):
+  A4, Times New Roman 12 punto, 1,5 satır aralığı, iki yana yaslı, kenar
+  boşlukları 2,5 cm; bölüm sırası IMRaD (Giriş, Veri ve Yöntem, Bulgular,
+  Tartışma, Sınırlılıklar, Sonuç), Öz + Abstract, Kaynaklar, Ekler.
+- `makale/makale_taslak.docx` iskeleti oluşturuldu (bölüm başlıkları ve gri
+  köşeli parantezli "yazılacak" notları; henüz gerçek metin ve rakam yok).
+  Bölüm içerikleri `notlar/makale_iskelet.md` maddelerinden alındı.
+- Sıradaki: hangi bölümden başlanacağı kullanıcı kararı (öneri: Veri ve
+  Yöntem, çünkü notları hazır). Hedef dergi seçimi hâlâ açık.
+- Makale 2.1 (Veri) yazıldı (`makale/makale_taslak.docx`; 5 paragraf, kaynak
+  gereken yerler [KAYNAK] işaretli, kullanıcı ekleyecek). Kullanıcı anlatımı:
+  veri DergiPark OAI arayüzünden indirildi; temizlik en zor aşamaydı, kalan
+  hatalar Sınırlılıklar'a yazılacak. Yıl doğrulaması `toplama/yil_dogrulama.py`
+  (27 Kasım, 146 makale = 73 + 73, kör, makale sayfasından; Google değil).
+  Taslakta düzeltildi: doğrulamada karşılaştırılan künye (sayı) yılıdır.
+- Makale 2.2 (Aşırı kelime ve gövde düzeyi) taslağı yazıldı (5 paragraf:
+  yöntem+formül, Kobak uyumu, gövde düzeyi, dergi paneli, 2025 taban notu).
+  Kullanıcı üç soruyu (birleştirme listesi, formül, uzunluk) yanıtlamadı;
+  varsayılanlarla yazıldı: formül metinde, ~550 kelime, birleştirme listesi
+  kararı yazılmadı (yalnız Zemberek tutarsızlığı olgusu). Kullanıcı onayı
+  bekliyor. Dergi istatistiği (hakem süreleri, 2025) paylaşıldı; dergi adı
+  belli olmadığı için dergi_secimi.md'ye henüz eklenmedi.
+- 2.1'deki "DergiPark yaygın" iddiası çıkarıldı; kullanıcının verdiği kaynak
+  eklendi: TÜBİTAK ULAKBİM (t.y.), DergiPark hakkında,
+  https://dergipark.org.tr/tr/pub/page/about (Claude sayfaya erişemedi;
+  içeriği kullanıcı doğrulayacak; erişim tarihi eklenecek).
+- Kaynak eklendi: Tamer, Övgün ve Yalçıntaş (2020), "Akademik büyük veri ve
+  bilimsel bilgi üretimi: DergiPark örneği", Ankara Üniversitesi Sosyal
+  Bilimler Dergisi 11(1), 93–110, doi:10.33537/sobild.2020.11.1.10 (kullanıcı
+  ilk sayfa görüntüsünü verdi). Claude yalnızca öz/abstract'ı gördü; tam metin
+  okunmadı. 2.1 ilk cümlede DergiPark'ın tanımı için kullanıldı. Tam metin
+  Giriş/Tartışma'da (veri sahipliği bağlamı) değerlendirilebilir.
+- Tamer vd. (2020) sonuç bölümünden pasaj (kullanıcı yapıştırdı; sayfa no yok):
+  "DergiPark ... ulusal akademik büyük veriyi bünyesinde barındırmaktadır";
+  "bedava erişim". 2.1 gerekçe cümlesine yalnızca bu olgu eklendi (uyarlama,
+  doğrudan alıntı değil). Yazarların öngörüleri ("düşünüyoruz") olgu gibi
+  kullanılmadı.

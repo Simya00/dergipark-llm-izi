@@ -29,3 +29,28 @@ dergi önceden hazır olsun (aynı yazıda öneriliyor).
 Dizinden çıkarılmanın önemli nedenlerinden biri düzensiz yayın; sayıya
 dayalı dergi paneli ("her yıl ≥ 12 makale", yontem.md §7) bu düzensizliği
 kısmen dışarıda bırakıyor.
+
+## Aday dergi: Türkbilig (kayıt: 2026-12-21; karar DEĞİL, kullanıcı seçecek)
+
+Kaynak: dergi sayfasındaki "Kabul-Ret İstatistikleri"
+(https://dergipark.org.tr/tr/pub/turkbilig/rejection-statistics; kullanıcı
+metni yapıştırdı, sayfaya Claude'un erişimi yok).
+
+| Yıl | Kabul | Ret | Kabul oranı |
+|---|---|---|---|
+| 2024 | 29 | 44 | %40 |
+| 2025 | 65 | 125 | %34 |
+(2022 ve 2023: kayıt yok.)
+
+2025 süre istatistikleri (ortalama gün; hesaplanan makale sayısı):
+- Gönderim → ilk editör ataması: 18 gün (156)
+- Gönderim → kabul (hakemli): 186 gün (56)
+- Gönderim → ret: hakemli 97 gün (75); hakemsiz (masa reddi) 34 gün (38)
+- Geri çekme: 43 gün (14); iade: 52 gün (12)
+
+Notlar (Claude): ortalamadır, medyan yok. Süre tablosunda hakemli kabul 56,
+kabul tablosunda 65 makale; fark açıklanmadı (tahmin: tarihi eksik kayıtlar).
+Ocak sonu gönderimde ortalama sonuç: masa reddi ~Mart başı, hakemli ret ~Mayıs
+başı, kabul ~Ağustos başı. Kontrol edilecek (kullanıcı): dergi kapsamına
+uygunluk, kabul edilen diller, yazım kuralı/şablon, dizinler (TR Dizin
+durumu), hakem raporu ve etik politikaları (yukarıdaki liste).
