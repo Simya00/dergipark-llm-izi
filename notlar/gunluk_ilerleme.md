@@ -2161,3 +2161,34 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
 - 2.2'deki TR Dizin cümlesi daraltıldı: gerekçe notlardaki gibi "sağlık
   bilimleri dergilerinden yılda ≥12 araştırma makalesi"; güncel ölçüt
   kullanıcı tarafından doğrulanacak.
+- Makale 2.4 (Alt sınır ve plasebo) yazıldı (6 paragraf, ~520 kelime):
+  Δ = p − q tanımı, A (çapraz seçim, %10), C (Kobak birebir), plasebo kuralı,
+  A1–A3 ve H-İng (tek cümle), kural zamanlaması (22 Kasım / 28 Kasım /
+  16 Aralık; plasebo kuralı ana A sonuçları görüldükten sonra eklendi, açıkça
+  yazıldı). Kullanıcı dört soruya "tamam" dedi, Claude'un önerileri
+  uygulandı: Lee'nin iki önerisi (tek kelime sınırı, dergi kümeli bootstrap)
+  eklenmedi, Sınırlılıklar'da geçecek. %5 / %20 sağlamlık sonuçlarının
+  hesaplanıp hesaplanmadığı notlardan doğrulanamadı → [eklenecek] işareti.
+  PDF yenilendi (`makale/makale_taslak.pdf`). Commit yok.
+- DÜZELTME (Claude hatası): hoca raporlarında (`dergipark.pdf`,
+  `dergiparkaçıklamalı.pdf`) K2 "yalnızca yazım/dil bilgisi" diye yazılmıştı;
+  doğrusu: K2 = K1 komutunun "akademik" sözleri çıkarılmış hali (7 Aralık
+  değişikliği; yontem §9). İki PDF düzeltilip yeniden üretildi.
+- Makale 2.5 (Yeniden yazım deneyi) yazıldı (6 paragraf, ~620 kelime; önerilen
+  550–600'e yakın): örneklem,
+  modeller (claude-sonnet-5-5, gpt-6.2-sol, adlar açık yazıldı), K1/K2/K3
+  komut metinleri (K1 koddan doğrulandı), elle kalite kontrolü, sayım
+  kuralları, sınırlılıklar. Deney kural 4 ve 5 henüz hesaplanmadı (sonra).
+- Eksikler `notlar/makale_eksikler.md`'ye yazıldı (kullanıcı: bugün yalnızca
+  yazım, eksikler yarın düzenlenecek).
+- Makale Ek 4 (K1/K2/K3 komutlarının tam metni, model sürümleri) ve Ek 5
+  (örnek no 189: K1, K2, K3 için ikişer model cevabı) yazıldı. Örnek: üçünde
+  de cevabı olan 122 özetten sabit tohumla (20261225; tohumu Claude seçti,
+  tek çekiliş) rastgele. Atıf: Aslan, D. ve Özbilgin, İ. G. (2021), Journal
+  of Information Systems and Management Research 3(2), 7–14 (künye
+  kullanıcıdan; Claude doğrulayamadı). Kullanıcı onayı bekliyor: seçim,
+  tohum. Tohumun seçim sonrası değiştirilmediği, cevaplara bakılarak
+  seçilmediği doğru: çekiliş cevaplar yazdırılmadan önce yapıldı.
+- Kullanıcı kararı (25 Aralık): ekler için "her şeyi koyalım, venue formatına
+  sığmazsa çıkarırız"; Ek 5 örnek seçimi (sabit tohum, üç koşulda ortak, tek
+  çekiliş) onaylandı. Ek 5'e İngilizce özet (K3 girdisi) eklendi.
