@@ -155,3 +155,66 @@ Danışmana soru artık "ikinci makale için uygun mu?".
       yalnız A tüm veri: +3,6/+1,1, plasebo +0,2 günlükten)
 - [ ] Tablo 2 gövde sayısı sütunu C için "en büyük Δ eşiğindeki" gövde sayısı
       (25 ve 41); kısa panel gövde sayıları ayrıca verilmedi
+
+### Durum: Bölüm 3.4 + Tablo 3 yazıldı (2026-12-25)
+- [ ] EN ön kayıtlı aday liste sonucu (`aday_liste_en.txt`, liste_kontrol --dil en):
+      notlarda yok; hesaplandıysa eklenecek, yoksa kullanıcı çalıştıracak
+- [ ] TR 2025 ≥30: 2.788 mi 2.789 mu? (iki kayıt) — doğrula, Tablo 3'ü düzelt
+- [ ] EN 2020–2021 yüksek değerler (110+): hangi kelimeler? (COVID tahmini
+      doğrulanmadı)
+- [ ] Karar: İngilizce alt sınır (A/C) için EN kelime işaretlemesi yapılmayacak
+      mı? (şu an "hesaplanmamıştır" diye yazıldı; Tartışma'da H-İng özeti)
+
+### Durum: Bölüm 3.5 + Tablo 4 yazıldı (2026-12-25)
+- [ ] Kural 4 ve 5 (kullanıcı bilgisayarında `deney/sayim.py` ile): DergiPark
+      örtüşmesi (permütasyon) ve K3 Wilcoxon → 3.5'e eklenecek
+- [ ] KARAR: model cevaplarındaki kalın başlıklar ("**Amaç:**") için ne
+      yapılacak? Seçenekler: (a) olduğu gibi bırak + sınırlılık (şimdiki hâl),
+      (b) başlıkları ayıklayıp yeniden say (sonuç görüldü, yeni analiz; ön kayda
+      ek olarak tarihli yazılmalı). Claude önerisi: (a) ana, (b) ek duyarlılık.
+- [ ] Ortak 21 gövdenin Ü/İ etiketi (bunlar işaretlenmedi); isteğe bağlı
+- [ ] K1 ortak işaretçilerden hangileri K2'de de çıkıyor? (kayıtlı kural değil,
+      betimsel; eklemek için karar gerekir)
+
+## YARIN İÇİN ÖNERİLER (Claude, 2026-12-25 akşam; karar kullanıcıda)
+Bugün yazılanlar: 2.1–2.5, Ek 4–5, 3.3 (Tablo 2), 3.4 (Tablo 3), 3.5 (Tablo 4).
+Yazılmamış: Öz/Abstract, Giriş, 3.1, 3.2, 3.6, Tartışma, Sınırlılıklar, Sonuç,
+Ek 1–3, Tablo 1.
+
+Önerilen sıra:
+1. **Önce kullanıcı bilgisayarında hesaplar** (bölümleri tamamlıyor):
+   deney kural 4 ve 5 (`deney/sayim.py`), kontrol seti kappa, %5/%20 %10
+   sağlamlık, İngilizce ön kayıtlı aday liste sonucu, Ek 3 için yazar
+   etiketleriyle C/plasebo/kısa panel (`alt_sinir_govde.py`).
+2. **3.1 ve 3.2** (yıllara göre aşırı kelime; Ü/İ dağılımı): sayılar notlarda.
+3. **3.6** (ön kayıtlı aday listeler; liste sonucu notlarda eksik olabilir).
+4. **Tartışma** (Lee karşılaştırması burada doğrulanacak: "Korece'den küçük ve
+   daha geç"; Kobak ile doğrudan kıyas yapılmaması; yazım–yayın gecikmesi ve
+   alan hipotezi; H-İng olumsuz sonuç).
+5. **Sınırlılıklar** (aşağıdaki maddeleri topla), **Sonuç**, **Giriş**, **Öz** (en son).
+
+Karar bekleyenler (hepsi kullanıcıya ait):
+- Model cevaplarındaki kalın başlıklar ("**Amaç:**"): bırak + sınırlılık (Claude
+  önerisi) mı, ayıklayıp ek duyarlılık mı?
+- İngilizce alt sınır için İngilizce kelime işaretlemesi yapılacak mı (şu an
+  "hesaplanmamıştır")?
+- TR 2025 ≥30: 2.788 mi 2.789 mu (Tablo 3).
+- K4 (TR→EN çeviri): hocaya sor; Sınırlılıklar'a K3 yönü cümlesi.
+- 2026 verisi ikinci makale; Ocak'ta çekim; ön kayıt çekimden ÖNCE; alan/tür
+  sınıflaması yöntemi (DergiPark konu etiketi / ad kuralı / elle / TR Dizin).
+- Hocaya sorulacaklar: ikinci makale uygun mu, K4, makale sırası/venue.
+- Hedef dergi/şablon seçimi (ekler venue'ye göre kırpılacak).
+- Takvim: Aralık sonu taslak hocada hedefi; yazılmamış bölüm çok → kısmi taslak
+  mı tarih öteleme mi?
+
+Sınırlılıklar'a girecekler (bugünkü bulgulardan): 2024 plasebo marjı dar (0,5
+puan); plasebo kümeleri küçük (2–19 gövde); kural yalnız en büyük plaseboya
+bakıyor (negatif sapmalar görünmez); tavan etkisi (p %90–94); 2025 tabanı 2023;
+iki A yönü farklı (+5,1/+1,7) nedeni incelenmedi; İngilizce kelimeler
+işaretlenmedi, EN alt sınır yok; H-İng ölçüsü sonuç sonrası; deney başlık
+izleri; model sürümleri 2022–24'ten farklı; yıl = çevrim içi yayın yılı,
+yazım–yayın gecikmesi; K3 yönü (EN→TR).
+
+Doğrulanacak künyeler/kaynaklar: ULAKBİM sayfası ve erişim tarihi, Tamer vd.
+tam metin, TR Dizin güncel ölçüt, model sayfaları, Kobak/Zemberek/Lee, Aslan ve
+Özbilgin bağlantısı, yazım–yayın gecikmesi için genel kaynak.

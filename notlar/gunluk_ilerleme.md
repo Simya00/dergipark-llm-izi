@@ -2214,3 +2214,25 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   kıyası Lee (2026) sayılarıyla Bölüm 4'te doğrulanacak (henüz doğrulanmadı).
   Yazar etiketli A değerleri (+3,6/+1,1, plasebo +0,2) günlük kaydından alındı;
   Ek 3 için betikle yeniden hesaplanıp doğrulanacak.
+- Makale Bölüm 3.4 (İngilizce özetler) ve Tablo 3 yazıldı. Tek kayıtlı sonuç:
+  2 Aralık yıllık aşırı kelime sayıları (kelime düzeyi, tüm veri; δ>0,01 ve
+  ≥30 özet; TR/EN). H-İng (1): "daha büyük" desteklenmedi (2025/2018–2022
+  ortalaması TR ×7,7, EN ×3,6); "daha erken" belirsiz (EN 2023: 3→44 ama
+  2020–21'de 110+; TR 5→7). Okuma ölçüsü Claude'un önerisi, sonuçlar
+  görüldükten sonra kullanıldı → metinde "sonuç öncesi sayılmaz" yazıldı.
+  EKSİK: İngilizce ön kayıtlı aday liste sonucu notlarda yok; EN alt sınır
+  hesaplanmadı (EN kelimeler işaretlenmedi); H-İng (2) kapsam dışı. TR 2025
+  ≥30 değeri kayıtlarda 2.788 ve 2.789 (çalıştırma 2 Aralık: 2.788 kullanıldı).
+- Makale Bölüm 3.5 (Deney) ve Tablo 4 yazıldı: K1 Claude 36 / ChatGPT 33
+  işaretçi, ortak 21 (liste metinde), yalnız Claude 15, yalnız ChatGPT 12;
+  K2 Claude 11 / ChatGPT 21; K1↔K2 doğrudan: Claude 39 gövdenin 26'sında
+  fark anlamlı (25 K1>K2), ChatGPT 34'ün 4'ünde (hepsi K1>K2). Kaynak:
+  deney/sayim_ozet.txt, sayim_isaretci.tsv, sayim_k1k2.tsv. EKSİK: kural 4
+  (DergiPark örtüşmesi) ve kural 5 (K3 Ü sıklığı) hesaplanmadı. Dikkat:
+  Claude K1'in 5, K2'nin 2 cevabında kalın "Amaç:" başlığı var; sayımda
+  ayıklanmadı (kod kontrol edildi) → "amaç/bulgu" eklemeleri kısmen biçimden
+  olabilir; metne sınırlılık olarak yazıldı. Ortak 21 gövdenin Ü/İ etiketi yok.
+- Gün sonu (25 Aralık): yarın için öneriler ve açık kararlar
+  `notlar/makale_eksikler.md` sonundaki "YARIN İÇİN ÖNERİLER" başlığına yazıldı
+  (sıra: kullanıcı hesapları → 3.1/3.2 → 3.6 → Tartışma → Sınırlılıklar/Sonuç/
+  Giriş/Öz). Kullanıcı "commitle" dedi.
