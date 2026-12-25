@@ -2130,3 +2130,34 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   "bedava erişim". 2.1 gerekçe cümlesine yalnızca bu olgu eklendi (uyarlama,
   doğrudan alıntı değil). Yazarların öngörüleri ("düşünüyoruz") olgu gibi
   kullanılmadı.
+
+## 2026-12-23
+
+- Kullanıcı başka bir projeden örnek rapor biçimi verdi (ne yaptım / neden /
+  çıkan cevap tablosu + günlük örnekli terim açıklamaları + hocaya anlatış
+  sırası). DergiPark için aynı biçimde 2 sayfalık PDF yazıldı:
+  `makale/dergipark.pdf` (önce hoca_gorusmesi_ozet.pdf, kullanıcı isteğiyle yeniden adlandırıldı) (rakamlar yontem.md, alt_sinir_hoca_tum.txt
+  ve sayim_ozet.txt'den; eşiklerin kimin seçimi olduğu raporun sonunda).
+  Hocaya gitmeden kullanıcı kontrol edecek. Bootstrap/permütasyon örnekleri
+  bu projede kullanılmadığı için rapora alınmadı.
+- Makale 2.3 (Üslup/içerik işaretlemesi) için plan sunuldu; kullanıcı
+  kararları (etiket sunumu, hoca adı yerine "ikinci işaretleyici", uzunluk,
+  2.2'deki TR Dizin cümlesinin daraltılması) bekleniyor; Word'e yazılmadı.
+- Kullanıcı isteğiyle `makale/dergipark.pdf` (2 sayfa kısa rapor) gönderildi ve
+  açıklamalı sürüm `makale/dergiparkaçıklamalı.pdf` (3 sayfa; uydurma sayılı
+  örnekler "uydurma" diye etiketli, gerçek rakamlar notlardan) hazırlandı.
+  Deney sayım kuralı raporda ilk yazışta yanlıştı (3 kat kuralı ana kural
+  sanılmıştı); düzeltildi: ana kural McNemar + BH, EKLENEN ≥ 10; 10/3 sağlamlık.
+
+## 2026-12-25
+
+- Makale 2.3 (Üslup/içerik işaretlemesi) yazıldı (5 paragraf, ~380 kelime):
+  havuz ve etiketler, iki işaretleyici ve kappa 0,35, Kobak kontrol seti,
+  "ikinci işaretleyicinin etiketleri esas" kararı ve gerekçeleri, zamanlama
+  dürüstlüğü notu. Kullanıcı dört soruyu yanıtlamadığı için varsayılanlar
+  kullanıldı: danışman metinde "ikinci işaretleyici" diye anılıyor (anonimlik),
+  yazarın etiketleri Ek 3'te karşılaştırma olarak. Kontrol seti kappa değerleri
+  notlarda bulunamadı → [eklenecek] işareti kondu.
+- 2.2'deki TR Dizin cümlesi daraltıldı: gerekçe notlardaki gibi "sağlık
+  bilimleri dergilerinden yılda ≥12 araştırma makalesi"; güncel ölçüt
+  kullanıcı tarafından doğrulanacak.
