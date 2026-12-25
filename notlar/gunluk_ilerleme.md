@@ -2192,3 +2192,25 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
 - Kullanıcı kararı (25 Aralık): ekler için "her şeyi koyalım, venue formatına
   sığmazsa çıkarırız"; Ek 5 örnek seçimi (sabit tohum, üç koşulda ortak, tek
   çekiliş) onaylandı. Ek 5'e İngilizce özet (K3 girdisi) eklendi.
+- Kullanıcı kararı (25 Aralık): 2026 doğrulaması ana makalede "ek doğrulama";
+  yetişmezse ikinci makale. Plan eksikler.md'de, karar kapsam.md'ye eklendi.
+  Açık: kısmi 2026'ya daha önce bakıldı mı (kullanıcı yanıtlamadı).
+- Kullanıcı (25 Aralık): kısmi 2026'ya baktığını hatırlamıyor; veri Ocak'ta
+  çekilecek; ek mi ikinci makale mi olacağına danışman karar verecek. Notlarla
+  kontrol: 2026 için yalnızca makale sayısı ve ortalama özet uzunluğu (186
+  kelime) görülmüş, işaretçi sonucu görülmemiş. Ön kayıtta bu açıkça yazılacak.
+- Kullanıcı kararı (25 Aralık): 2026 verisi ikinci makale olacak; dergileri
+  türlerine göre de bakabiliriz. Alan bilgisi elde yok, yöntem seçimi sonraya
+  (ön kayıtla). Önceki "ek doğrulama" kararı bununla değişti (eski satırlar
+  duruyor).
+- Makale Bölüm 3.3 (Alt sınır) ve Tablo 2 yazıldı (6 paragraf + tablo). Sayılar
+  `analiz/alt_sinir_hoca_tum.txt` ve `_kisa.txt` dosyalarından birebir:
+  A 2025 +5,1 (49 gövde), A 2024 +1,7 (101); kısa panel +5,7/+2,3; en büyük
+  plasebo +1,2 (kısa +0,4); C 2024 +11,8, 2025 +15,5, plasebo +7,3 (kısa +7,5).
+  Metne açıkça yazıldı: 2024 marjı dar (0,5 puan), plasebo kümeleri küçük
+  (2–19 gövde), kural yalnız en büyük değere bakıyor, tavan etkisi, 2025
+  tabanı 2023. C Kobak %13,5 ile doğrudan kıyaslanmadı (keşif amaçlı).
+  Ön kayıtlı yorum (16 Aralık) aynen kullanıldı; Korece ile büyüklük/zaman
+  kıyası Lee (2026) sayılarıyla Bölüm 4'te doğrulanacak (henüz doğrulanmadı).
+  Yazar etiketli A değerleri (+3,6/+1,1, plasebo +0,2) günlük kaydından alındı;
+  Ek 3 için betikle yeniden hesaplanıp doğrulanacak.

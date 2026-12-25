@@ -68,3 +68,90 @@ ve [KAYNAK] / [eklenecek] işaretleri bu listenin karşılığıdır.
       (izlik.org) Claude tarafından doğrulanamadı.
 - [ ] Yazarların örneği kullanma/alıntı koşulları (dergi etik politikası)
 - [ ] Venue formatına göre Ek 3–5 kısaltılacak/çıkarılacak (kullanıcı kararı: önce hepsi konur)
+
+## K4 (Türkçe → İngilizce çeviri koşulu): karar 2026-12-25
+- Kullanıcı sordu; Claude önerisi (kabul edildi, "tamam devam edelim"): şimdi
+  eklenmez (kapsam 16 Aralık'ta donduruldu, İngilizce tarafın sayım planı yok).
+- [ ] Sınırlılıklar'a cümle: "K3 İngilizceden Türkçeye çevirmedir; Türk
+      yazarların daha olası yolu olan Türkçeden İngilizceye çeviri
+      sınanmamıştır."
+- [ ] "Gelecek çalışma"ya K4 yazılacak (komut, örnek, sayım kuralı sonuçtan
+      önce); hocaya sorulacak: K4 eklensin mi? (hoca isterse ve zaman varsa)
+- [ ] K4 tasarım notu henüz yazılmadı (hocanın cevabına bırakıldı)
+
+## Tartışma/Sınırlılıklar: yazım–yayın gecikmesi ve alan farkı (kullanıcı sorusu, 2026-12-25)
+- [ ] Tartışma: hipotez (TEST EDİLMEDİ): 2024 yayımlanan özetlerin çoğu 2023'te
+      yazılmış olabilir (LLM yeni yaygınlaşıyor); alanlara göre benimseme farkı
+      (bilgisayar/mühendislik daha erken, teknolojiyle iç içe olmayan alanlar
+      geç) olabilir. Lee (2026): Korece 2023'te hareket yok, 2024 ılımlı, 2025
+      iki katı (tutarlı, kanıt değil). Karşıt açıklamalar: tavan etkisi
+      (p %90–94), gövde seçimi, 2023'ün 2025 tabanına girmesi.
+- [ ] Sınırlılıklar: yıl = çevrim içi yayın yılı; yazım–yayın gecikmesi
+- [ ] Gelecek çalışma: alan bazlı analiz (kapsam.md "sonraya")
+- [ ] Kaynak gerekli: yazım–kabul gecikmesi hakkında genel bir kaynak (tek
+      derginin istatistiği yeterli değil); alanlara göre LLM benimsemesi
+
+## 2026 doğrulaması (kullanıcı fikri, 2026-12-25)
+**KARAR (kullanıcı, 2026-12-25): ana makaleye "ek doğrulama" olarak girer; Ocak'ta
+yetişmezse ikinci makale olarak yazılır. Ana makale 2026'yı beklemez.**
+Kullanıcı: Ocak başında DergiPark'ı yeniden çek, 2026 olmayanları çekerken
+temizle (at), kalan 2026'ya aynı işlemleri uygula, sonra tek kontrol.
+- Claude'un değişikliği: arşiv kuralı (oai_ayristir.py `arsiv_bilgisi`,
+  cilt ≤ toplu yüklenen en büyük cilt) dergi başına TÜM kayıtlara bakıyor →
+  2026 olmayan kayıtlar için yalnızca (dergi, tarih, cilt) hafif tablosu
+  saklanmalı; özet atılmalı. Aksi halde arşiv ayıklaması donmuş veriden
+  farklı çalışır.
+- [ ] Temizlik: yalnız 2026'ya, donmuş sözlük ve onaylı bölme listesiyle
+      (yeni sözlük kurulmayacak); listede olmayan yeni kelimeler raporlanır.
+- [ ] Tek kontrol: Ocak–Ekim 2026 çakışan kayıtlar (donmuş veride 22.149
+      güvenilir yıllı makale): yeni boru hattı çıktısı ↔ donmuş çıktı.
+- [ ] Çekme süresi kısalmaz (tüm arşiv gezilir, Ekim'de ~3 gün).
+- [ ] İKİNCİ ÖN KAYIT sonuçlardan önce: işaretçi listesi, taban (2026 için
+      T−2 = 2024, LLM dönemi → alt sınır küçülür), plasebo.
+- [x] Soru yanıtlandı (kullanıcı 2026-12-25: "baktığımı hatırlamıyorum"). Notlarla
+      kontrol: 2026 için yalnızca makale sayısı (22.149 güvenilir yıllı) ve
+      ortalama özet uzunluğu (186 kelime) görülmüş; kelime/işaretçi sonucu
+      görüldüğüne dair iz YOK (yıllara göre aşırı kelime tabloları 2018–2025;
+      günlükteki "2026: %22" sahte veriyle kod denemesi). Ön kayıtta
+      "sayı ve ortalama özet uzunluğu görüldü, işaretçi sonuçları
+      görülmedi" diye açıkça yazılacak.
+- [ ] KARAR (kullanıcı, 2026-12-25): Ocak'ta veri çekilecek; ne olarak
+      (ek / ikinci makale) yazılacağına DANIŞMAN karar verecek → hocaya
+      sorulacaklar listesine eklendi (gönderilen PDF'lerde yok, ayrıca sorulacak).
+- [ ] Zaman: Ocak sonu gönderim hedefi kayabilir → 2026 "ek doğrulama" olarak
+      hazırsa eklenir, değilse ikinci sürüm.
+
+## İkinci makale fikri (kullanıcı, 2026-12-25)
+Kullanıcı: ikinci makale = 2026 verisi + "belki dergileri bu sefer Türk(ler)ine
+göre de bakarız". (Danışman kararı hâlâ bekliyor: ek mi ikinci makale mi.)
+- [ ] Netleşecek: "Türklerine göre" ne? (a) yazarın Türk/Türkiye kurumlu olması,
+      (b) derginin Türkiye kaynaklı/Türkçe yayın yapması, (c) başka.
+- [ ] Veride böyle bir alan var mı bakılmadı (yazar kurumu/ülkesi OAI'de
+      bulunmayabilir; bulunmuyorsa ölçüt kuralla türetilir ve doğrulanır).
+- [ ] Yeni bir ayrım = yeni analiz: sonuçlara bakmadan ön kayıt, eşikler ve
+      kimin seçimi olduğu yazılacak (CLAUDE.md kural 1).
+- [ ] Bu ayrım ana makalede YOK ve eklenmeyecek (kapsam 16 Aralık'ta donduruldu).
+
+## KARAR (kullanıcı, 2026-12-25, daha sonraki): 2026 = İKİNCİ MAKALE
+Önceki "ek doğrulama" kararının yerine: 2026 verisi ayrı bir ikinci makalede;
+"belki dergileri bu sefer türlerine göre de bakarız" (alan/tür analizi).
+Danışmana soru artık "ikinci makale için uygun mu?".
+- Ana makale 2026'yı beklemez; Giriş/Sınırlılıklar'a "2026 ve alan farkları ayrı
+  çalışmada" cümlesi.
+- [ ] Dergi türü/alan bilgisi ŞU AN YOK (yalnız dergi kodu, cilt, sayı, tarih).
+      Seçenekler: (1) DergiPark dergi sayfası konu etiketi (kullanıcı bakacak),
+      (2) dergi adından kural, (3) 710 panel dergisini elle sınıflama
+      (doğruluk oranı hesaplanır), (4) TR Dizin/ULAKBİM alan listesi.
+      Yöntem seçimi sonuçlardan ÖNCE, ön kayıtla; Ocak çekiminde dergi
+      sayfasından alan bilgisi alınabilir mi, ona göre.
+- [ ] Yazım–yayın gecikmesi ve alan benimseme hipotezi (yukarıda) bu makalenin
+      ana sorusu olabilir.
+- [ ] İkinci ön kayıt (işaretçi listesi, taban 2024, plasebo, alan kategorileri).
+
+### Durum (2026-12-25 gece): Bölüm 3.3 + Tablo 2 yazıldı
+- [ ] 3.3'teki "Korece'den küçük ve daha geç" ifadesi: Lee (2026) sayılarıyla
+      Bölüm 4'te doğrulanacak (ön kayıtlı cümle aynen kullanıldı)
+- [ ] Ek 3: yazar etiketleriyle C, plasebo ve kısa panel değerleri (şimdilik
+      yalnız A tüm veri: +3,6/+1,1, plasebo +0,2 günlükten)
+- [ ] Tablo 2 gövde sayısı sütunu C için "en büyük Δ eşiğindeki" gövde sayısı
+      (25 ve 41); kısa panel gövde sayıları ayrıca verilmedi

@@ -48,3 +48,16 @@ listeye "sonraya" olarak yazılır.
   Not: 2026'nın karşı-olgusal tabanı (2024) LLM dönemine düşüyor; ön kayda
   yazılmalı.
 - Yayın yeri ve hedef tarih (hocayla, 15 dk).
+
+## Karar eki (2026-12-25, kullanıcı): 2026 verisi
+"Karar bekleyen" listesindeki 2026 maddesi karara bağlandı: 2026 doğrulaması
+ana makaleye **ek doğrulama** olarak girer (Ocak 2026 başında yeniden çekme,
+yalnız 2026 temizlenir, çakışan Ocak–Ekim kayıtlarıyla tek tutarlılık
+kontrolü; arşiv kuralı için diğer yılların yalnızca dergi/tarih/cilt tablosu
+saklanır). Yetişmezse **ikinci makale** olarak yazılır. Önkoşul: sonuçlara
+bakmadan ikinci ön kayıt (işaretçi listesi, taban, plasebo). Kapsam
+dondurma (16 Aralık) bu maddeyi kapsamaz; diğer maddeler değişmedi.
+Karar eki 2 (2026-12-25, kullanıcı): yukarıdaki "ek doğrulama" kararı
+değişti: 2026 verisi **ikinci makale** olacak, dergi türü/alan analizi de
+bu makalede düşünülecek (alan bilgisi henüz yok; yöntem ön kayıtla seçilir).
+Ana makale kapsamı değişmedi.
