@@ -2135,3 +2135,9 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   sayısı 1000 → 10000 (onaylı kural 1000 diyor), uzunluk duyarlılık analizi
   (kapsam dondu → önerilmedi). `isaretci` ve `k1k2` yeniden çalıştırıldığında
   17 Aralık sonuçlarıyla aynı çıktı (kontrol edildi).
+- (26 Aralık) `alt_sinir_govde.py` kod incelemesi (kullanıcı): etiket sayımı ve
+  beklenmeyen etikette durma, boş/ondalık `asiri yillar` dayanıklılığı, C
+  plasebo küme boyutu, 2015–2025 yıl sayıları, `assert` → `SystemExit`
+  eklendi (sahte veriyle denendi; sonuç hesabı değişmedi). Karar bekleyen:
+  boyut eşitlenmiş ikinci plasebo (öneri: yapılmasın; boyutlar raporlanır),
+  dergi kümeli bootstrap (25 Aralık kararıyla zaten kapsam dışı).

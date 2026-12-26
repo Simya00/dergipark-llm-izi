@@ -1137,6 +1137,20 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
     sıraları sabitlendi (sonuç değişmedi; `isaretci`/`k1k2` çıktısı 17 Aralık
     ile aynı, yalnız eşit q/b'li satırların sırası değişti), tohum tüm
     permütasyon testlerinde aynı (20261226) — makalede belirtilir.
+  - **`alt_sinir_govde.py` kod incelemesi (2026-12-26; hesaplama ve kurallar
+    DEĞİŞMEDİ, yalnızca denetim/çıktı):** etiket sayımı basılır ve
+    {Ü, İ, B, D, boş} dışı etikette durulur; tek harften uzun ham etiket
+    uyarısı; `asiri yillar` hücresi boşsa/ondalıksa hata vermez, boşlar
+    sayılıp uyarılır; C plasebo ve C/A ana satırlarında küme boyutu
+    (gövde sayısı) basılır; yıl başına özet sayısı 2015–2025 basılır;
+    `assert` yerine `SystemExit`; Excel dosyaları kapatılır. Makalede söylenecek
+    (kodla ilgisiz, yöntem notu): (a) plasebo kümeleri ana kümelerden küçük
+    (A: 2–19 gövde; ana 49 ve 101) ve Δ'nın mutlak değeri küme boyutuyla
+    ölçeklendiğinden "plaseboyu geçti" yorumu boyutlarla birlikte verilir;
+    (b) 2025 ölçümünde karşı-olgusal taban 2023 (ChatGPT sonrası), seçim
+    tabanı ise 2022: 2023 etkilenmişse q büyür, Δ küçülür (muhafazakâr);
+    (c) Δ için güven aralığı verilmez; dergi kümeli bootstrap (Lee 2026
+    önerisi) kullanıcı kararıyla (2026-12-25) kapsam dışı, Sınırlılıklar'da.
 - Ön bilgi notu: 3 deneme örneğinden "öne çıkmak" ve "çerçeve" Claude
   tarafından kullanıcıya gösterildi (2026-12-03); bu gövdeler için ayrı bir
   beklenti kurulmayacak.

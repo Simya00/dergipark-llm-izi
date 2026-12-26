@@ -70,16 +70,39 @@ def etiketleri_oku(yol, yillar_yolu=KULLANICI_EXCEL):
     Etiket: verilen dosyadan (hoca: '2_isaretleme' sayfasi, sutun 'etiket (Ü/İ/B/D)';
     kullanici: 'isaretleme' sayfasi, sutun 'etiket (Ü/İ/B)'). Asiri yillar: kullanici dosyasinin
     'bilgi' sayfasi. Iki dosyanin govde kumesi ayni degilse durur."""
+    from collections import Counter as _C
     from openpyxl import load_workbook
     wb = load_workbook(yol, read_only=True)
     sayfa = "isaretleme" if "isaretleme" in wb.sheetnames else "2_isaretleme"
     satirlar = list(wb[sayfa].iter_rows(values_only=True))
+    wb.close()
     j = next(i for i, b in enumerate(satirlar[0]) if str(b or "").startswith("etiket (Ü/İ/B"))
-    etiket = {r[1]: str(r[j] or "").strip().upper()[:1].replace("I", "İ").replace("U", "Ü")
-              for r in satirlar[1:] if r[1]}
-    bilgi = list(load_workbook(yillar_yolu, read_only=True)["bilgi"].iter_rows(values_only=True))
+    ham = {r[1]: str(r[j] or "").strip() for r in satirlar[1:] if r[1]}
+    etiket = {g: h.upper()[:1].replace("I", "İ").replace("U", "Ü") for g, h in ham.items()}
+    # Sessiz hata onlemi: etiket sayimi basilir; beklenmeyen etiket varsa durulur (2026-12-26 kod incelemesi)
+    sayim = _C(etiket.values())
+    print(f"Etiket sayimi ({Path(yol).name}): " + ", ".join(f"{e or 'ETIKETSIZ'}: {n}" for e, n in sorted(sayim.items())))
+    beklenmeyen = {e: n for e, n in sayim.items() if e not in {"Ü", "İ", "B", "D", ""}}
+    if beklenmeyen:
+        raise SystemExit(f"Beklenmeyen etiket(ler): {beklenmeyen}; ham degerler: "
+                         f"{sorted({h for g, h in ham.items() if etiket[g] in beklenmeyen})}")
+    uzun = sorted({h for h in ham.values() if len(h) > 1})
+    if uzun:
+        print(f"  DIKKAT: tek harften uzun ham etiket (yalniz ilk harf alindi): {uzun}")
+    wb2 = load_workbook(yillar_yolu, read_only=True)
+    bilgi = list(wb2["bilgi"].iter_rows(values_only=True))
+    wb2.close()
     k = bilgi[0].index("asiri yillar")
-    yillar = {r[1]: {int(y) for y in str(r[k]).split(",") if y.strip()} for r in bilgi[1:] if r[1]}
+
+    def yil_kumesi(h):
+        """'2018, 2024' ya da 2024.0 / bos hucre: ondalik ve bos hucre hata vermesin, bos sayilsin ve raporlansin."""
+        if h is None or str(h).strip() in ("", "None"):
+            return set()
+        return {int(float(y)) for y in str(h).split(",") if y.strip()}
+    yillar = {r[1]: yil_kumesi(r[k]) for r in bilgi[1:] if r[1]}
+    bos_yil = sum(1 for v in yillar.values() if not v)
+    if bos_yil:
+        print(f"  DIKKAT: 'asiri yillar' hucresi bos olan govde: {bos_yil}")
     if set(etiket) != set(yillar):
         raise SystemExit(f"Govde kumeleri farkli: {len(set(etiket) ^ set(yillar))} govde (etiket: {yol})")
     print(f"Etiketler: {Path(yol).name} ({sayfa}); asiri yillar: {Path(yillar_yolu).name}")
@@ -114,7 +137,8 @@ def main():
     for S, M in CAPRAZ + A_PLASEBO:
         taban = min(S, M) - 2  # ana sonucta 2022 (= TABAN_YILI); plaseboda ayni kural
         kumeler[f"A {S}->{M}"] = {g for g in uslup if S in asiri_yil.get(g, ()) and siklik(g, taban) < x_esigi}
-    assert all(min(S, M) - 2 == TABAN_YILI for S, M in CAPRAZ)
+    if not all(min(S, M) - 2 == TABAN_YILI for S, M in CAPRAZ):   # assert degil: python -O ile silinmesin
+        raise SystemExit("Capraz secimlerde taban yili 2022 degil; X esigi kurali varsayimi bozuldu.")
     for T in [*PLASEBO_YILLARI, 2024, 2025]:
         for c in KOBAK_ESIKLERI:
             kumeler[f"C {T} <{c}"] = {g for g in uslup if T in asiri_yil.get(g, ()) and siklik(g, T) < c}
@@ -141,8 +165,8 @@ def main():
     def oran(ad):
         return {y: (isaretli[ad][y] + 1) / (ozet[y] + 1) for y in ozet}
 
-    print(f"Etiketler: {arg.isaretleme}\nOlcum: {'tum veri' if dergiler is None else arg.dergiler} "
-          f"| ozet: " + ", ".join(f"{y}:{ozet[y]}" for y in sorted(ozet) if 2018 <= y <= 2025))
+    print(f"Olcum: {'tum veri' if dergiler is None else arg.dergiler} "
+          f"| yila gore ozet sayisi: " + ", ".join(f"{y}:{ozet[y]}" for y in sorted(ozet) if 2015 <= y <= 2025))
     if arg.en_kisa_govde > 1:
         print(f"DUYARLILIK ANALIZI (ana sonuc DEGIL): {arg.en_kisa_govde} harften kisa "
               f"{len(cikarilan)} govde cikarildi: {', '.join(cikarilan)}")
@@ -193,17 +217,19 @@ def main():
     print(f"     plasebo en buyuk: {100 * max(pa):+.1f}%")
     for S, M in CAPRAZ:
         d = delta_A(S, M)
-        print(f"     ANA {S}->{M}: {100 * d:+.1f}%  -> {'GECIYOR' if d > max(pa) else 'GECMIYOR'}")
+        print(f"     ANA {S}->{M}: {100 * d:+.1f}% ({len(kumeler[f'A {S}->{M}'])} govde)  -> "
+              f"{'GECIYOR' if d > max(pa) else 'GECMIYOR'}")
     print("  C) Kobak ile birebir (ayni yil, 11 esik, en buyuk Delta):")
     pc = []
     for T in PLASEBO_YILLARI:
         d, c = delta_C(T)
         pc.append(d)
-        print(f"     {T}: Delta = {100 * d:+.1f}% (esik {c})")
+        print(f"     {T}: Delta = {100 * d:+.1f}% (esik {c}, {len(kumeler[f'C {T} <{c}'])} govde)")
     print(f"     plasebo en buyuk: {100 * max(pc):+.1f}%")
     for T in (2024, 2025):
         d, c = delta_C(T)
-        print(f"     ANA {T}: {100 * d:+.1f}%  -> {'GECIYOR' if d > max(pc) else 'GECMIYOR'}")
+        print(f"     ANA {T}: {100 * d:+.1f}% (esik {c}, {len(kumeler[f'C {T} <{c}'])} govde)  -> "
+              f"{'GECIYOR' if d > max(pc) else 'GECMIYOR'}")
 
 
 if __name__ == "__main__":
