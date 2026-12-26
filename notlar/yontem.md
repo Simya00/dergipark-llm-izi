@@ -1121,9 +1121,10 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
     kuralların hiçbiri değişmedi):** (i) *Uzunluk:* McNemar'da "gövde metinde
     var mı" ölçüsü metin uzadıkça artar; cevap/orijinal kelime oranı
     raporlanır (`sayim.py isaretci`; betimleyici). 17 Aralık verisinden
-    medyanlar 0,93–1,01, ChatGPT K2 hariç hiçbir koşulda belirgin uzama yok
-    (ChatGPT cevaplarının %36'sı K1'de, %36'sı K2'de %10'dan fazla kısalıyor:
-    uzunluk etkisi işaretçi bulmayı zorlaştırır). Uzunluğa göre ayarlı
+    medyanlar 0,93–1,01; belirgin uzama az (cevap > %10 uzun: en çok 13/200,
+    Claude K1'de 12/200, ChatGPT K1'de 13/200), kısalma daha yaygın (cevap
+    < %10 kısa: ChatGPT K1 39/200, K2 72/200): uzunluk etkisi işaretçi
+    bulmayı zorlaştırır, kolaylaştırmaz. Uzunluğa göre ayarlı
     duyarlılık analizi kapsam dondurmasına (kapsam.md) girmedi; sınırlılık.
     (ii) *K1↔K2 testi (kural 3):* test edilen gövdeler zaten "K1 ya da K2
     işaretçisi" diye seçilmiş; seçim sonrası karşılaştırma iyimser olabilir,
