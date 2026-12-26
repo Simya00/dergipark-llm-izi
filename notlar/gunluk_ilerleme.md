@@ -2141,3 +2141,10 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   eklendi (sahte veriyle denendi; sonuç hesabı değişmedi). Karar bekleyen:
   boyut eşitlenmiş ikinci plasebo (öneri: yapılmasın; boyutlar raporlanır),
   dergi kümeli bootstrap (25 Aralık kararıyla zaten kapsam dışı).
+- (26 Aralık) Kullanıcı kararı: **boyut eşitlenmiş ikinci plasebo yapılmayacak**
+  (ön kayıtlı plasebo kuralı §6.2.1 değişmez; kapsam donduruldu). Plasebo
+  kümelerinin boyutları raporlanır ve Sınırlılıklar'da "plasebo kümeleri ana
+  kümelerden küçüktür; Δ'nın mutlak büyüklüğü küme boyutuyla ölçeklenir"
+  denir. Boyut eşitlenmiş plasebo "Gelecek çalışma" listesine eklenecek
+  (yazım dalındaki `makale_eksikler.md` maddesi; yazım oturumuna iletilecek).
+  Çalıştırılmayı bekleyen komutlar değişmedi.
