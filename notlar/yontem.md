@@ -1062,6 +1062,61 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
   - *Gövdeleme kalitesi:* Zemberek'in tanımadığı kelime oranı orijinal ve her
     model cevabı için ayrı raporlanır (`sayim.py isaretci`); model metinlerinde
     gövdelemenin aynı kalitede çalıştığını göstermek için.
+  - **Kural 4 ve 5 için uygulama ayrıntıları — dış değerlendirme eleştirisi
+    üzerine, Claude önerisi, KULLANICI ONAYLADI 2026-12-26; kural 4 ve 5
+    HESAPLANMADAN ÖNCE yazıldı** (kural 1–3 sayımı 17 Aralık'ta yapılmıştı;
+    kural 4 ve 5 çıktısı hiç görülmedi). Kuralın kendisi (yukarıdaki madde 4
+    ve 5) değişmez; aşağıdakiler kuralın bıraktığı boşlukları doldurur:
+    1. *Taban eşleştirmesi (kural 4):* "2018–2021 sıklık dilimleri" yerine
+       **yakın-sıklık eşleştirmesi**. Gerekçe: Zipf dağılımında eşit sıralı
+       dilimlerin en üstü aşırı geniştir; 21 işaretçi sık gövdeler olduğundan
+       kendilerinden çok daha seyrek gövdelerle eşleşip tabanı yapay olarak
+       düşürebilir ve p'yi olduğundan küçük gösterebilir. Yöntem: her işaretçi
+       için 2018–2021 ortalama özet-oranı (ham) log ölçeğinde kendisine en yakın
+       **50 gövde** aday olur (adaylar: yalnızca harflerden oluşan, hiçbir
+       koşulda/modelde işaretçi olmayan gövdeler); her çekimde her işaretçiye
+       aday kümesinden bir gövde (çekim içinde tekrar yok), 1000 çekim, sabit
+       tohum, p = (k + 1)/(1000 + 1). *Makale cümlesi (kullanıcı):* "yerel
+       sıklık eşleştirmesi ile yeterli aday çeşitliliği arasında denge kurmak
+       amacıyla 50 en yakın komşu seçilmiştir." (50 Claude'un seçimi, kullanıcı
+       onayladı.) *Şeffaflık:* en sık birkaç işaretçinin 50. komşusunun
+       sıklığı ve işaretçiyle oranı hesaplanıp raporlanır; çok uç bir sıçrama
+       varsa makalede dipnotta belirtilir. *Sağlamlık:* log10 sıklıkta 0,1
+       genişliğinde dar dilimlerle eşleştirme de raporlanır.
+    2. *Ham sayılar:* her oran ham sayıyla ve Wilson %95 aralığıyla birlikte
+       verilir (ör. 14/21). 21 gövdede tek bir gövde oranı ~%4,8 oynatır;
+       makale metninde yazılır. Ü şartlı oran (ikinci ölçü) için ek eşik
+       konmadı; ham sayı olarak raporlanır.
+    3. *K3 örneklem temsil edilebilirliği (kural 5):* K3 yalnızca İngilizce
+       özeti olan ve kesik olmayan örneklerde var (122/200). Dışlanan 78 ile
+       kalan 122 şu açılardan karşılaştırılır: Türkçe özet uzunluğu (Mann–
+       Whitney), yıl dağılımı (permütasyon ki-kare), dergi yoğunlaşması,
+       dışlama nedenleri. Ek olarak K1/K2 işaretçi listesi (kural 1–3) yalnız
+       122'de yeniden hesaplanıp 200'lük sonuçla karşılaştırılır. Sonuç
+       makalede yorumlanır; K3 bulguları "İngilizce özeti olan makalelere"
+       genellenebilir diye sınırlılığa yazılır. *Zamanlama notu:* dışlama
+       nedenlerinin dökümü ve uzunluk/yıl/dergi sayıları kural 5 çıktısından
+       ÖNCE kabaca görüldü (72 İngilizce özet yok, 6 kesik; uzunluk medyanı
+       121 ↔ 122; yıllar benzer; dergi başına ≤ 1 özet); K3 sıklık sonucu
+       görülmedi.
+    4. *Çoklu test (kural 5):* 6 Wilcoxon testi (2 model × 3 karşılaştırma).
+       Ham p ve **Holm** düzeltmeli p birlikte verilir; Bonferroni eşiği
+       0,05/6 ≈ 0,0083 not edilir. Yorum Holm değerine göre yapılır.
+    5. *Etki büyüklüğü (kural 5):* her Wilcoxon'un yanında eşleştirilmiş
+       farkların **medyanı** (1000 kelimede) ve eşleştirilmiş sıra-çift
+       korelasyonu **r = (W⁺ − W⁻)/(W⁺ + W⁻)**; her koşulun ham medyanı da
+       tabloda. Testler iki yönlü, sıfır farklar atılır (Wilcoxon'un standart
+       davranışı).
+    6. *Diğer Claude seçimleri (kuralda yok):* "aşırı" = `asiri_kullanim.py`
+       Kobak kuralı (δ > 0,01 ya da sıklığa bağlı kat eşiği), taban T−2;
+       değerlendirilemeyen (hedef ya da önceki yılda sıklığı < 1e-4) gövde
+       "aşırı değil" sayılır, işaretçi ve rastgele gövdelerde aynı;
+       kural 4 ana ölçüsü 2024 **ya da** 2025 (birleşim); ters yön ana oranı
+       ortak 21'e göre, ikinci satır iki modelden herhangi birinin K1
+       işaretçisine göre, ters yönün tabanı aşırı olmayan gövdeler arasından
+       aynı eşleştirmeyle; Ü kümesi = hocanın 241 Ü gövdesi; K3 sıklığı =
+       Ü gövde tokenı / kelime sayısı × 1000; karşılaştırmalarda üç koşulda da
+       cevabı olan örnekler (aynı örneklem).
 - Ön bilgi notu: 3 deneme örneğinden "öne çıkmak" ve "çerçeve" Claude
   tarafından kullanıcıya gösterildi (2026-12-03); bu gövdeler için ayrı bir
   beklenti kurulmayacak.

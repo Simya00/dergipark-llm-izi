@@ -31,6 +31,7 @@ Kullanim (analiz/ klasorunde; Zemberek gerekmez):
   python3 alt_sinir_govde.py --dergiler dergi_paneli_tr_kisa.txt
   # EK (seffaflik; kullanicinin etiketleriyle, 2026-12-14 karari):
   python3 alt_sinir_govde.py --isaretleme isaretleme_kayit/isaretleme_tr_govde_2026-11-26.xlsx
+  python3 alt_sinir_govde.py --x-esigi 0.05      # saglamlik (on kayit karar 2): %5 ve %20
   python3 alt_sinir_govde.py --en-kisa-govde 3   # duyarlilik: 3 harften kisa govdeler disarida
 
 DUYARLILIK (2026-12-04, kullanici karari, SONUCLAR GORULDUKTEN SONRA eklendi):
@@ -96,7 +97,11 @@ def main():
     a.add_argument("--dergiler", help="olcum yalnizca bu dergilerde (orn. dergi_paneli_tr_kisa.txt)")
     a.add_argument("--en-kisa-govde", type=int, default=1,
                    help="duyarlilik: bundan kisa govdeler Ü kumesinden cikar (varsayilan 1 = on kayit, sinir yok)")
+    a.add_argument("--x-esigi", type=float, default=X_ESIGI,
+                   help="saglamlik (on kayit §6.2 karar 2): tabanda bu orandan sik gecen govdeler hesaba girmez; "
+                        "ana sonuc 0.10 (varsayilan), saglamlik 0.05 ve 0.20")
     arg = a.parse_args()
+    x_esigi = arg.x_esigi
 
     etiket, asiri_yil = etiketleri_oku(arg.isaretleme)
     uslup = {g for g, e in etiket.items() if e == "Ü"}
@@ -108,7 +113,7 @@ def main():
     kumeler = {}  # ad -> isaretci govde kumesi
     for S, M in CAPRAZ + A_PLASEBO:
         taban = min(S, M) - 2  # ana sonucta 2022 (= TABAN_YILI); plaseboda ayni kural
-        kumeler[f"A {S}->{M}"] = {g for g in uslup if S in asiri_yil.get(g, ()) and siklik(g, taban) < X_ESIGI}
+        kumeler[f"A {S}->{M}"] = {g for g in uslup if S in asiri_yil.get(g, ()) and siklik(g, taban) < x_esigi}
     assert all(min(S, M) - 2 == TABAN_YILI for S, M in CAPRAZ)
     for T in [*PLASEBO_YILLARI, 2024, 2025]:
         for c in KOBAK_ESIKLERI:
@@ -143,7 +148,8 @@ def main():
               f"{len(cikarilan)} govde cikarildi: {', '.join(cikarilan)}")
     print(f"Ü govde: {len(uslup)} | formul: Delta = p_T - q_T (Kobak vd.), q: taban T-2, egilim T-3 -> T-2\n")
 
-    print("A) ANA SONUC — capraz secim (secim yili != olcum yili), tabanda (2022) < %10:")
+    print(f"A) ANA SONUC — capraz secim (secim yili != olcum yili), tabanda (2022) < %{100 * x_esigi:g}"
+          + ("" if x_esigi == X_ESIGI else "  [SAGLAMLIK; on kayitli ana esik %10]") + ":")
     for S, M in CAPRAZ:
         ad = f"A {S}->{M}"
         p = oran(ad)

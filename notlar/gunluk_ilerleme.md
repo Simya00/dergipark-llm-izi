@@ -2088,3 +2088,43 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   çalışıyor (etiket okuma denendi; `--en-kisa-govde` varsayılanı ana sonucu
   değiştirmiyor). Önceki "~15 kaynak" sözü yanlıştı (yalnız main'e
   bakılmıştı); literatür dalında ~40 kaynaklık liste var.
+
+## 2026-12-26 (bu oturum: laughing-curie dalı; yazım `happy-archimedes-xhbm1h` dalında sürüyor)
+
+- Yazım dalı okundu (makale taslağı 2.1–2.5, 3.3–3.5, Ek 4–5 yazılmış). Yazım
+  oturumuna aktarılacak düzeltme: **Kobak kontrol seti kappa değerleri notlarda
+  VAR** (bu günlükte 2026-12-01 ve 12-02 kayıtları; yontem §6.3 ön kayıtlı
+  hesap): hoca style→Ü 28/30 (%93), content→yanlış Ü 5/30 (%17; Wilson 7–34),
+  kappa 0,77 (n=60); kullanıcı style→Ü 28/30 (%93), content→yanlış Ü 10/30
+  (%33; Wilson 19–51; %30 eşiği aşıldı), kappa 0,61 (n=53); kullanıcı–hoca bu
+  sette kappa 0,68 (ham %85). Yeni hesap gerekmiyor.
+- Kullanıcı kararı: yazımdan önce analizler bitecek; bu oturum yalnız analiz
+  kodu ve planı yürütür. Beş iş: deney kural 4 ve 5, Kobak kappa (yukarıdaki:
+  zaten var), %5/%20 sağlamlık, Ek 3 (yazar etiketleri), İngilizce ön kayıtlı
+  liste.
+- Dış değerlendirme eleştirisi (kullanıcı iletti) üzerine kural 4 ve 5'in
+  uygulama ayrıntıları DEĞİŞTİRİLDİ ve kural 4/5 hesaplanmadan önce
+  `yontem.md` §9.1'e yazıldı (6 madde): 10 eşit dilim yerine yakın-sıklık
+  eşleştirmesi (50 komşu; kullanıcı cümlesi ve 50. komşu şeffaflık dipnotu),
+  ham sayı + Wilson, K3 örnek temsil edilebilirliği (122 ↔ 78), Holm, etki
+  büyüklüğü (medyan fark, r). Kullanıcı hepsini onayladı (50 komşu: Claude
+  seçimi, kullanıcı onayı).
+- Zamanlama dürüstlüğü: 78 K3-dışı örneğin nedenleri ve kaba özellikleri kural
+  5 çıktısından önce görüldü (72 İngilizce özet yok + 6 kesik; Türkçe özet
+  uzunluğu medyanı 121 ↔ 122 kelime; yıllar 2018–2021, benzer; dergi başına
+  1 özet). K3 sıklık sonucu görülmedi.
+- Kod (komut çalıştırılmadı; gerçek veri bu ortamda yok):
+  * `analiz/alt_sinir_govde.py --x-esigi` (varsayılan 0,10 = ana sonuç aynı;
+    %5 ve %20 için; C kısmı X eşiğini kullanmaz).
+  * `deney/sayim.py dergipark` (kural 4) ve `k3` (kural 5) eklendi; çıktılar
+    `sayim_dergipark.txt`, `sayim_dergipark_komsu.tsv`, `sayim_k3.txt`,
+    `sayim_k3_govde.tsv`. Wilcoxon, Mann–Whitney, Holm scipy/statsmodels ile
+    birebir aynı çıktı (geçici ortamda doğrulandı); bütün akış sahte veriyle
+    denendi (sahte denemede bir hata bulundu ve düzeltildi: dar dilim
+    sağlamlığında gözlenen sayı adaysız çıkan işaretçiler düşünce yeniden
+    hesaplanmıyordu).
+  * Claude'un ek seçimleri (yontem §9.1 madde 6'ya yazıldı): tohum 20261226,
+    "aşırı" = Kobak kuralı, K3 örneği `k3_haric` olmayanlar, Ü kümesi = hocanın
+    241 gövdesi.
+- Bekleyen: kullanıcı komutları kendi bilgisayarında çalıştıracak; sonuçlar
+  geldikten sonra günlüğe ve yontem'e yazılacak. Commit yapılmadı.
