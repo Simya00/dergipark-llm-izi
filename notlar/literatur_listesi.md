@@ -79,7 +79,7 @@ Van Veen vd. 2024; Zhang vd. 2024.
 
 | no | kaynak | konu | düzey | nereden | eklenme | künye | durum |
 |---|---|---|---|---|---|---|---|
-| 3 | Koo, Kim, Kim (2026), *Language and Information* (Korece KCI özetleri) | b | A | web araması | 2026-10-24 | bulunmalı (başlık yok) | okunacak |
+| 3 | Koo, Kim, Kim (2026), *Language and Information* (Korece KCI özetleri) | b | A | web araması | 2026-10-24 | BULUNAMADI (2026-12-26; iki web araması + kullanıcı araması) | kullanılmayacak |
 | 4 | Tübingen grubu, PubMed Central tam metinleri (Aralık 2025) | a | B | ikincil kaynak | 2026-10-24 | bulunmalı (asıl kaynak) | okunacak |
 | 5 | arXiv:2602.03864 (2026), inşaat ve çevre mühendisliği yazımı, 25 yıl | a | B | web araması | 2026-10-24 | bulunmalı (yazar yok) | okunacak |
 | 6 | Er & Çoğalmış (2024), *Determining Whether a Turkish Text is Produced by Artificial Intelligence or Human*, IEEE ICMI 2024 | c | B | web araması | 2026-10-24 | bilinen | okunacak |

@@ -236,7 +236,7 @@ Bu bölümler için önceki "ikincil özet" kartının yerine geçer.
 
 - [ ] Lee (2026) tam metin — birimler (biçimbirim mi, kök mü, ek mi, n-gram mı?),
       işaretçi seçimi, sağlamlık testleri, sınırlılıklar.
-- [ ] Koo, Kim, Kim (2026).
+- [x] Koo, Kim, Kim (2026): BULUNAMADI (2026-12-26; kullanıcı arama yaptı, Claude iki web araması yaptı: İngilizce ve Korece; yazar/dergi/"880 bin özet" eşleşmesi çıkmadı). Künye 24 Ekim'deki ilk taramadan, doğrulanmamış; makale yanlış hatırlanmış, başlığı farklı ya da hiç var olmamış olabilir. Makalede KULLANILMAYACAK; bulunursa eklenir.
 - [x] Kobak vd. kodu okundu (2026-11-11, `berenslab/llm-excess-vocab`,
   `scripts/preprocess_and_count_utils.py` ve `01-process-baseline.ipynb`):
   - Özet uzunluğu filtresi: 250–4000 karakter arası özetler.
@@ -255,7 +255,8 @@ Bu bölümler için önceki "ikincil özet" kartının yerine geçer.
   - Lemmatize edilmiş sürüm de var (`excess-per-year-lemmatized`).
 - [ ] Tübingen tam metin çalışması (asıl kaynak).
 - [x] Geng & Trotta (2024) okundu 2026-12-25 (kullanıcının yapıştırdığı metin; şekiller ve ekler yok) → okuma kartı aşağıda.
-- [ ] Liang vd. (2024) dağılımsal tahmin; Gray (2024).
+- [x] Liang vd. (2024) okundu 2026-12-26 (kullanıcının yapıştırdığı Türkçe çeviri, arXiv v1) → okuma kartı aşağıda.
+- [ ] Gray (2024).
 
 ## Dil temizliği yöntemi için (tarama: 2026-10-31; arxiv.org erişimi kapalıydı, tam metinler okunmadı)
 
@@ -385,3 +386,75 @@ yardımcı olur.
   Tartışma'da dayanak olabilir (kendi bulgusu değil, tartışma cümlesi).
 - Doğrulanmadı: şekillerdeki değerler, ek (A) tabloları, 100 dönem/20 dönem
   ayrıntıları ve formüllerin tam biçimi (yapıştırmada bozuk).
+
+## Not: ilgisiz bulunan makale (2026-12-26)
+Park, Lim, Huang, Jo, Chen, Park, arXiv:2608.27035 (Korece sözcük öbeği/constituency
+ayrıştırma temsilleri, Penn Korean Treebank). Kullanıcı Koo araması sırasında bulup
+yapıştırdı; LLM izi/aşırı kelime konusuyla ilgisi YOK, kaynak olarak kullanılmayacak.
+
+
+## Okuma kartı: Liang vd. (2024) — YAPIŞTIRILAN TÜRKÇE ÇEVİRİDEN, arXiv v1 (2026-12-26)
+
+**Künye:** Liang, W., Zhang, Y., Wu, Z., Lepp, H., Ji, W., Zhao, X., Cao, H., Liu, S.,
+He, S., Huang, Z., Yang, D., Potts, C., Manning, C. D., Zou, J. Y. *Mapping the
+Increasing Use of LLMs in Scientific Papers*, arXiv:2404.01268 (v1, Nisan 2024).
+Web aramasının söylediğine göre COLM 2024'te yayımlanmış ve dergi sürümü
+*Nature Human Behaviour* (2025) "Quantifying large language model usage in
+scientific papers" başlığıyla çıkmış (arama özetinden; künye DOĞRULANMADI; atıf için
+dergi sürümü tercih edilir, sayılar farklı olabilir).
+**Kaynak durumu (2026-12-26 güncellendi):** önce Türkçe çeviri, sonra kullanıcı
+ÖZGÜN İNGİLİZCE v1 HTML metnini de yapıştırdı; kart ikisiyle karşılaştırıldı.
+Şekiller (1–7, 12–14) ve ekler yok. Yayımlanmış dergi sürümü (Nat Hum Behav 2025)
+GÖRÜLMEDİ; sayıları ve künyeyi o sürümden kontrol et.
+
+**Ne yapıyor:** Ocak 2020–Şubat 2024 arası 950.965 makalede (arXiv 773.147, bioRxiv
+161.280, Nature portföyü 15 dergi 16.538; ayda 2.000'e kadar rastgele örnek) LLM ile
+"önemli ölçüde değiştirilmiş" cümle oranını (α) popülasyon düzeyinde tahmin eder.
+- Yöntem (dağılımsal LLM nicelleştirme, Liang vd. 2024 önceki çalışmadan): insan ve
+  LLM-değiştirilmiş belgelerin kelime-varlığı olasılıkları p_t ve q_t belirli bir
+  kelime listesi için tahmin edilir; gözlenen metinler için α, karışım dağılımının
+  log-olabilirliğini maksimize ederek (MLE) bulunur. Birim: cümle.
+- İki uzantı: (1) gerçekçi LLM metni: insan paragrafı → LLM özetler/ana hat → LLM
+  ana hattan tam paragraf yazar (karşı-olgusal, "taslak yazıp LLM'e genişlettirme"
+  simülasyonu); (2) tahminde tüm kelime dağarcığı (sıfat, zarf, fiil hepsi iyi).
+- Doğrulama: ChatGPT öncesi 3.000 makale (1 Ocak–29 Kasım 2022), α = %0…%25
+  sentetik karışımlar, zamansal kayma altında tahmin hatası her durumda < %3,5.
+- Model 2020 verisiyle kurulur, 2021'den itibaren çıkarım; özet ve giriş için
+  ayrı modeller.
+
+**Bulgular (çeviriden):** Şubat 2024'te α: bilgisayar bilimi özet %17,5 (giriş
+%15,3 / %15,5, iki yerde farklı), elektrik mühendisliği ve sistem bilimi özet %14,4,
+matematik özet %4,9, Nature portföyü özet %6,3. Kasım 2022 (ChatGPT'den önce)
+α: bilgisayar %2,3, EESS %2,9, matematik %2,4, Nature %3,1 → yöntemin yanlış pozitif
+tabanı. Korelasyonlar: ≥3 ön baskılı ilk yazar %19,3 vs ≤2 %15,6 (bilgisayar özet);
+en yakın komşuya daha benzer makaleler %22,2 vs %14,7; kısa makaleler %17,7 vs uzun
+%13,6 (cs.CL'de fark yok). ChatGPT'den yaklaşık beş ay sonra keskin artış.
+**Tutarsız sayılar ÖZGÜN v1 METNİNDE de var (çeviri hatası değil):** Giriş bölümü:
+giriş α bilgisayar %15,3, matematik %3,5, Nature %6,4; Bölüm 5.1: bilgisayar %15,5,
+matematik %3,9, Nature %4,3. Özet α sayıları iki yerde tutarlı (bilgisayar %17,5,
+matematik %4,9, Nature %6,3). Makalede GİRİŞ α'sı verilecekse dergi sürümünden
+kontrol edilmeli; özet α sayıları güvenle kullanılabilir (v1'de tutarlı).
+
+**Yazarların yorumu/sınırlılıkları:** bilgisayar bilimlerinin yüksek oranı, alana
+aşinalık ve erişim ile hızlı yayın baskısıyla kısmen açıklanabilir; korelasyonlar
+nedensel değil; ChatGPT odaklı, başka LLM'ler var; yazar popülasyonu ya da dil
+kullanımındaki değişimler tahmini etkileyebilir; çok dilli yazarların metinleri
+2022 doğrulamasında yanlış pozitifi düşük tutmuş.
+
+**Bizim çalışmayla ilişki (öneri, karar değil):**
+- Aynı aile, farklı tahmin edici: bizde Kobak tarzı temkinli ALT SINIR + plasebo;
+  onlarda tüm kelime dağarcığıyla MLE nokta tahmini (kalibrasyon ve doğrulama
+  ister). Giriş'te ölçüm literatürü olarak anılabilir.
+- Yöntemin "yanlış pozitif tabanı" (Kasım 2022: %2,3–3,1; doğrulama hatası < %3,5)
+  bizim plaseboya karşılık gelir: yöntemler gürültü tabanını ölçer. Bizim plasebo
+  A en büyük +1,2, C +7,3 puan.
+- Alan farkı: bilgisayar/EESS en yüksek, matematik/Nature en düşük (arXiv/bioRxiv
+  verisi). Kullanıcının "teknolojiyle iç içe olmayan alanlarda artış geç olabilir"
+  hipotezini DESTEKLEYEN tutarlı bir kanıt; nedensel değil, yazarlar da kısmen
+  aşinalık/erişimle açıklıyor. Tartışma/ikinci makale (alan analizi) için dayanak.
+- Gecikme: ChatGPT'den ~5 ay sonra keskin artış (bizde veri yıl düzeyinde); yazım
+  gecikmesi tartışmasına dayanak olabilir (kendi bulgumuz değil).
+- İki aşamalı üretim (özetle → genişlet) bizim K1/K2 "düzenle" komutundan farklı:
+  K1/K2 düzenleme; sıfırdan/ana hattan üretim sınanmadı → Sınırlılıklar'a.
+- Dil: yalnız İngilizce, arXiv/bioRxiv/Nature; Türkçe yok. Çok dilli yazarlar için
+  dilsel ayrımcılık tartışması H-İng için Giriş/Tartışma dayanağı olabilir.

@@ -2242,3 +2242,17 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
 - Kullanıcı kararı: "Gelecek çalışma" ayrı başlık, azalan kelimeler Sınırlılıklar'a da.
   Taslakta 5. Sınırlılıklar'a gri notlar, yeni 6. Gelecek çalışma (gri maddeler),
   Sonuç 7. oldu. Maddeler Claude'un listesi; kullanıcı onayı bekliyor.
+- Koo, Kim, Kim (2026) bulunamadı (kullanıcı + Claude iki web araması); notlarda
+  "bulunamadı, kullanılmayacak" diye işaretlendi, Tartışma'da yalnızca Lee ile
+  karşılaştırma. Kullanıcının yapıştırdığı Park vd. arXiv:2608.27035 Korece
+  sözcük öbeği ayrıştırma makalesi konumuzla ilgisiz.
+- Liang vd. (2024) okundu (kullanıcı yapıştırdı, Türkçe çeviri, arXiv v1); okuma kartı
+  literatur.md'de. Çıkarımlar: aynı aile farklı tahmin edici; yanlış pozitif tabanı
+  ≈ plasebo; alan farkı (bilgisayar yüksek, matematik düşük) kullanıcının alan
+  hipotezini destekleyen tutarlı kanıt; sayılar özgün PDF'ten doğrulanacak.
+- Liang vd. (2024) özgün İngilizce v1 metni de yapıştırıldı: sayı tutarsızlığı (giriş
+  bölümü vs §5.1) özgün metinde de var, çeviri hatası değil; özet α sayıları tutarlı.
+  Okuma kartı güncellendi.
+- Kullanıcı fikri (26 Aralık): makale okumak ve içerik ayırmak için yerel model
+  ("bot"); gelecek için `notlar/fikirler.md`'ye yazıldı (riskler ve doğrulama
+  önerisiyle). Karar değil, not.

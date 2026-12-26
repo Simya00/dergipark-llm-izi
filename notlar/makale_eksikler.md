@@ -236,3 +236,20 @@ tam metin, TR Dizin güncel ölçüt, model sayfaları, Kobak/Zemberek/Lee, Asla
       Haz 2024; özet kısa). Hangisine atıf yapılacak: kullanıcı karar verecek
       (Claude önerisi: arXiv v2; çalıştay sürümü varsa ek olarak). Hakemli
       dergi sürümü var mı kontrol edilecek.
+
+- [ ] Liang vd. (2024) okundu (kart literatur.md): (a) künye: arXiv:2404.01268;
+      COLM 2024; dergi sürümü Nat Hum Behav 2025 (aramadan, doğrulanmadı);
+      (b) özgün İngilizce v1 metni kullanıcıdan geldi (2026-12-26): özet α sayıları tutarlı;
+      giriş α sayıları v1'de kendi içinde tutarsız (Giriş vs §5.1) → giriş
+      sayısı verilecekse dergi sürümünden doğrula;
+      (c) alan hipotezi için dayanak: bilgisayar %17,5 / EESS %14,4 / matematik
+      %4,9 / Nature %6,3 (özet, Şubat 2024); (d) Sınırlılıklar: iki aşamalı
+      üretim (özetle→genişlet) sınanmadı.
+
+- [ ] Alan hipotezi dayanağı (kullanıcı teyidi 2026-12-26): hem Geng & Trotta (2024;
+      bilgisayar ~%35, matematik çok küçük) hem Liang vd. (2024; bilgisayar %17,5,
+      matematik %4,9, Nature %6,3) bilgisayar bilimlerinde en hızlı artış diyor.
+      UYARI: ikisi de arXiv verisi (bağımsız veri değil); sayılar farklı
+      tahmin edicilerden, kıyaslanmaz (yalnız sıralama ortak); yazarların
+      "aşinalık ve erişim" yorumu bizim hipotezle örtüşür ama onların bulgusu
+      değil. Metinde "tutarlılık" diye yaz, "kanıt" deme.

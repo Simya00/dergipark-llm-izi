@@ -66,7 +66,7 @@ Ayrıntı ve okuma notları: `literatur.md` (diğer oturumda tartışılıyor).
 |---|---|---|
 | Kobak vd. (2025), *Science Advances* | Yöntem, Tartışma | Kod ve tam metin okundu (2026-12-04) |
 | Lee (2026), arXiv:2609.07447 | Giriş (katkı), Yöntem (A1–A3, ≥3 harf), Deney, Tartışma | §3–§5.2 okundu (2026-12-07); devamı bekleniyor |
-| Koo, Kim, Kim (2026) | Tartışma | Okunmadı |
+| Koo, Kim, Kim (2026) | Tartışma | BULUNAMADI (2026-12-26): kullanılmayacak |
 | Liang vd. (2024); Gray (2024); Geng & Trotta (2024) | Giriş | Okunmadı |
 | Tübingen PMC tam metin çalışması | Tartışma | Asıl kaynak bulunmadı |
 | Er & Çoğalmış (2024); İZÜ tezi; MDPI *Appl. Sci.* 15(10):5541 | Giriş (dedektör) | Künye var, okunmadı |
