@@ -254,7 +254,8 @@ Bu bölümler için önceki "ikincil özet" kartının yerine geçer.
     (üslup: 268 fiil, 53 sıfat, 43 isim, 23 zarf), karışık 27, diğer 4.
   - Lemmatize edilmiş sürüm de var (`excess-per-year-lemmatized`).
 - [ ] Tübingen tam metin çalışması (asıl kaynak).
-- [ ] Liang vd. (2024) dağılımsal tahmin; Gray (2024); Geng & Trotta (2024).
+- [x] Geng & Trotta (2024) okundu 2026-12-25 (kullanıcının yapıştırdığı metin; şekiller ve ekler yok) → okuma kartı aşağıda.
+- [ ] Liang vd. (2024) dağılımsal tahmin; Gray (2024).
 
 ## Dil temizliği yöntemi için (tarama: 2026-10-31; arxiv.org erişimi kapalıydı, tam metinler okunmadı)
 
@@ -323,3 +324,64 @@ Sonuç (2026-11-01): iki dilli alanlar analiz dışı bırakıldı (`yontem.md`
     beklenir; ama 2020 hedef yılı (taban 2018) düşük (12/22/36). Kalıcı bir
     karışım değişimi 2020'de de aşırı kelime üretirdi. Uzun panel (sabit
     dergiler) de 2019'da yüksek. Kullanım: yalnızca bağlam; neden-sonuç yok.
+
+
+## Okuma kartı: Geng & Trotta (2024) — METİN YAPIŞTIRMADAN (şekiller ve ekler YOK) (2026-12-25)
+
+**Künye (yapıştırılan metinden):** Geng, M. & Trotta, R. *Is ChatGPT Transforming
+Academics' Writing Style?* arXiv:2404.08627 (yapıştırılan sürüm v2; bağlantılar
+arxiv.org/html/2404.08627v2). Başka sürüm (kullanıcı yapıştırdı, 2026-12-25): OpenReview,
+**NextGenAISafety 2024 (poster)**, "Published: 28 Jun 2024, Last Modified: 25 Jul
+2024", CC BY 4.0, forum kimliği 0CfKpG94co, Submission 97. Çalıştay özeti
+arXiv v2 özetinden KISA: "kelimeler sabit değil uyarlamalı, azalan kelimeler
+dahil" cümlesi çalıştay özetinde YOK; yalnızca arXiv v2 metninde var. Azalan
+kelime iddiası için arXiv sürümü (v2) atıf yapılmalı. Hakemli dergi yayını
+olup olmadığı KONTROL EDİLMEDİ; çalıştay sürümü hakemli dergi sayılmaz
+(çalıştay türü sayfada belirtilmemiş).
+
+**Ne yapıyor:** Mayıs 2018–Ocak 2024 arası ~1 milyon arXiv özetinde (Kaggle
+meta verisi; sürüm 161 ve ChatGPT öncesi son sürüm 105) kelime sıklığı
+değişiminden "LLM etkisi" (η) tahmin eder. Dedektör değil, dağılım düzeyinde.
+- Gözlem: 1 milyon özet, her biri 10.000 özetlik 100 döneme bölünür; bazı
+  kelimeler (ör. "significant") 2023 başında fırlar; "is"/"are" 2023'te >%10
+  düşer (azalan kelimeler de önemli).
+- Benzetim: GPT-3.5'e "Revise the following sentences:" komutuyla ChatGPT öncesi
+  (Nisan–Temmuz 2022) 10.000 özet düzelttirilir; her kelimenin değişim oranı
+  r̂ = q̃/q − 1 alan (cs, math, astro, cond-mat) başına hesaplanır.
+- Model: gözlenen sıklık = ChatGPT'siz sıklık + η · sıklık · r. ChatGPT'siz
+  sıklık = ilk 10 dönemin ortalaması (sabit taban). η, en küçük kareler
+  (OLS) ile bulunur: η̂ = Σ h·x / Σ x².
+- Gürültü analizi: η̂ yukarı yanlıdır (η ≥ 0 olduğu için); yanlılığı azaltmak
+  için q (sıklık), f* ve |r̂| büyük kelimeler tercih edilmeli; kelime seçimi
+  uyarlamalı (iteratif). İlk 10.000 Google Ngram kelimesi dışarıda tutulmuş.
+- Kalibrasyon/test: gerçek özetlere bilinen oranlarda (η = 0, 0,05 … 0,5)
+  ChatGPT'li özet karıştırılır, en iyi kelime kümesi seçilir (11 küme); başka
+  dönemde test edilir; farklı komutla ("Please rewrite … academic paper")
+  test edilince tahminler çoğu kez yüksek çıkar (komuta duyarlılık).
+- Bulgu: η ≈ 0, 2023'e kadar (güven verici); Aralık 2022'den sonra artış;
+  bilgisayar bilimleri en son dönemde ~%35 (basit komut tabanına göre),
+  matematik çok küçük, astro ve cond-mat ~%10–20.
+
+**Yazarların kendi uyarıları:** η bir "oran" değil, basit komuta göre göreli
+bir etki; daha kesin komutlarla 1'i aşabilir. Tahmin ChatGPT benzetimine ve
+tek komuta bağlı; başka LLM'ler ve kullanım biçimleri farklı olabilir. "LLM
+üslubu" doğrudan kullanım olmadan, yazarın alışkanlıklarının LLM'den
+etkilenmesiyle de çıkabilir (bizim A2 varsayımıyla aynı). Tartışmada: LLM'ler
+ana dili İngilizce olmayanlara ve çeviriye (anadilden İngilizceye ya da tersi)
+yardımcı olur.
+
+**Bizim çalışmayla ilişki (öneri, karar değil):**
+- Aynı aile (dağılım düzeyinde, aşırı/değişen kelime). Fark: onlar benzetimle
+  η'yı doğrudan tahmin eder (daha iddialı, kalibrasyon ister); biz Kobak
+  tarzı temkinli alt sınır + plasebo kullandık. Giriş'te ölçüm literatürü
+  (Kobak, Liang, Geng & Trotta, Lee) olarak anılabilir.
+- Komuta duyarlılık, deneyimizdeki K1/K2 farkını destekler (Claude'da
+  "akademik" isteği çıkınca işaretçiler 36 → 11).
+- Azalan kelimeler (is/are) önemli bulunmuş; biz yalnızca artanlara bakıyoruz
+  → Sınırlılıklar'a: Türkçede azalan kelimeler incelenmedi.
+- "ChatGPT öncesi η ≈ 0" kontrolü bizim plasebonun karşılığı; bizde plasebo
+  dağılımı ±birkaç puan (−5,1…+1,2): farklı yöntem, farklı gürültü.
+- Çeviri/ana dili İngilizce olmayanlar: H-İng ve K3/K4 bağlamında Giriş ve
+  Tartışma'da dayanak olabilir (kendi bulgusu değil, tartışma cümlesi).
+- Doğrulanmadı: şekillerdeki değerler, ek (A) tabloları, 100 dönem/20 dönem
+  ayrıntıları ve formüllerin tam biçimi (yapıştırmada bozuk).

@@ -218,3 +218,21 @@ yazım–yayın gecikmesi; K3 yönü (EN→TR).
 Doğrulanacak künyeler/kaynaklar: ULAKBİM sayfası ve erişim tarihi, Tamer vd.
 tam metin, TR Dizin güncel ölçüt, model sayfaları, Kobak/Zemberek/Lee, Aslan ve
 Özbilgin bağlantısı, yazım–yayın gecikmesi için genel kaynak.
+
+## Karar (kullanıcı, 2026-12-25/26): azalan kelimeler
+- Tartışma'ya ve gelecek çalışmaya eklenecek (Geng & Trotta 2024: azalan
+  kelimeler de iz taşır, ör. "is"/"are" %10+ düşüş; biz yalnız artanlara
+  baktık). Sınırlılıklar listesine de (Claude önerisi, kullanıcı yalnız
+  Tartışma + gelecek çalışma dedi).
+- [x] KARAR (kullanıcı): "Gelecek çalışma" AYRI BAŞLIK; azalan kelimeler
+      Sınırlılıklar'a da eklenecek. Taslakta 6. Gelecek çalışma açıldı, Sonuç 7. oldu
+      (gri maddeler; kullanıcı onayı bekliyor). Venue şablonuna göre birleştirilebilir.
+- [ ] Gelecek çalışma maddeleri toplanacak: azalan kelimeler; K4; 2026 + alan
+      analizi; H-İng (2) iki dilli makaleler; benzetim-kalibrasyonla oran tahmini
+      (Geng & Trotta); EN kelime işaretlemesi.
+
+- [ ] Künye (Geng & Trotta): arXiv:2404.08627 (v2, azalan kelime iddiası bu
+      sürümde) ve/veya OpenReview çalıştay sürümü (NextGenAISafety 2024, 28
+      Haz 2024; özet kısa). Hangisine atıf yapılacak: kullanıcı karar verecek
+      (Claude önerisi: arXiv v2; çalıştay sürümü varsa ek olarak). Hakemli
+      dergi sürümü var mı kontrol edilecek.

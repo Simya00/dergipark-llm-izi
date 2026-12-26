@@ -2236,3 +2236,9 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
   `notlar/makale_eksikler.md` sonundaki "YARIN İÇİN ÖNERİLER" başlığına yazıldı
   (sıra: kullanıcı hesapları → 3.1/3.2 → 3.6 → Tartışma → Sınırlılıklar/Sonuç/
   Giriş/Öz). Kullanıcı "commitle" dedi.
+- Geng & Trotta (2024) okundu (okuma kartı literatur.md). Kullanıcı kararı:
+  azalan kelimeler Tartışma'ya ve gelecek çalışmaya eklenecek. Taslağa gri not
+  eklendi; gelecek çalışma maddeleri eksikler.md'de toplandı. Commit yok.
+- Kullanıcı kararı: "Gelecek çalışma" ayrı başlık, azalan kelimeler Sınırlılıklar'a da.
+  Taslakta 5. Sınırlılıklar'a gri notlar, yeni 6. Gelecek çalışma (gri maddeler),
+  Sonuç 7. oldu. Maddeler Claude'un listesi; kullanıcı onayı bekliyor.
