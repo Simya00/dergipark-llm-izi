@@ -2128,3 +2128,10 @@ kaçışı (`p&amp;lt; 0.01`) görüldü.
     241 gövdesi.
 - Bekleyen: kullanıcı komutları kendi bilgisayarında çalıştıracak; sonuçlar
   geldikten sonra günlüğe ve yontem'e yazılacak. Commit yapılmadı.
+- (26 Aralık, kullanıcının kod incelemesi sonrası) İncelemede istatistik
+  fonksiyonları doğru bulundu; yöntem notları ve küçük kod düzeltmeleri
+  yontem §9.1 "Kod incelemesi sonrası notlar"a yazıldı. Uzunluk oranları
+  17 Aralık verisinden ölçüldü (medyan 0,93–1,01). Karar bekleyen: permütasyon
+  sayısı 1000 → 10000 (onaylı kural 1000 diyor), uzunluk duyarlılık analizi
+  (kapsam dondu → önerilmedi). `isaretci` ve `k1k2` yeniden çalıştırıldığında
+  17 Aralık sonuçlarıyla aynı çıktı (kontrol edildi).

@@ -1117,6 +1117,25 @@ Kobak etiketleri: `analiz/kaynaklar/kobak_excess_words.csv` (MIT lisansı,
        aynı eşleştirmeyle; Ü kümesi = hocanın 241 Ü gövdesi; K3 sıklığı =
        Ü gövde tokenı / kelime sayısı × 1000; karşılaştırmalarda üç koşulda da
        cevabı olan örnekler (aynı örneklem).
+  - **Kod incelemesi sonrası notlar (2026-12-26, kural 4/5 hâlâ HESAPLANMADAN;
+    kuralların hiçbiri değişmedi):** (i) *Uzunluk:* McNemar'da "gövde metinde
+    var mı" ölçüsü metin uzadıkça artar; cevap/orijinal kelime oranı
+    raporlanır (`sayim.py isaretci`; betimleyici). 17 Aralık verisinden
+    medyanlar 0,93–1,01, ChatGPT K2 hariç hiçbir koşulda belirgin uzama yok
+    (ChatGPT cevaplarının %36'sı K1'de, %36'sı K2'de %10'dan fazla kısalıyor:
+    uzunluk etkisi işaretçi bulmayı zorlaştırır). Uzunluğa göre ayarlı
+    duyarlılık analizi kapsam dondurmasına (kapsam.md) girmedi; sınırlılık.
+    (ii) *K1↔K2 testi (kural 3):* test edilen gövdeler zaten "K1 ya da K2
+    işaretçisi" diye seçilmiş; seçim sonrası karşılaştırma iyimser olabilir,
+    makalede "keşif amaçlı" diye etiketlenir. (iii) *Taban sıfır:* 2018–2021'de
+    hiç geçmeyen işaretçi log ölçekte eşleştirilemez; `dergipark` bunları
+    "dosyada yok / taban sıfır / harf dışı" diye ayrı sayıp yazar (sayı
+    makalede verilir). (iv) *Dar dilim sağlamlığı:* sabit kutu yerine
+    işaretçiyi ortalayan ±0,05 log10 penceresi (genişlik yine 0,1). (v) Kod:
+    Wilcoxon farkları 9 basamağa yuvarlanır (kayan nokta beraberliği), satır
+    sıraları sabitlendi (sonuç değişmedi; `isaretci`/`k1k2` çıktısı 17 Aralık
+    ile aynı, yalnız eşit q/b'li satırların sırası değişti), tohum tüm
+    permütasyon testlerinde aynı (20261226) — makalede belirtilir.
 - Ön bilgi notu: 3 deneme örneğinden "öne çıkmak" ve "çerçeve" Claude
   tarafından kullanıcıya gösterildi (2026-12-03); bu gövdeler için ayrı bir
   beklenti kurulmayacak.

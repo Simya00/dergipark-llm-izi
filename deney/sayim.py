@@ -137,7 +137,7 @@ def isaretci_tablosu(govdeler, alan):
     for orj, cvp in ciftler:
         b.update(cvp - orj)       # eklenen
         c.update(orj - cvp)       # cikarilan
-    aday = [g for g in set(b) | set(c) if b[g] + c[g] >= EN_AZ_UYUMSUZ]
+    aday = sorted(g for g in set(b) | set(c) if b[g] + c[g] >= EN_AZ_UYUMSUZ)   # sirali: calistirmalar arasi ayni sira
     p = [binom_ust(b[g], b[g] + c[g]) for g in aday]
     q = bh(p)
     satirlar = []
@@ -145,7 +145,7 @@ def isaretci_tablosu(govdeler, alan):
         ana = qi < Q and b[g] >= EN_AZ_EKLENEN
         saglam = b[g] >= EN_AZ_EKLENEN and b[g] >= SAGLAM_KAT * c[g]
         satirlar.append(dict(govde=g, b=b[g], c=c[g], p=pi, q=qi, ana=ana, saglam=saglam))
-    return len(ciftler), sorted(satirlar, key=lambda s: (s["q"], -s["b"]))
+    return len(ciftler), sorted(satirlar, key=lambda s: (s["q"], -s["b"], s["govde"]))
 
 
 def jaccard(a, b):
@@ -173,6 +173,13 @@ def isaretci(arg):
         kel = sum(k[ad]["kelime"] for k in govdeler.values() if ad in k)
         tan = sum(k[ad]["taninmayan"] for k in govdeler.values() if ad in k)
         ozet.append(f"Taninmayan kelime {ad}: {tan}/{kel}" + (f" = %{100 * tan / kel:.2f}" if kel else ""))
+    # Uzunluk: McNemar'da "govde metinde var mi" olcusu metin uzadikca artar; oranlar raporlanir (betimleyici)
+    for ad in [m + e for e in list(KOSULLAR.values()) + ["_ceviri"] for m in MODELLER]:
+        r = [k[ad]["kelime"] / k["orijinal"]["kelime"] for k in govdeler.values() if ad in k and "orijinal" in k]
+        if r:
+            ozet.append(f"Uzunluk orani (cevap/orijinal, kelime) {ad}: n={len(r)}, medyan {statistics.median(r):.3f}, "
+                        f"cevap daha uzun {sum(x > 1 for x in r)}/{len(r)}, >1,10: {sum(x > 1.10 for x in r)}, "
+                        f"<0,90: {sum(x < 0.90 for x in r)}")
     ortak = listeler[("K1", "claude")] & listeler[("K1", "chatgpt")]
     ozet.append(f"ORTAK isaretci (K1, iki modelde de ana kural): {len(ortak)}")
     ozet.append("  " + ", ".join(sorted(ortak)))
@@ -231,7 +238,7 @@ KOMSU_SAYISI = 50          # yakin-siklik eslestirmesi: her isaretci icin en yak
 CEKIM = 1000               # permutasyon sayisi (kural 4)
 TOHUM = 20261226           # sabit tohum (Claude secimi)
 TABAN_YILLARI = range(2018, 2022)
-DAR_DILIM = 0.1            # saglamlik: log10 siklikta dilim genisligi
+DAR_DILIM = 0.1            # saglamlik: log10 siklikta pencere genisligi (isaretci ortada)
 
 
 def wilson(k, n, z=1.96):
@@ -268,8 +275,9 @@ def ortalama_siralar(degerler):
 
 def wilcoxon(farklar):
     """Eslestirilmis isaretli siralar (iki yonlu, sifir farklar atilir, normal yaklasim,
-    beraberlik duzeltmesi var, surekllik duzeltmesi YOK = scipy.stats.wilcoxon(method='approx')).
+    beraberlik duzeltmesi var, süreklilik duzeltmesi YOK = scipy.stats.wilcoxon(method='approx')).
     Doner: n (sifir olmayan), W+, W-, p, medyan fark (TUM farklarin), r = (W+ - W-)/(W+ + W-)."""
+    farklar = [round(d, 9) for d in farklar]     # 1e-16'lik kayan nokta farklari beraberligi/sifiri bozmasin
     sifirsiz = [d for d in farklar if d != 0]
     n = len(sifirsiz)
     medyan = statistics.median(farklar) if farklar else float("nan")
@@ -286,7 +294,7 @@ def wilcoxon(farklar):
 
 
 def mann_whitney(x, y):
-    """Iki bagimsiz grup: iki yonlu, normal yaklasim, beraberlik ve surekllik duzeltmeli
+    """Iki bagimsiz grup: iki yonlu, normal yaklasim, beraberlik ve süreklilik duzeltmeli
     (= scipy.stats.mannwhitneyu(method='asymptotic'))."""
     n1, n2 = len(x), len(y)
     sira, grup = ortalama_siralar(list(x) + list(y))
@@ -352,9 +360,10 @@ def en_yakin_komsular(logf, sirali, hedef_govde, k, haric=()):
 
 
 def dar_dilim_komsular(logf, sirali, hedef_govde, haric=()):
-    """Saglamlik: ayni log10-siklik diliminde (genislik DAR_DILIM) olan tum govdeler."""
-    d = math.floor(logf[hedef_govde] / DAR_DILIM)
-    return [g for a, g in sirali if math.floor(a / DAR_DILIM) == d and g != hedef_govde and g not in haric]
+    """Saglamlik: isaretciyi ORTALAYAN log10-siklik penceresindeki (toplam genislik DAR_DILIM, yani ±DAR_DILIM/2)
+    tum govdeler. (Sabit kutu yerine pencere: kutu kenarindaki isaretcinin komsulari yarim kalmasin.)"""
+    x = logf[hedef_govde]
+    return [g for a, g in sirali if abs(a - x) <= DAR_DILIM / 2 + 1e-12 and g != hedef_govde and g not in haric]
 
 
 def permutasyon_p(gozlenen, komsu_listeleri, olcu_kumesi, tohum=TOHUM, n=CEKIM):
@@ -411,21 +420,27 @@ def dergipark(arg):
     birlesim = asiri[2024] | asiri[2025]
 
     # Taban siklik: 2018-2021 ortalama ham ozet orani (log10 olcekte eslestirme)
-    f = {g: sum(s.get(y, 0) / belge[y] for y in TABAN_YILLARI) / len(TABAN_YILLARI) for g, s in sayi.items()}
-    f = {g: v for g, v in f.items() if v > 0 and g.replace(" ", "").isalpha()}
+    f_ham = {g: sum(s.get(y, 0) / belge[y] for y in TABAN_YILLARI) / len(TABAN_YILLARI) for g, s in sayi.items()}
+    f = {g: v for g, v in f_ham.items() if v > 0 and g.replace(" ", "").isalpha()}
     logf = {g: math.log10(v) for g, v in f.items()}
 
     yaz(f"KURAL 4 (yontem.md §9.1 madde 4 + 2026-12-26 ayrintilari); siklik dosyasi: {Path(arg.siklik).name}")
     yaz(f"Tohum {TOHUM}, cekim {CEKIM}, komsu sayisi {KOMSU_SAYISI}, dar dilim genisligi {DAR_DILIM} (log10)")
     yaz(f"DergiPark'ta Kobak kuralina gore asiri gövde: 2024: {len(asiri[2024])}, 2025: {len(asiri[2025])}, "
         f"birlesim: {len(birlesim)}")
-    bulunamayan = sorted(g for g in ortak if g not in f)
     olculen = sorted(g for g in ortak if g in f)
-    yaz(f"Ortak isaretci: {len(ortak)}; DergiPark verisinde siklik bulunan: {len(olculen)}"
-        + (f"; bulunamayan: {', '.join(bulunamayan)}" if bulunamayan else ""))
+    yok = sorted(g for g in ortak if g not in sayi)                        # sayim dosyasinda hic yok
+    sifir = sorted(g for g in ortak if g in sayi and f_ham.get(g, 0) == 0)  # 2018-2021'de hic gecmiyor ("taban sifir")
+    diger = sorted(g for g in ortak if g in sayi and f_ham.get(g, 0) > 0 and g not in f)   # harf disi karakter
+    yaz(f"Ortak isaretci: {len(ortak)}; eslestirmeye girebilen (2018-2021 sikligi > 0): {len(olculen)}"
+        + (f"; DergiPark dosyasinda hic yok: {', '.join(yok)}" if yok else "")
+        + (f"; taban sifir (2018-2021'de gecmiyor, log alinamaz, eslestirilemedi): {', '.join(sifir)}" if sifir else "")
+        + (f"; harf disi karakter nedeniyle disarida: {', '.join(diger)}" if diger else ""))
 
     # --- ANA OLCU: ortak 21'den kaci 2024 ya da 2025'te asiri
     n = len(olculen)
+    if n == 0:
+        raise SystemExit("Ortak isaretcilerden hicbiri DergiPark siklik dosyasinda bulunamadi; dosya/adlari kontrol et.")
     k = sum(g in birlesim for g in olculen)
     yaz("\nANA OLCU (Ü sarti YOK): ortak isaretcilerden 2024 ya da 2025'te DergiPark'ta asiri olan")
     yaz(f"  Gozlenen: {oran_metni(k, n)}  [tek govde orani ~%{100 / n:.1f} oynatir]")
@@ -443,7 +458,7 @@ def dergipark(arg):
     kalan = [g for g in olculen if dar[g]]
     k_kalan = sum(g in birlesim for g in kalan)      # gozlenen de ayni (adayi olan) isaretcilere gore
     p2, ort2 = permutasyon_p(k_kalan, [dar[g] for g in kalan], birlesim)
-    yaz(f"  SAGLAMLIK (log10 siklikta {DAR_DILIM} genisliginde dar dilim; dilimdeki aday sayisi medyan "
+    yaz(f"  SAGLAMLIK (log10 siklikta isaretciyi ortalayan {DAR_DILIM} genisliginde pencere; dilimdeki aday sayisi medyan "
         f"{statistics.median(len(dar[g]) for g in kalan) if kalan else 0:.0f}, en az {min((len(dar[g]) for g in kalan), default=0)}): "
         f"gozlenen {oran_metni(k_kalan, len(kalan))}; rastgelede ortalama {ort2:.2f}; p = {p2:.4g}"
         + (f"\n    [dilimde HIC aday olmayan, bu saglamlik analizinden cikarilan {len(bos)} isaretci: {', '.join(bos)}]" if bos else ""))
@@ -550,7 +565,7 @@ def k3(arg):
         kelime = {ad: sum(govdeler[no][ad]["kelime"] for no in ornek)
                   for ad in ("orijinal",) + tuple(alan(model, k) for k in ("K1", "K2", "K3"))}
         tablo = []
-        for g in uslup:
+        for g in sorted(uslup):
             ozet_say, bin_ = [], []
             for kosul in ("orijinal", "K1", "K2", "K3"):
                 ad = alan(model, kosul)
@@ -571,8 +586,9 @@ def k3(arg):
 
     # --- Dislanan 78 ile kalan karsilastirmasi
     yaz("\nK3 ORNEGININ TEMSIL EDILEBILIRLIGI: kalan vs K3 disi (yontem.md §9.1 madde 3)")
-    dahil = [meta[no] for no in meta if no in set(ornek)]
-    disi = [meta[no] for no in meta if no not in set(ornek)]
+    ornek_kumesi = set(ornek)
+    dahil = [meta[no] for no in meta if no in ornek_kumesi]
+    disi = [meta[no] for no in meta if no not in ornek_kumesi]
     def neden(o):
         if o.get("k3_haric"):
             return "K3 hariç: " + str(o["k3_haric"])[:40]
